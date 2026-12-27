@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "link-graph payloads",
+  "$defs": {
+    "ingest": {
+      "description": "Input of `lg ingest --file`. Content Claude read with a browser, a web fetch tool or an upload.",
+      "type": "object",
+      "required": ["url", "content", "content_type", "via"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {"type": "string"},
+        "title": {"type": "string"},
+        "content": {"type": "string"},
+        "content_type": {"enum": ["text/html", "text/markdown", "text/plain", "application/json"]},
+        "links": {"type": "array", "items": {
+          "type": "object", "required": ["url"], "additionalProperties": false,
+          "properties": {"url": {"type": "string"}, "anchor": {"type": "string"}}}},
+        "links_complete": {"type": "boolean", "default": false,
+          "description": "True only if every link on the page was collected. Otherwise missing links are never closed."},
+        "access": {"enum": ["public", "private"], "default": "private"},
+        "via": {"enum": ["browser", "ingest"]}
+      }
+    },
+    "judgement": {
+      "description": "Input of `lg judge --file`. The host model's answer to: do we need more pages for the goal?",
+      "type": "object",
+      "required": ["assessment_id", "decision", "missing", "ratings"],
+      "additionalProperties": false,
+      "properties": {
+        "assessment_id": {"type": "integer"},
+        "decision": {"enum": ["enough", "suggest_more"]},
+        "missing": {"type": "array", "items": {"type": "string", "maxLength": 200}, "maxItems": 10},
+        "ratings": {"type": "array", "maxItems": 50, "items": {
+          "type": "object", "required": ["suggestion_id", "rating", "reason"], "additionalProperties": false,
+          "properties": {
+            "suggestion_id": {"type": "integer"},
+            "rating": {"type": "integer", "minimum": 0, "maximum": 5},
+            "reason": {"type": "string", "maxLength": 200}}}}
+      },
+      "if": {"properties": {"decision": {"const": "suggest_more"}}},
+      "then": {"properties": {
+        "missing": {"minItems": 1},
+        "ratings": {"contains": {"properties": {"rating": {"minimum": 3}}}}}}
+    },
+    "graph": {
+      "description": "graph.json. The stable file other tools may read. Major version changes break readers.",
+      "type": "object",
+      "required": ["format", "version", "generated_at", "goal", "assessment", "nodes", "edges", "hidden_private"],
+      "properties": {
+        "format": {"const": "link-graph"},
+        "version": {"type": "string", "pattern": "^1\\."},
+        "generated_at": {"type": "string"},
+        "goal": {"type": ["string", "null"]},
+        "assessment": {"type": ["object", "null"]},
+        "hidden_private": {"type": "integer", "minimum": 0},
+        "nodes": {"type": "array", "items": {
+          "type": "object",
+          "required": ["id", "title", "url", "kind", "status", "group", "depth", "in", "out"],
+          "properties": {
+            "id": {"type": "string"}, "title": {"type": "string"},
+            "url": {"type": ["string", "null"]}, "note": {"type": ["string", "null"]},
+            "kind": {"enum": ["page", "pdf", "json", "file", "repo", "other"]},
+            "status": {"enum": ["discovered", "approved", "fetching", "fetched", "failed", "blocked", "needs_login", "skipped", "dismissed"]},
+            "reason": {"type": ["string", "null"]},
+            "group": {"type": "string"}, "depth": {"type": "integer"},
+            "in": {"type": "integer"}, "out": {"type": "integer"},
+            "words": {"type": "integer"}, "fetched_at": {"type": ["string", "null"]},
+            "suggestion": {"type": ["object", "null"], "properties": {
+              "id": {"type": "integer"}, "score": {"type": "number"}, "rating": {"type": ["integer", "null"]},
+              "reasons": {"type": "array", "items": {"type": "string"}}}}}}},
+        "edges": {"type": "array", "items": {
+          "type": "object", "required": ["from", "to", "kind"],
+          "properties": {
+            "from": {"type": "string"}, "to": {"type": "string"},
+            "kind": {"enum": ["links_to", "contains"]},
+            "anchor": {"type": "string"}, "count": {"type": "integer"}, "closed": {"type": "boolean"}}}}
+      }
+    }
+  }
+}

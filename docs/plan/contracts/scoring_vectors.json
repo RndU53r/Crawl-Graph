@@ -1,0 +1,151 @@
+{
+ "weights": {
+  "relevance": 0.4,
+  "support": 0.2,
+  "novelty": 0.15,
+  "position": 0.15,
+  "locality": 0.1
+ },
+ "position": {
+  "body": 1.0,
+  "list": 0.8,
+  "data": 0.6,
+  "aside": 0.3,
+  "nav": 0.2,
+  "footer": 0.1
+ },
+ "locality": {
+  "same_section": 1.0,
+  "same_host": 0.7,
+  "related_host": 0.5,
+  "external": 0.3
+ },
+ "vectors": [
+  {
+   "name": "strong docs link",
+   "input": {
+    "relevance": 1.0,
+    "distinct_sources": 3,
+    "novelty": 0.8,
+    "position": "body",
+    "locality": "same_section",
+    "boilerplate": false,
+    "generic_anchor": false
+   },
+   "parts": {
+    "relevance": 1.0,
+    "support": 0.6,
+    "novelty": 0.8,
+    "position": 1.0,
+    "locality": 1.0
+   },
+   "penalty": 0,
+   "score": 0.89
+  },
+  {
+   "name": "on-topic external",
+   "input": {
+    "relevance": 0.75,
+    "distinct_sources": 1,
+    "novelty": 0.6,
+    "position": "body",
+    "locality": "external",
+    "boilerplate": false,
+    "generic_anchor": false
+   },
+   "parts": {
+    "relevance": 0.75,
+    "support": 0.3333,
+    "novelty": 0.6,
+    "position": 1.0,
+    "locality": 0.3
+   },
+   "penalty": 0,
+   "score": 0.6367
+  },
+  {
+   "name": "menu link, every page",
+   "input": {
+    "relevance": 0.25,
+    "distinct_sources": 9,
+    "novelty": 0.1,
+    "position": "nav",
+    "locality": "same_host",
+    "boilerplate": true,
+    "generic_anchor": false
+   },
+   "parts": {
+    "relevance": 0.25,
+    "support": 0.8182,
+    "novelty": 0.1,
+    "position": 0.2,
+    "locality": 0.7
+   },
+   "penalty": 0.3,
+   "score": 0.0786
+  },
+  {
+   "name": "'click here' in body",
+   "input": {
+    "relevance": 0.0,
+    "distinct_sources": 1,
+    "novelty": 0.0,
+    "position": "body",
+    "locality": "same_host",
+    "boilerplate": false,
+    "generic_anchor": true
+   },
+   "parts": {
+    "relevance": 0.0,
+    "support": 0.3333,
+    "novelty": 0.0,
+    "position": 1.0,
+    "locality": 0.7
+   },
+   "penalty": 0.1,
+   "score": 0.1867
+  },
+  {
+   "name": "off-topic body link",
+   "input": {
+    "relevance": 0.0,
+    "distinct_sources": 1,
+    "novelty": 0.9,
+    "position": "body",
+    "locality": "external",
+    "boilerplate": false,
+    "generic_anchor": false
+   },
+   "parts": {
+    "relevance": 0.0,
+    "support": 0.3333,
+    "novelty": 0.9,
+    "position": 1.0,
+    "locality": 0.3
+   },
+   "penalty": 0,
+   "score": 0.3817
+  },
+  {
+   "name": "shared by 4 pages",
+   "input": {
+    "relevance": 0.5,
+    "distinct_sources": 4,
+    "novelty": 0.5,
+    "position": "list",
+    "locality": "same_host",
+    "boilerplate": false,
+    "generic_anchor": false
+   },
+   "parts": {
+    "relevance": 0.5,
+    "support": 0.6667,
+    "novelty": 0.5,
+    "position": 0.8,
+    "locality": 0.7
+   },
+   "penalty": 0,
+   "score": 0.5983
+  }
+ ]
+}

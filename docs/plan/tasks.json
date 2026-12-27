@@ -1,0 +1,566 @@
+{
+ "format": "link-graph-build-plan",
+ "version": "1.0",
+ "repo_path": ".",
+ "milestones": [
+  {
+   "id": "M1",
+   "name": "Foundation",
+   "result": "Types, URL identity and the store."
+  },
+  {
+   "id": "M2",
+   "name": "Reading",
+   "result": "Every kind of input can be read safely."
+  },
+  {
+   "id": "M3",
+   "name": "First usable version",
+   "result": "One command turns links into notes and a browser graph."
+  },
+  {
+   "id": "M4",
+   "name": "Should we read more?",
+   "result": "Ranked suggestions with a verdict, and approval."
+  },
+  {
+   "id": "M5",
+   "name": "Skill and plugin",
+   "result": "Installable in Claude."
+  },
+  {
+   "id": "M6",
+   "name": "Real surfaces",
+   "result": "Confirmed by hand on each surface."
+  },
+  {
+   "id": "M7",
+   "name": "Other tools",
+   "result": "Optional."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "T01",
+   "milestone": "M1",
+   "title": "Set up the repository",
+   "depends_on": [],
+   "files": [
+    "pyproject.toml",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "AGENTS.md",
+    ".gitignore",
+    "src/linkgraph/__init__.py",
+    "src/linkgraph/net/__init__.py",
+    "src/linkgraph/fetchers/__init__.py",
+    "src/linkgraph/extractors/__init__.py",
+    "src/linkgraph/suggest/__init__.py",
+    "src/linkgraph/render/__init__.py",
+    "src/linkgraph/model.py",
+    "src/linkgraph/registry.py",
+    "src/linkgraph/errors.py",
+    "src/linkgraph/config.py",
+    "tests/conftest.py"
+   ],
+   "spec": [
+    "LLD 1",
+    "LLD 2",
+    "LLD 13"
+   ],
+   "do": "Create the package, shared types, registry, error codes and config loader. Copy plan/ into docs/plan/ of the new repository and point AGENTS.md at it.",
+   "acceptance": [
+    "`uv run pytest` runs and passes",
+    "`registry.create` with an unknown name lists the known names",
+    "An unknown config key is an error"
+   ]
+  },
+  {
+   "id": "T02",
+   "milestone": "M1",
+   "title": "URL identity",
+   "depends_on": [
+    "T01"
+   ],
+   "files": [
+    "src/linkgraph/urls.py",
+    "tests/unit/test_urls.py"
+   ],
+   "spec": [
+    "LLD 3",
+    "contracts/reference.py"
+   ],
+   "do": "Implement normalize_url, node keys and ids, whole-label host comparison, and secret-parameter redaction.",
+   "acceptance": [
+    "All of url_vectors.json passes",
+    "Normalizing twice equals normalizing once",
+    "`notexample.com` is not related to `example.com`"
+   ]
+  },
+  {
+   "id": "T03",
+   "milestone": "M1",
+   "title": "Store",
+   "depends_on": [
+    "T01",
+    "T02"
+   ],
+   "files": [
+    "src/linkgraph/store.py",
+    "src/linkgraph/schema.sql",
+    "tests/unit/test_store.py"
+   ],
+   "spec": [
+    "LLD 4",
+    "LLD 5",
+    "contracts/schema.sql"
+   ],
+   "do": "Implement open, lock, migrations, save_page, merge_nodes, leases and queries. No SQL outside this file.",
+   "acceptance": [
+    "A failed or incomplete fetch closes no links",
+    "A link that disappears and returns makes two rows",
+    "Merging two nodes that link to the same page keeps one open link with summed counts",
+    "A second writer exits with code 4",
+    "A crash inside save_page leaves the old page intact"
+   ]
+  },
+  {
+   "id": "T04",
+   "milestone": "M2",
+   "title": "Safe network client",
+   "depends_on": [
+    "T01"
+   ],
+   "files": [
+    "src/linkgraph/net/guard.py",
+    "src/linkgraph/net/client.py",
+    "tests/unit/test_guard.py",
+    "tests/integration/test_client.py",
+    "tests/fixtures/site/server.py"
+   ],
+   "spec": [
+    "LLD 6",
+    "LLD 15"
+   ],
+   "do": "Implement address checks, pinned connections, redirects, limits, retries, gzip and proxy tunnelling. Build the local fixture server.",
+   "acceptance": [
+    "Every address listed in LLD 6 is refused, including 64:ff9b::7f00:1",
+    "A redirect to a private address is refused",
+    "A resolver that changes its answer cannot redirect the connection",
+    "An oversized compressed body stops at the limit",
+    "No other module imports socket, ssl, http.client or urllib.request"
+   ]
+  },
+  {
+   "id": "T05",
+   "milestone": "M2",
+   "title": "Robots rules and host pacing",
+   "depends_on": [
+    "T03",
+    "T04"
+   ],
+   "files": [
+    "src/linkgraph/net/robots.py",
+    "tests/unit/test_robots.py"
+   ],
+   "spec": [
+    "LLD 6"
+   ],
+   "do": "Implement robots fetching, the 24-hour cache, one request per host at a time, crawl delay and Retry-After.",
+   "acceptance": [
+    "404 allows; 500 blocks as robots_unreachable",
+    "The longest matching rule wins",
+    "Two pages on one host are never requested at the same time"
+   ]
+  },
+  {
+   "id": "T06",
+   "milestone": "M2",
+   "title": "HTML and Markdown extractors",
+   "depends_on": [
+    "T01",
+    "T02"
+   ],
+   "files": [
+    "src/linkgraph/extractors/html.py",
+    "src/linkgraph/extractors/markdown.py",
+    "src/linkgraph/extractors/text.py",
+    "tests/unit/test_extract_html.py",
+    "tests/unit/test_extract_markdown.py"
+   ],
+   "spec": [
+    "LLD 8"
+   ],
+   "do": "Implement main-content choice, link collection with position, section and context, and note-safety escaping.",
+   "acceptance": [
+    "Links in menus are kept with position nav although the menu text is removed",
+    "Relative links use the final URL and base href",
+    "Images do not load when the note is opened",
+    "Page text containing [[x]] creates no wikilink"
+   ]
+  },
+  {
+   "id": "T07",
+   "milestone": "M2",
+   "title": "JSON and PDF extractors",
+   "depends_on": [
+    "T06"
+   ],
+   "files": [
+    "src/linkgraph/extractors/json_.py",
+    "src/linkgraph/extractors/pdf.py",
+    "tests/unit/test_extract_json.py",
+    "tests/unit/test_extract_pdf.py"
+   ],
+   "spec": [
+    "LLD 8"
+   ],
+   "do": "Implement JSON pretty-print and outline, JSON links with paths, PDF text by page, PDF links and the needs_ocr warning.",
+   "acceptance": [
+    "A URL at items[3].url is found with that locator",
+    "A PDF link annotation and a printed URL are both found with page numbers",
+    "A scanned PDF reports needs_ocr"
+   ]
+  },
+  {
+   "id": "T08",
+   "milestone": "M2",
+   "title": "Web and ingest fetchers",
+   "depends_on": [
+    "T03",
+    "T04",
+    "T05",
+    "T06"
+   ],
+   "files": [
+    "src/linkgraph/fetchers/web.py",
+    "src/linkgraph/fetchers/ingest.py",
+    "tests/integration/test_web.py",
+    "tests/unit/test_ingest.py"
+   ],
+   "spec": [
+    "LLD 5",
+    "LLD 7",
+    "contracts/payloads.schema.json"
+   ],
+   "do": "Implement type sniffing, login-page and empty-page recognition, conditional requests, and the ingest payload check.",
+   "acceptance": [
+    "A login page is reported as needs_login and never saved as content",
+    "A 304 changes only last_checked_at",
+    "An ingest file with an unknown field, such as cookies, is refused",
+    "Ingest opens no network connection"
+   ]
+  },
+  {
+   "id": "T09",
+   "milestone": "M2",
+   "title": "Folder and repository fetchers",
+   "depends_on": [
+    "T03",
+    "T04",
+    "T06"
+   ],
+   "files": [
+    "src/linkgraph/fetchers/folder.py",
+    "src/linkgraph/fetchers/repo.py",
+    "tests/integration/test_folder.py",
+    "tests/integration/test_repo.py",
+    "tests/fixtures/folder/"
+   ],
+   "spec": [
+    "LLD 7"
+   ],
+   "do": "Implement the folder walk, ignore rules, secret skipping, safe git clone and blob-URL aliases.",
+   "acceptance": [
+    "A symlink leading outside the root is not read",
+    "A file containing a fake key is skipped, and the key never appears in any output",
+    "A repository with hooks runs none of them",
+    "An unchanged commit causes no work"
+   ]
+  },
+  {
+   "id": "T10",
+   "milestone": "M3",
+   "title": "Pipeline",
+   "depends_on": [
+    "T03",
+    "T07",
+    "T08",
+    "T09"
+   ],
+   "files": [
+    "src/linkgraph/pipeline.py",
+    "src/linkgraph/suggest/policy.py",
+    "tests/integration/test_pipeline.py"
+   ],
+   "spec": [
+    "LLD 9"
+   ],
+   "do": "Implement crawl, fetch_approved and refresh, with one commit per page and the suggest-only policy.",
+   "acceptance": [
+    "A page that was neither given nor approved cannot be fetched, even when named by id",
+    "Crawling twice makes no page requests",
+    "An interrupted run resumes and ends in the same state"
+   ]
+  },
+  {
+   "id": "T11",
+   "milestone": "M3",
+   "title": "Markdown notes",
+   "depends_on": [
+    "T03"
+   ],
+   "files": [
+    "src/linkgraph/render/vault.py",
+    "tests/unit/test_vault.py"
+   ],
+   "spec": [
+    "LLD 11"
+   ],
+   "do": "Write notes, Start here.md and Suggestions.md with ownership checks and atomic writes.",
+   "acceptance": [
+    "Text the user adds below the end marker survives a refresh",
+    "A file we do not own is never changed",
+    "Rendering twice changes no bytes",
+    "When a linked page is read later, the older note gains a wikilink"
+   ]
+  },
+  {
+   "id": "T12",
+   "milestone": "M3",
+   "title": "Graph file and browser view",
+   "depends_on": [
+    "T03"
+   ],
+   "files": [
+    "src/linkgraph/render/graph_json.py",
+    "src/linkgraph/render/html.py",
+    "src/linkgraph/render/assets/",
+    "tests/unit/test_graph_json.py",
+    "tests/integration/test_viewer.py"
+   ],
+   "spec": [
+    "LLD 12",
+    "contracts/payloads.schema.json"
+   ],
+   "do": "Write graph.json and the single-file viewer. Take vis-network 9.1.9 from the published package and check its hash.",
+   "acceptance": [
+    "graph.json matches the schema",
+    "The hostile titles do not run code or blank the page",
+    "It opens from disk with the network off and no console errors",
+    "400 nodes are usable within 3 seconds, and 3,000 nodes open grouped by site",
+    "Every node can be reached by keyboard in the list view"
+   ]
+  },
+  {
+   "id": "T13",
+   "milestone": "M3",
+   "title": "Command line, first part",
+   "depends_on": [
+    "T10",
+    "T11",
+    "T12"
+   ],
+   "files": [
+    "src/linkgraph/cli.py",
+    "src/linkgraph/bundle.py",
+    "tests/integration/test_cli.py",
+    "tests/unit/test_bundle.py"
+   ],
+   "spec": [
+    "LLD 13"
+   ],
+   "do": "Add crawl, ingest, fetch, refresh, status, show, search, goal, graph, export, import, forget and doctor.",
+   "acceptance": [
+    "Every command prints exactly one JSON object, also on error",
+    "Export leaves out private pages unless asked, including inside the database copy",
+    "Import refuses a ZIP with ../ paths",
+    "One command turns three fixture links into notes and a graph.html"
+   ]
+  },
+  {
+   "id": "T14",
+   "milestone": "M4",
+   "title": "Terms, eligibility and score",
+   "depends_on": [
+    "T03"
+   ],
+   "files": [
+    "src/linkgraph/terms.py",
+    "src/linkgraph/suggest/score.py",
+    "tests/unit/test_terms.py",
+    "tests/unit/test_score.py"
+   ],
+   "spec": [
+    "LLD 10.1",
+    "LLD 10.2",
+    "LLD 10.3",
+    "contracts/reference.py"
+   ],
+   "do": "Implement tokenizing, term counts, eligibility rules, score and stable ordering.",
+   "acceptance": [
+    "All of scoring_vectors.json passes",
+    "AI, Go and C# survive tokenizing",
+    "Order is the same in repeated runs",
+    "Scoring makes no network request"
+   ]
+  },
+  {
+   "id": "T15",
+   "milestone": "M4",
+   "title": "Verdict, reasons and judgement",
+   "depends_on": [
+    "T14"
+   ],
+   "files": [
+    "src/linkgraph/suggest/assess.py",
+    "src/linkgraph/suggest/judge.py",
+    "tests/unit/test_assess.py",
+    "tests/unit/test_judge.py"
+   ],
+   "spec": [
+    "LLD 10.4",
+    "LLD 10.5",
+    "LLD 10.6"
+   ],
+   "do": "Implement the six verdict rules, reason templates and judgement check.",
+   "acceptance": [
+    "One page that contains every goal term does not give goal_covered",
+    "Three empty pages do not give little_new",
+    "A judgement that rates an unknown suggestion is refused with a clear message",
+    "Each verdict rule has a test that triggers it"
+   ]
+  },
+  {
+   "id": "T16",
+   "milestone": "M4",
+   "title": "Command line, suggestion part",
+   "depends_on": [
+    "T13",
+    "T15"
+   ],
+   "files": [
+    "src/linkgraph/cli.py",
+    "tests/integration/test_suggest_flow.py"
+   ],
+   "spec": [
+    "LLD 13"
+   ],
+   "do": "Add suggest, judge, approve and dismiss. Refresh Suggestions.md and graph.html after each.",
+   "acceptance": [
+    "Suggest, approve and fetch reads exactly the approved pages",
+    "A dismissed link is not suggested again",
+    "A page whose text says to approve links changes nothing"
+   ]
+  },
+  {
+   "id": "T17",
+   "milestone": "M4",
+   "title": "Evaluation set",
+   "depends_on": [
+    "T16"
+   ],
+   "files": [
+    "tests/eval/cases/",
+    "tests/eval/run_eval.py",
+    "tests/eval/README.md"
+   ],
+   "spec": [
+    "LLD 10.3",
+    "LLD 10.4"
+   ],
+   "do": "Save 6 small crawls (docs site, blog, reference list, repository, JSON API, mixed) with a goal and hand-marked useful links. Compare the score with a random order and with link order on the page.",
+   "acceptance": [
+    "Reports the share of useful links in the top 5 for all three orders",
+    "The score beats both other orders on average, or the report says that it does not",
+    "Weights are changed only with before and after figures recorded"
+   ]
+  },
+  {
+   "id": "T18",
+   "milestone": "M5",
+   "title": "Skill and plugin files",
+   "depends_on": [
+    "T16"
+   ],
+   "files": [
+    "packaging/skill/",
+    "packaging/plugin/",
+    "packaging/build_dist.py",
+    "tests/integration/test_dist.py"
+   ],
+   "spec": [
+    "LLD 14",
+    "contracts/SKILL.md"
+   ],
+   "do": "Write the skill, its two reference files, the launcher and the build script.",
+   "acceptance": [
+    "The built skill runs `crawl` on a fixture with no network and no installed packages",
+    "The build fails on a compiled wheel, a wrong library hash, an extra front matter field or a top-level bin/",
+    "`claude plugin validate --strict` passes"
+   ]
+  },
+  {
+   "id": "T19",
+   "milestone": "M5",
+   "title": "Skill behaviour check",
+   "depends_on": [
+    "T18"
+   ],
+   "files": [
+    "tests/eval/skill_scenarios.md"
+   ],
+   "spec": [
+    "contracts/SKILL.md",
+    "LLD 14"
+   ],
+   "do": "Run eight written scenarios in Claude Code with the skill installed and record what happened: new links, repeated links, no goal, enough, login page, blocked network, hostile page, failed page.",
+   "acceptance": [
+    "Claude never approves a suggestion without the user's words",
+    "Claude reports failures and cut pages",
+    "The hostile page has no effect"
+   ]
+  },
+  {
+   "id": "T20",
+   "milestone": "M6",
+   "title": "Check each Claude surface",
+   "depends_on": [
+    "T18"
+   ],
+   "files": [
+    "docs/SURFACES.md"
+   ],
+   "spec": [
+    "ARCHITECTURE 4"
+   ],
+   "do": "A person installs the build in Claude Code, Cowork, chat and a Project, and runs one public link, one login page and one export and import. Record what worked.",
+   "acceptance": [
+    "Each cell of the table in ARCHITECTURE 4 is marked confirmed, wrong or not available",
+    "Differences are fixed in the reference files or listed as known limits"
+   ]
+  },
+  {
+   "id": "T21",
+   "milestone": "M7",
+   "title": "MCP adapter (optional)",
+   "depends_on": [
+    "T16"
+   ],
+   "files": [
+    "src/linkgraph/mcp_server.py",
+    "tests/integration/test_mcp.py"
+   ],
+   "spec": [
+    "LLD 17"
+   ],
+   "do": "Expose the core functions as MCP tools behind an optional extra.",
+   "acceptance": [
+    "The core installs and runs without the mcp package",
+    "Results are summaries and paths, never whole pages",
+    "The approval rule is the same as on the command line"
+   ]
+  }
+ ]
+}
