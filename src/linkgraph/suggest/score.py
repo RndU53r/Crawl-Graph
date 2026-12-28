@@ -31,6 +31,7 @@ _UNSUPPORTED = frozenset(_EXTENSIONS.split())
 _ACTIONS = frozenset({"logout", "signout", "delete", "remove", "unsubscribe", "addtocart", "share"})
 _DATED = re.compile(r"/(19|20)\d\d[/-](0?[1-9]|1[0-2])(?=[/-]|$)")
 _SEPARATORS = re.compile(r"[-_./]")
+_TEMPLATE = re.compile(r"\{[^{}]*\}")      # "releases{/id}", as APIs print them
 
 
 @dataclass(frozen=True)
@@ -91,7 +92,7 @@ def exclusion(url: str, dated_pages: Counter) -> str | None:
     names = [s.rsplit(".", 1)[0] for s in segments] + [key for key, _ in params]
     if any(re.sub(r"[-_ +]", "", n.lower()) in _ACTIONS for n in names):
         return "action_link"
-    if (len(segments) > 8 or len(params) > 4 or max(Counter(segments).values(), default=0) >= 3
+    if (_TEMPLATE.search(path) or len(segments) > 8 or len(params) > 4 or max(Counter(segments).values(), default=0) >= 3
             or (_DATED.search(path) and dated_pages[split.hostname] > 20)):
         return "trap_pattern"
     host = split.hostname or ""

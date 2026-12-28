@@ -69,6 +69,7 @@ HOME = "https://docs.example.com/api/index"
     ("http://127.0.0.1/x", "private_address"),
     ("http://[::1]/x", "private_address"),
     ("http://localhost:8000/x", "private_address"),
+    ("https://api.e.com/releases%7B/id%7D", "trap_pattern"),
     ("https://e.com/shared/guide", None),
     ("https://e.com/2024/05/post", None),
 ])
