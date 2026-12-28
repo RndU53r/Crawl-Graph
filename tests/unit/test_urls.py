@@ -63,3 +63,11 @@ def test_redaction(raw, shown):
 
 def test_short_names_survive_tokenizing():
     assert terms.tokenize("The AI, Go and C# classes.") == ["ai", "go", "c#", "classe"]
+
+
+@pytest.mark.parametrize("name", [
+    "X-Goog-Signature", "X-Goog-Credential", "client_secret", "db_password", "request-signature",
+    "jwt", "pwd", "sessionid", "AWSAccessKeyId", "GoogleAccessId"])
+def test_more_secret_parameter_names_are_redacted(name):
+    from linkgraph.urls import redact_url
+    assert redact_url(f"https://e.com/a?{name}=S1&page=2") == "https://e.com/a?page=2"

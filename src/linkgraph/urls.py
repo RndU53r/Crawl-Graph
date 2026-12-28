@@ -8,7 +8,8 @@ TRACKING = frozenset({"gclid", "fbclid", "msclkid", "mc_cid", "mc_eid", "igshid"
 _UNRESERVED = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
 _HOST = re.compile(r"[a-z0-9_.-]+|[0-9a-f:.]+(%[a-z0-9_.-]+)?")
 _SECRET_NAMES = frozenset({"token", "key", "sig", "signature", "secret", "code", "session",
-                           "access_token", "api_key", "apikey", "auth", "password", "passwd"})
+                           "access_token", "api_key", "apikey", "auth", "password", "passwd",
+                           "pwd", "jwt", "sessionid", "awsaccesskeyid", "googleaccessid"})
 
 
 def _percent(text: str, safe: str) -> str:
@@ -119,7 +120,8 @@ def same_site(a: str, b: str) -> bool:
 def _is_secret(name: str) -> bool:
     # Decode first: "%74oken" names the same parameter as "token".
     name = unquote_plus(name).strip().lower()
-    return name in _SECRET_NAMES or name.startswith("x-amz-") or name.endswith(("_token", "_key"))
+    return (name in _SECRET_NAMES or name.startswith(("x-amz-", "x-goog-"))
+            or name.endswith(("_token", "_key", "_secret", "_password", "-signature")))
 
 
 def _clean(query: str) -> str:

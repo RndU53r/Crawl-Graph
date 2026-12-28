@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 from ..errors import LinkGraphError
 from ..model import Fetched, Limits, SourceRef
@@ -51,7 +51,12 @@ def blob_url(clone_url: str, branch: str, relpath: str) -> str | None:
     base = clone_url.removesuffix(".git")
     host = urlsplit(clone_url).hostname
     middle = {"github.com": "blob", "gitlab.com": "-/blob", "bitbucket.org": "src"}.get(host)
-    return f"{base}/{middle}/{branch}/{relpath}" if middle else None
+    if not middle:
+        return None
+    # File and branch names come from the repository: a literal "%2e%2e" must not become "..".
+    branch, relpath = (quote(part, safe="/!$&'()*+,;=:@", errors="surrogateescape")
+                       for part in (branch, relpath))
+    return f"{base}/{middle}/{branch}/{relpath}"
 
 
 def _environment(home: str, clone_url: str) -> dict:

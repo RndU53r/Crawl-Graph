@@ -94,3 +94,11 @@ def test_percent_in_a_host_is_refused(tmp_path, guard):
     with pytest.raises(LinkGraphError) as caught:
         RepoFetcher(tmp_path, guard).clone("https://e%2ecom/x.git", None, "x", Limits())
     assert caught.value.code == "private_address"
+
+
+def test_file_names_cannot_climb_out_of_their_repository():
+    from linkgraph.fetchers.repo import blob_url
+    from linkgraph.urls import normalize_url
+    address = blob_url("https://github.com/o/r.git", "main", "%2e%2e/%2E%2E/%2e%2e/other/x.md")
+    assert normalize_url(address).startswith("https://github.com/o/r/blob/main/")
+    assert blob_url("https://github.com/o/r.git", "main", "a (1)#?.md").endswith("/a%20(1)%23%3F.md")
