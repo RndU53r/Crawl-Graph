@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 
@@ -28,3 +29,19 @@ def site():
 def guard():
     from server import LocalGuard
     return LocalGuard()
+
+
+@pytest.fixture
+def lg(capsys, guard, tmp_path):
+    from linkgraph.cli import main
+
+    ws = tmp_path / "ws"
+
+    def run(*args, workspace=ws):
+        code = main([*args, "--workspace", str(workspace)], guard=guard)
+        out = capsys.readouterr().out
+        assert out.count("\n") == 1
+        return code, json.loads(out)
+
+    run.ws, run.tmp = ws, tmp_path
+    return run

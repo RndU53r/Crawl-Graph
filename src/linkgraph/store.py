@@ -645,6 +645,32 @@ class Store:
                 "UPDATE suggestions SET rating=? WHERE assessment_id=? AND suggestion_id=?",
                 [(r["rating"], assessment_id, r["suggestion_id"]) for r in judgement["ratings"]])
 
+    def current_suggestions(self) -> tuple[dict | None, list[dict]]:
+        """The latest assessment and its suggestions still waiting for an answer, best first:
+        Claude's rating if there is one, then score."""
+        row = self.db.execute(
+            "SELECT * FROM assessments ORDER BY assessment_id DESC LIMIT 1").fetchone()
+        if row is None:
+            return None, []
+        return dict(row), self._all(
+            "SELECT s.* FROM suggestions s JOIN nodes n ON n.node_id=s.node_id "
+            "WHERE s.assessment_id=? AND s.decision='pending' AND n.status='discovered' "
+            "ORDER BY IFNULL(s.rating,-1) DESC, s.score DESC, s.rank", (row["assessment_id"],))
+
+    def suggestion(self, suggestion_id: int) -> dict | None:
+        row = self.db.execute("SELECT * FROM suggestions WHERE suggestion_id=?",
+                              (suggestion_id,)).fetchone()
+        return dict(row) if row else None
+
+    def record_decision(self, suggestion_id: int, decision: str) -> None:
+        """The user's answer. Approval only marks the page; fetching is a separate step."""
+        status = {"approved": "approved", "dismissed": "dismissed"}[decision]
+        with self.transaction():
+            row = self.suggestion(suggestion_id)
+            self.db.execute("UPDATE suggestions SET decision=?, decided_at=? "
+                            "WHERE suggestion_id=?", (decision, self.now(), suggestion_id))
+            self.set_status(row["node_id"], status)
+
     # -- goal, hosts, owned files ----------------------------------------------
 
     def set_goal(self, text: str) -> None:

@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from ..model import Node, RenderOptions, RenderResult
+from ..model import REASON_TEXT, Node, RenderOptions, RenderResult
 from ..sanitize import escape_label, neutralise_value, safe_markdown
 from ..store import content_hash
 from .common import group_of, inside, link_target, redact_text, slug, web_url, write_atomic
@@ -36,8 +36,8 @@ class VaultRenderer:
             self._write(store, out, paths[node.node_id], node.node_id, text, owned, result)
         self._write(store, out, "Start here.md", None,
                     self._start(store, nodes, snapshots, paths), owned, result)
-        self._write(store, out, "Suggestions.md", None,
-                    f"{START}\n# Suggestions\n\nNo suggestions yet.\n{END}", owned, result)
+        self._write(store, out, "Suggestions.md", None, self._suggestions(store, nodes),
+                    owned, result)
         return result
 
     def _new_path(self, out: Path, node: Node, sources: dict, taken: set) -> str:
@@ -94,6 +94,25 @@ class VaultRenderer:
                 lines.append("")
         return "\n".join(lines).rstrip("\n") + "\n" + END
 
+    def _suggestions(self, store, nodes) -> str:
+        assessment, waiting = store.current_suggestions()
+        lines = [START, "# Suggestions", ""]
+        if assessment:
+            lines += [f"**Verdict:** {assessment['verdict']}. "
+                      f"{REASON_TEXT.get(assessment['reason_code'], '')}".rstrip(), ""]
+        if not waiting:
+            lines.append("No suggestions waiting." if assessment else "No suggestions yet.")
+        for row in waiting:
+            node = nodes[row["node_id"]]
+            address = web_url(node)
+            label = escape_label(redact_text(address or node.fetch_ref), 120)
+            link = f"[{label}]({link_target(address)})" if address else label
+            rating = f", rated {row['rating']} of 5" if row["rating"] is not None else ""
+            lines.append(f"- **S{row['suggestion_id']}** {link} (score {row['score']:.2f}{rating})")
+            lines += [f"  - {escape_label(redact_text(r), 300)}"
+                      for r in json.loads(row["reasons_json"])]
+        return "\n".join(lines).rstrip("\n") + "\n" + END
+
     def _start(self, store, nodes, snapshots, paths) -> str:
         counts: dict[str, int] = {}
         for node in nodes.values():
@@ -101,6 +120,10 @@ class VaultRenderer:
         lines = [START, "# Start here", ""]
         goal = store.goal()
         lines += [f"**Goal:** {escape_label(redact_text(goal), 500)}" if goal else "No goal set.", ""]
+        assessment, _ = store.current_suggestions()
+        if assessment:
+            lines += [f"**Verdict:** {assessment['verdict']}. "
+                      f"{REASON_TEXT.get(assessment['reason_code'], '')}".rstrip(), ""]
         lines += [f"- {status}: {count}" for status, count in sorted(counts.items())]
         lines += ["", "[Open the graph](graph.html) · [[Suggestions]]", ""]
         recent = sorted(snapshots, key=lambda i: (snapshots[i]["fetched_at"], i), reverse=True)

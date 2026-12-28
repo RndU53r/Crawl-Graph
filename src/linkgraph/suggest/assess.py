@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 from .. import urls
 from ..config import Config
 from ..fetchers.repo import parse_repo_url
+from ..model import REASON_TEXT
 from ..render.common import redact_text
 from ..sanitize import clean_inline
 from ..terms import tokenize
@@ -14,16 +15,6 @@ from .score import Candidate, rank, shortlist
 GAIN_PAGES = 3
 NOTES_TO_READ = 5
 MAX_REASONS = 3
-
-REASON_TEXT = {
-    "no_links_left": "There is no unread link left to follow.",
-    "only_weak_links": "Only weak links are left.",
-    "goal_covered": "The pages read already cover the goal.",
-    "little_new": "Recent pages added little that was new.",
-    "goal_gaps": "Parts of the goal are not covered yet.",
-    "new_material": "The unread links look likely to add something new.",
-    "judged_enough": "Claude judged that the pages read are enough for the goal.",
-}
 
 
 def goal_words(goal: str) -> dict[str, str]:

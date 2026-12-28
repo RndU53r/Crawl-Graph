@@ -5,6 +5,17 @@ from typing import Protocol
 
 MB = 1024 * 1024
 
+# One sentence for each reason code a verdict can carry.
+REASON_TEXT = {
+    "no_links_left": "There is no unread link left to follow.",
+    "only_weak_links": "Only weak links are left.",
+    "goal_covered": "The pages read already cover the goal.",
+    "little_new": "Recent pages added little that was new.",
+    "goal_gaps": "Parts of the goal are not covered yet.",
+    "new_material": "The unread links look likely to add something new.",
+    "judged_enough": "Claude judged that the pages read are enough for the goal.",
+}
+
 
 @dataclass(frozen=True)
 class Limits:

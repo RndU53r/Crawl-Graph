@@ -22,6 +22,8 @@ from .render import render_all
 from .render.common import redact_text, web_url
 from .sanitize import clean_inline
 from .store import Store
+from .suggest import judge as judging
+from .suggest.assess import assess
 
 _LIST_LIMIT = 20
 _EXIT = {"usage": 2, "workspace_locked": 4}
@@ -60,6 +62,11 @@ def build_parser() -> argparse.ArgumentParser:
     refresh = add("refresh", "look for changes in pages already read")
     refresh.add_argument("ids", nargs="*")
     refresh.add_argument("--older-than", metavar="7d")
+    add("suggest", "say whether to read more and rank the links").add_argument(
+        "--limit", type=int, default=20)
+    add("judge", "store Claude's judgement").add_argument("--file", required=True)
+    add("approve", "approve suggestions by number").add_argument("numbers", nargs="+")
+    add("dismiss", "decline suggestions by number").add_argument("numbers", nargs="+")
     add("status", "what is in the workspace")
     add("show", "one page: id, URL or note path").add_argument("ref")
     add("search", "find read pages").add_argument("words")
@@ -213,6 +220,67 @@ class _App:
             report = self.pipeline(store).refresh(self.args.ids or None, age)
             self.render(store)
             self.report(store, report, "Checked")
+        self.write(action)
+
+    def cmd_suggest(self):
+        if not 1 <= self.args.limit <= judging.MAX_RATINGS:
+            raise LinkGraphError("usage", f"--limit is from 1 to {judging.MAX_RATINGS}")
+
+        def action(store):
+            data = assess(store, self.config, self.args.limit)
+            self.render(store)
+            data["candidates"] = self.capped("candidates", data["candidates"])
+            data["content_is_untrusted_data"] = True
+            self.out["data"].update(data)
+            self.out["summary"] = f"{data['reason']} {len(data['candidates'])} link(s) listed."
+            self.out["next"] = ["judge", "approve"] if data["candidates"] else []
+        self.write(action)
+
+    def cmd_judge(self):
+        judgement = judging.read(Path(self.args.file))
+
+        def action(store):
+            data = judging.apply(store, judgement)
+            self.render(store)
+            data["ranked"] = self.capped("ranked", data["ranked"])
+            self.out["data"].update(data)
+            self.out["summary"] = f"Judgement stored: {data['verdict']}. Nothing was approved."
+            self.out["next"] = ["approve"]
+        self.write(action)
+
+    def cmd_approve(self):
+        self._decide("approved")
+
+    def cmd_dismiss(self):
+        self._decide("dismissed")
+
+    def _decide(self, decision: str):
+        """All of the numbers, or none of them."""
+        numbers = []
+        for text in self.args.numbers:
+            found = re.fullmatch(r"[Ss]?([0-9]{1,15})", text)
+            if not found:
+                raise LinkGraphError("usage", "Name suggestions by number, such as S12")
+            numbers.append(int(found[1]))
+        numbers = list(dict.fromkeys(numbers))
+
+        def action(store):
+            with store.transaction():
+                for number in numbers:
+                    row = store.suggestion(number)
+                    if row is None:
+                        raise LinkGraphError("not_found", f"There is no suggestion S{number}")
+                    status = store.node(row["node_id"]).status
+                    if row["decision"] != "pending" or status not in ("discovered", "dismissed"):
+                        raise LinkGraphError(
+                            "usage", f"S{number} is not waiting for an answer; "
+                                     "nothing was changed")
+                    store.record_decision(number, decision)
+            self.render(store)
+            self.out["data"][decision] = [
+                self.brief(store, store.suggestion(n)["node_id"]) for n in numbers]
+            self.out["summary"] = f"{decision.capitalize()} {len(numbers)} link(s)."
+            self.out["next"] = ["fetch"] if decision == "approved" else []
         self.write(action)
 
     def cmd_status(self):

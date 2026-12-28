@@ -17,6 +17,9 @@ Open `../demo/graph.html` in a browser, or open `../demo` as an Obsidian vault.
 | Command | Does |
 |---|---|
 | `crawl <link, file, folder or repository> ...` | Reads only what you name |
+| `suggest` | Says whether to read more and ranks the unread links |
+| `approve S12`, `dismiss S13` | Records your answer; reads nothing |
+| `fetch` | Reads the approved pages |
 | `status`, `search "<words>"`, `show <link>` | Looks things up |
 | `refresh` | Checks read pages for changes |
 | `export --out F`, `import F` | Moves a workspace |

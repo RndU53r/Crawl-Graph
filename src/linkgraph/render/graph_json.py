@@ -31,6 +31,11 @@ def build(store, options: RenderOptions) -> dict:
         edges.append({"from": link["src_id"], "to": link["dst_id"], "kind": link["kind"],
                       "anchor": clean_inline(redact_text(link["anchor"])),
                       "count": link["occurrences"], "closed": closed})
+    assessment, waiting = store.current_suggestions()
+    suggested = {row["node_id"]: {
+        "id": row["suggestion_id"], "score": row["score"], "rating": row["rating"],
+        "reasons": [clean_inline(redact_text(r), 300) for r in json.loads(row["reasons_json"])]}
+        for row in waiting}
     items, stamp = [], ""
     for node in sorted(shown, key=lambda n: n.node_id):
         snapshot = snapshots.get(node.node_id)
@@ -46,10 +51,12 @@ def build(store, options: RenderOptions) -> dict:
             "depth": node.depth, "in": degree_in.get(node.node_id, 0),
             "out": degree_out.get(node.node_id, 0),
             "words": snapshot["word_count"] if snapshot else 0,
-            "fetched_at": snapshot["fetched_at"] if snapshot else None, "suggestion": None})
+            "fetched_at": snapshot["fetched_at"] if snapshot else None, "suggestion": suggested.get(node.node_id)})
     goal = store.goal()
     return {"format": "link-graph", "version": "1.0", "generated_at": options.now or stamp,
-            "goal": redact_text(goal) if goal else None, "assessment": None,
+            "goal": redact_text(goal) if goal else None, "assessment": {"id": assessment["assessment_id"], "verdict": assessment["verdict"],
+                                             "reason_code": assessment["reason_code"]}
+            if assessment else None,
             "hidden_private": len(hidden), "nodes": items, "edges": edges}
 
 

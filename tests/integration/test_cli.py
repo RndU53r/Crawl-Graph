@@ -5,23 +5,9 @@ import zipfile
 import pytest
 from server import html
 
-from linkgraph.cli import main, workspace_path
+from linkgraph.cli import workspace_path
 
 WORDS = "plain words about rate limits " * 20
-
-
-@pytest.fixture
-def lg(capsys, guard, tmp_path):
-    ws = tmp_path / "ws"
-
-    def run(*args, workspace=ws):
-        code = main([*args, "--workspace", str(workspace)], guard=guard)
-        out = capsys.readouterr().out
-        assert out.count("\n") == 1
-        return code, json.loads(out)
-
-    run.ws, run.tmp = ws, tmp_path
-    return run
 
 
 def three(site):
