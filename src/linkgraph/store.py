@@ -549,6 +549,27 @@ class Store:
                 (*likes, limit))
         return [r[0] for r in rows]
 
+    # -- what scoring reads ------------------------------------------------------
+
+    def read_nodes(self) -> list[Node]:
+        """Every node that has been read at least once."""
+        return [Node(**dict(r)) for r in self.db.execute(
+            f"SELECT {_NODE_COLUMNS} FROM nodes WHERE current_snapshot_id IS NOT NULL "
+            "ORDER BY node_id")]
+
+    def term_totals(self) -> dict[str, int]:
+        """How often each term occurs across the pages read."""
+        return dict(self.db.execute(
+            "SELECT term, SUM(tf) FROM page_terms GROUP BY term ORDER BY term").fetchall())
+
+    def strongest_terms(self, limit: int) -> list[str]:
+        """Top terms of the pages the user gave; title and heading words count three times."""
+        return [r[0] for r in self.db.execute(
+            "SELECT p.term FROM page_terms p JOIN nodes n ON n.node_id=p.node_id "
+            "WHERE n.origin='user' GROUP BY p.term "
+            "ORDER BY SUM(CASE WHEN p.in_title THEN 3 * MAX(p.tf, 1) ELSE p.tf END) DESC, p.term "
+            "LIMIT ?", (limit,))]
+
     # -- goal, hosts, owned files ----------------------------------------------
 
     def set_goal(self, text: str) -> None:
