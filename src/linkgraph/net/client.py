@@ -21,6 +21,9 @@ USER_AGENT = f"link-graph/{__version__} (user-directed reader)"
 _LOGIN_SEGMENTS = {"login", "signin", "sign-in", "sso", "auth"}
 _REDIRECTS = {301, 302, 303, 307, 308}
 _RETRY_WAITS = (2, 8)
+_HOSTNAME = re.compile(r"(?=.{1,253}$)([a-z0-9_-]{1,63}\.)+[a-z0-9-]{2,63}")
+_INTERNAL_SUFFIXES = (".internal", ".local", ".localhost", ".localdomain", ".corp", ".lan",
+                      ".intranet", ".home.arpa")
 
 
 @dataclass
@@ -150,6 +153,8 @@ class Client:
         self._check_behind_proxy(host, port)
         warnings.add("proxy_used")
         split = urlsplit(proxy)
+        if split.scheme.lower() != "http":
+            raise LinkGraphError("network_blocked", "Only http:// proxies are supported")
         extra = {}
         if split.username:
             raw = f"{unquote(split.username)}:{unquote(split.password or '')}".encode()
@@ -164,20 +169,28 @@ class Client:
         return connection, f"http://{netloc}:{port}", extra
 
     def _check_behind_proxy(self, host: str, port: int) -> None:
-        """The proxy resolves names, so refuse only what is visibly private from here."""
+        """The proxy resolves names, so refuse what is visibly private from here.
+
+        A name that only the proxy can resolve is allowed (cloud sandboxes work that way),
+        unless it looks internal. See the threat model, residual risk 3.
+        """
+        refused = LinkGraphError("private_address", f"{host} is not a public address")
+        if host == "localhost" or host.endswith(_INTERNAL_SUFFIXES):
+            raise refused
         try:
             addresses = self.guard.resolve(host, port)
         except LinkGraphError:
             addresses = []
-        if host == "localhost" or host.endswith(".localhost") or \
-                any(not self.guard.allows(host, a) for a in addresses):
-            raise LinkGraphError("private_address", f"{host} is not a public address")
-        if not addresses:
-            try:
-                if not is_public(host):
-                    raise LinkGraphError("private_address", f"{host} is not a public address")
-            except ValueError:
-                pass
+        if addresses:
+            if any(not self.guard.allows(host, a) for a in addresses):
+                raise refused
+            return
+        try:
+            public = is_public(host)
+        except ValueError:                     # a name, not an address
+            public = bool(_HOSTNAME.fullmatch(host)) and not host.rsplit(".", 1)[-1].isdigit()
+        if not public:
+            raise refused
 
     def _once(self, url, limit, headers, deadline, warnings) -> Response:
         scheme, host, port = self.guard.check_url(url)

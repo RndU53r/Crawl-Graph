@@ -8,6 +8,7 @@ from ..urls import ascii_host
 
 _NAT64 = ipaddress.ip_network("64:ff9b::/96")
 _V4_COMPAT = ipaddress.ip_network("::/96")
+_GLOBAL_UNICAST = ipaddress.ip_network("2000::/3")
 
 
 def _refused(message: str) -> LinkGraphError:
@@ -32,6 +33,8 @@ def is_public(address: str) -> bool:
             inner = []
         if inner:
             return all(is_public(str(v4)) for v4 in inner)
+        if ip not in _GLOBAL_UNICAST:      # an allow-list: older Pythons miss fec0:: and others
+            return False
     return ip.is_global and not ip.is_multicast
 
 

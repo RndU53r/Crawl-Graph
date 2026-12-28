@@ -105,3 +105,20 @@ def test_proxy_refuses_private_names(guard, monkeypatch):
     monkeypatch.setenv("HTTP_PROXY", "http://127.0.0.1:9")
     for url in ("http://127.0.0.1:8000/", "http://localhost:8000/", "http://10.1.2.3/"):
         assert code_of(lambda u=url: client(guard).get(u, max_bytes=10)) == "private_address"
+
+
+@pytest.mark.parametrize("url", ["http://intranet/", "http://db.internal/", "http://x.corp/",
+                                 "http://printer.local/"])
+def test_proxy_refuses_internal_looking_names(guard, monkeypatch, url):
+    class Silent(type(guard)):
+        def resolve(self, host, port):
+            raise LinkGraphError("dns_error", "no local DNS")
+
+    monkeypatch.setenv("HTTP_PROXY", "http://127.0.0.1:9")
+    assert code_of(lambda: client(Silent()).get(url, max_bytes=10)) == "private_address"
+
+
+def test_only_http_proxies_are_used(guard, monkeypatch):
+    monkeypatch.setenv("HTTP_PROXY", "https://u:secret@127.0.0.1:9")
+    assert code_of(lambda: client(guard).get("http://site.test:8080/", max_bytes=10)) \
+        == "network_blocked"
