@@ -101,3 +101,23 @@ def test_front_matter_and_goal_are_inert_and_redacted(run):
 def test_redaction_in_running_text(text):
     from linkgraph.render.common import redact_text
     assert "S1" not in redact_text(text)
+
+
+@pytest.mark.parametrize("text", [
+    "https://a.example/x`,`https://b.example/?token=S1", "(https://a.example)(https://b.example/?key=S1)",
+    "'https://a.example','https://b.example/?password=S1'",
+    "https://a.example/r?u=https://b.example/?token=S1",
+    "https://a.example/?u=https://b.example/x&token=S1"])
+def test_redaction_of_joined_and_nested_addresses(text):
+    from linkgraph.render.common import redact_text
+    assert "S1" not in redact_text(text)
+
+
+def test_redaction_is_quick_on_long_punctuation():
+    import time
+
+    from linkgraph.render.common import redact_text
+    started = time.monotonic()
+    redact_text("https://e.com/" + ")." * 500_000)
+    redact_text("?a" * 200_000)
+    assert time.monotonic() - started < 2

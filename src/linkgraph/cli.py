@@ -387,7 +387,7 @@ def main(argv: list[str] | None = None, guard: Guard | None = None) -> int:
     except KeyboardInterrupt:
         output = {"ok": False, "command": command, "summary": "Stopped.", "error": "interrupted"}
         code = 1
-    except Exception:  # last resort: report without internals, keep the detail on stderr
+    except Exception:  # noqa: BLE001 - last resort: report without internals, keep the detail on stderr
         traceback.print_exc(file=sys.stderr)
         output = {"ok": False, "command": command, "error": "internal_error",
                   "summary": "Unexpected error; the details are on stderr."}

@@ -81,9 +81,8 @@ def test_crash_inside_save_leaves_old_page(store, monkeypatch):
 
 
 def test_second_writer_is_refused(store):
-    with store.lock():
-        with pytest.raises(LinkGraphError) as caught, store.lock():
-            pass
+    with store.lock(), pytest.raises(LinkGraphError) as caught, store.lock():
+        pass
     assert caught.value.code == "workspace_locked"
     with store.lock():
         pass

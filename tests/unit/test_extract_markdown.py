@@ -33,9 +33,9 @@ ACTIVE = {
     "wikilink": re.compile(r"\[\["),
     "html": re.compile(r"<[A-Za-z!/?%]"),
     "comment": re.compile(r"%%"),
-    "plugin fence": re.compile(r"(`{3,}|~{3,})(?![`~\u2060])[^\n]*(dataview|tasks|button)", re.I),
+    "plugin fence": re.compile(r"(`{3,}|~{3,})(?![`~\u2060])[^\n]*(dataview|tasks|button)", re.IGNORECASE),
     "inline query": re.compile(r"`\s*\$?="),
-    "app link": re.compile(r"\b(javascript|obsidian|file|data|vbscript):\S", re.I),
+    "app link": re.compile(r"\b(javascript|obsidian|file|data|vbscript):\S", re.IGNORECASE),
 }
 
 HOSTILE = [

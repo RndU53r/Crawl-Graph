@@ -6,6 +6,7 @@ import sqlite3
 import stat
 import tempfile
 import zipfile
+from datetime import datetime
 from pathlib import Path, PurePosixPath
 
 from . import urls
@@ -14,11 +15,12 @@ from .model import Document, Fetched, FoundLink, Limits, RenderOptions
 from .render import render_all
 from .render.common import hidden_nodes, redact_text
 from .sanitize import clean_inline, safe_markdown
-from .store import SCHEMA_VERSION, Store, Target
+from .store import SCHEMA_VERSION, Store, Target, utcnow
 
 MAX_ENTRIES = 20_000
 MAX_UNPACKED = 1024 * 1024 * 1024
 _DB = ".linkgraph/graph.db"
+_OLDEST = "1970-01-01T00:00:00Z"
 _POSITIONS = {"body", "list", "nav", "aside", "footer", "data"}
 _KINDS = {"page", "pdf", "json", "file", "repo", "other"}
 _VIAS = {"http", "file", "git", "ingest", "browser"}
@@ -155,9 +157,13 @@ def _text(value, limit: int = 2000) -> str:
 
 
 def _stamp(value) -> str:
+    """A real time that has passed. Anything else counts as oldest, so it replaces nothing."""
     text = _text(value, 20)
-    return text if len(text) == 20 and text[:4].isdigit() and text.endswith("Z") \
-        else "1970-01-01T00:00:00Z"
+    try:
+        datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return _OLDEST
+    return text if text <= utcnow() else _OLDEST
 
 
 def _identity(row: dict, source: dict) -> tuple[str, str, str, str] | None:

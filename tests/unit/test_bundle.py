@@ -55,3 +55,9 @@ def test_missing_or_planted_database(tmp_path):
     with pytest.raises(LinkGraphError) as caught:
         bundle.import_zip(Store.open(tmp_path / "ws"), path, Limits())
     assert caught.value.code == "unsafe_workspace"
+
+
+@pytest.mark.parametrize("claimed", ["9999-12-31T23:59:59Z", "2999-01-01T00:00:00Z",
+                                     "9999-99-99T99:99:99Z", "zzzz", None])
+def test_impossible_times_count_as_oldest(claimed):
+    assert bundle._stamp(claimed) == "1970-01-01T00:00:00Z"

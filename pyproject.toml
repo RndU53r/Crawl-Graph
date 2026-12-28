@@ -4,14 +4,14 @@ version = "0.1.0"
 description = "Read links and files, map how they connect, and decide what to read next."
 readme = "README.md"
 license = "Apache-2.0"
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dependencies = [
   "beautifulsoup4==4.15.0",
   "markdownify==1.2.4",
   "pathspec==1.1.1",
   "protego==0.7.0",
   "pypdf==7.4.2",
-  "soupsieve==3.0.1",
+  "soupsieve==4.1.6",
   "typing-extensions==4.16.0",
 ]
 

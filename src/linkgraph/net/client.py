@@ -203,6 +203,11 @@ class Client:
             raise
         except TimeoutError as exc:
             raise LinkGraphError("timeout", "The request took too long", True) from exc
+        except ssl.SSLCertVerificationError as exc:
+            reason = exc.verify_message or "unknown reason"
+            raise LinkGraphError("tls_error", f"The certificate could not be verified: {reason}. "
+                                              "Set SSL_CERT_FILE if this Python's trust store is "
+                                              "out of date") from exc
         except (ssl.SSLError, ssl.CertificateError) as exc:
             code = "timeout" if expired.is_set() else "tls_error"
             raise LinkGraphError(code, "The secure connection failed") from exc

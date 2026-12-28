@@ -78,3 +78,27 @@ def test_credential_folder_above_the_root_is_still_refused(tmp_path):
     with pytest.raises(LinkGraphError) as caught:
         read(cache.resolve(), "token.json")
     assert caught.value.code == "secret_file"
+
+
+def test_an_unreadable_entry_is_skipped_not_fatal(tmp_path, monkeypatch):
+    (tmp_path / "bad.md").write_text("x")
+    (tmp_path / "ok.md").write_text("x")
+    real = os.scandir
+
+    class Broken:
+        def __init__(self, entry):
+            self.name, self.path = entry.name, entry.path
+
+        def is_symlink(self):
+            raise OSError(9, "Bad file descriptor")
+
+    class Ok:
+        def __init__(self, entry):
+            self.name, self.path = entry.name, entry.path
+            self.is_symlink, self.is_dir, self.is_file = \
+                entry.is_symlink, entry.is_dir, entry.is_file
+
+    monkeypatch.setattr(os, "scandir",
+                        lambda p: [(Broken if e.name == "bad.md" else Ok)(e) for e in real(p)])
+    listing = list_files(tmp_path)
+    assert listing.files == ["ok.md"] and listing.skipped == [("bad.md", "not_found")]

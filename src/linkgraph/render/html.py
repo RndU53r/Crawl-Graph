@@ -2,7 +2,7 @@
 import base64
 import hashlib
 import json
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 from ..errors import LinkGraphError
@@ -14,7 +14,7 @@ ASSETS = Path(__file__).parent / "assets"
 VIS_SHA256 = "f6ee3a6560dd2bc7fce0b08149a30f2111e78255c5bb677e02c6517acc770379"
 
 
-@lru_cache(maxsize=None)
+@cache
 def _asset(name: str) -> str:
     data = (ASSETS / name).read_bytes()
     if name == "vis-network.min.js" and hashlib.sha256(data).hexdigest() != VIS_SHA256:

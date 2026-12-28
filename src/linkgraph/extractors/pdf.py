@@ -50,7 +50,7 @@ class PdfExtractor:
                 page = reader.pages[number - 1]
                 text = (page.extract_text() or "").strip()
                 annotated = _annotations(page)
-            except Exception as exc:  # one broken page must not lose the rest
+            except Exception as exc:  # noqa: BLE001 - one broken page must not lose the rest
                 warnings.append(f"page_{number}_failed:{type(exc).__name__}")
                 continue
             where = f"p. {number}"

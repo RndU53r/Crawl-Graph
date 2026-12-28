@@ -110,15 +110,22 @@ def list_files(root: Path, exclude: Path | None = None, only: set[str] | None = 
         subfolders = []
         for entry in entries:
             rel = prefix + entry.name
-            if entry.is_symlink():
+            try:
+                link = entry.is_symlink()
+                is_dir = not link and entry.is_dir(follow_symlinks=False)
+                is_file = not link and entry.is_file(follow_symlinks=False)
+            except OSError:                               # one bad entry must not lose the rest
+                listing.skipped.append((rel, "not_found"))
+                continue
+            if link:
                 listing.skipped.append((rel, "outside_root"))
-            elif entry.is_dir(follow_symlinks=False):
+            elif is_dir:
                 if entry.name.lower() in _SECRET_DIRS:
                     listing.skipped.append((rel, "secret_file"))
                 elif entry.name not in _SKIP_DIRS and not _ignored(specs, rel, True) \
                         and not (exclude and Path(entry.path) == exclude):
                     subfolders.append((rel + "/", specs))
-            elif not entry.is_file(follow_symlinks=False):
+            elif not is_file:
                 continue                              # pipes, sockets, devices
             elif only is not None and rel not in only:
                 continue

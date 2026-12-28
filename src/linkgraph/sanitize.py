@@ -12,10 +12,7 @@ import html
 import re
 import unicodedata
 
-FENCE_LANGUAGES = frozenset("""bash c c# cpp csharp css diff dockerfile go graphql html http ini
-java javascript js json jsonl jsx kotlin latex lua makefile markdown md nginx objc perl php
-plaintext powershell protobuf py python r rb ruby rust scala sh shell sql swift text toml ts tsx
-typescript txt xml yaml yml zsh""".split())
+FENCE_LANGUAGES = frozenset(["bash", "c", "c#", "cpp", "csharp", "css", "diff", "dockerfile", "go", "graphql", "html", "http", "ini", "java", "javascript", "js", "json", "jsonl", "jsx", "kotlin", "latex", "lua", "makefile", "markdown", "md", "nginx", "objc", "perl", "php", "plaintext", "powershell", "protobuf", "py", "python", "r", "rb", "ruby", "rust", "scala", "sh", "shell", "sql", "swift", "text", "toml", "ts", "tsx", "typescript", "txt", "xml", "yaml", "yml", "zsh"])
 _JOINER = "\u2060"
 _BIDI = "\u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
 _CONTROL = re.compile(f"[\x00-\x08\x0b-\x1f\x7f-\x9f{_BIDI}\ud800-\udfff]")

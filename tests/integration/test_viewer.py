@@ -1,5 +1,4 @@
 """Open graph.html from disk in Chromium with the network off."""
-import json
 import time
 
 import pytest

@@ -27,12 +27,16 @@ class Robots:
         self.changed: dict[str, tuple[str, str | None, str]] = {}
         self._parsed: dict[str, Protego] = {}
         self._lock = threading.Lock()
+        self._causes: dict[str, str] = {}
 
     def check(self, url: str) -> float:
         """Raise if robots rules forbid ``url``; otherwise return the pause to leave."""
-        state, parser = self._rules(origin_of(url))
+        origin = origin_of(url)
+        state, parser = self._rules(origin)
         if state == "unreachable":
-            raise LinkGraphError("robots_unreachable", "The robots rules could not be read")
+            cause = self._causes.get(origin)
+            raise LinkGraphError("robots_unreachable", "The robots rules could not be read"
+                                 + (f". {cause}" if cause else ""))
         if parser is None:
             return self.client.limits.host_delay
         if not parser.can_fetch(url, TOKEN):
@@ -68,6 +72,7 @@ class Robots:
         except LinkGraphError as exc:
             if exc.code in ("private_address", "network_blocked"):
                 raise
+            self._causes[origin] = exc.message
             reply = None
         if reply is not None and 200 <= reply.status < 300:
             state, body = "ok", reply.body.decode("utf-8", "replace")

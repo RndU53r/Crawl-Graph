@@ -5,7 +5,7 @@ from pathlib import Path
 from ..model import Node, RenderOptions, RenderResult
 from ..sanitize import escape_label, neutralise_value, safe_markdown
 from ..store import content_hash
-from .common import (group_of, inside, link_target, redact_text, slug, web_url, write_atomic)
+from .common import group_of, inside, link_target, redact_text, slug, web_url, write_atomic
 
 START = "<!-- linkgraph:start -->"
 END = "<!-- linkgraph:end -->\n"

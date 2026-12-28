@@ -123,7 +123,7 @@ def test_round_trip_grants_no_permission(lg, site, tmp_path):
         == [("imported:docs",)]
     (folder / "o.md").write_text("changed on disk")
     before = len(site.requests)
-    code, out = lg("refresh", workspace=second)
+    out = lg("refresh", workspace=second)[1]
     assert {f["code"] for f in out["failed"]} == {"not_approved"} and len(site.requests) == before
     assert lg("search", "folder", workspace=second)[1]["summary"] == "2 page(s) match."
     # Importing the same file again changes nothing.
@@ -141,7 +141,7 @@ def test_forget_needs_yes_and_keeps_user_text(lg, site):
     assert lg("forget", urls[0])[0] == 2 and first.exists()
     assert lg("forget", urls[0], "--yes")[0] == 0 and not first.exists()
     second.write_text(second.read_text() + "keep me\n")
-    code, out = lg("forget", urls[1], "--yes")
+    out = lg("forget", urls[1], "--yes")[1]
     assert second.exists() and "kept" in out["summary"]
 
 

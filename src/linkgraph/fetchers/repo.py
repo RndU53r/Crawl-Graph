@@ -27,7 +27,8 @@ def parse_repo_url(ref: str) -> tuple[str, str | None] | None:
         split = urlsplit(ref.strip())
     except ValueError:
         return None
-    if split.scheme.lower() not in ("http", "https") or split.query or split.fragment:
+    if split.scheme.lower() not in ("http", "https") or split.query or split.fragment \
+            or "@" in split.netloc:
         return None
     parts = [p for p in split.path.split("/") if p]
     host = (split.hostname or "").lower()

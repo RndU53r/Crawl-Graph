@@ -9,21 +9,37 @@ from ..errors import LinkGraphError
 from ..model import Node
 from ..urls import redact_url
 
-# Up to white space, a quote or the start of the next Markdown link.
-_PRINTED = re.compile(r"https?://(?:(?!\]\()[^\s<>\"])+", re.IGNORECASE)
+# Up to white space, a quote or the next Markdown link or address. "=" and "/" may lead into a
+# nested address, which belongs to the one around it.
+_PRINTED = re.compile(r"https?://(?:(?!\]\()(?!(?<![=/])https?://)[^\s<>\"])+", re.IGNORECASE)
+_PARAMETER = re.compile(r"([?&#])([^=&#?/\s<>\"'`()\[\]]{1,60})=[^&#?\s<>\"'`()\[\]]+")
 
 
 def redact_text(text: str) -> str:
     """Redact every URL written out inside a piece of text."""
-    def redact(match: re.Match) -> str:
-        url, tail = match[0], ""
-        # Give back punctuation that belongs to the sentence, not the address.
-        while url and (url[-1] in ".,;:'`" or (url[-1] == ")" and url.count("(") < url.count(")"))
-                       or (url[-1] == "]" and url.count("[") < url.count("]"))):
-            url, tail = url[:-1], url[-1] + tail
-        return redact_url(url) + tail
+    text = _PRINTED.sub(_redact_match, text)
+    # Second pass: secrets in nested or oddly joined addresses.
+    return _PARAMETER.sub(_redact_parameter, text)
 
-    return _PRINTED.sub(redact, text)
+
+def _redact_match(match: re.Match) -> str:
+    """Give back punctuation that belongs to the sentence, not the address. Linear time."""
+    url = match[0]
+    spare = {")": url.count(")") - url.count("("), "]": url.count("]") - url.count("[")}
+    end = len(url)
+    while end:
+        last = url[end - 1]
+        if last in spare and spare[last] > 0:
+            spare[last] -= 1
+        elif last not in ".,;:'`":
+            break
+        end -= 1
+    return redact_url(url[:end]) + url[end:]
+
+
+def _redact_parameter(match: re.Match) -> str:
+    probe = f"x:?{match[2]}="
+    return match[1] if redact_url(probe) != probe else match[0]
 
 
 def link_target(url: str) -> str:
