@@ -570,6 +570,81 @@ class Store:
             "ORDER BY SUM(CASE WHEN p.in_title THEN 3 * MAX(p.tf, 1) ELSE p.tf END) DESC, p.term "
             "LIMIT ?", (limit,))]
 
+    # -- assessments and suggestions -------------------------------------------
+
+    def substantive_pages(self, min_words: int) -> list[str]:
+        """Read pages that are complete and long enough to count as knowledge."""
+        return [r[0] for r in self.db.execute(
+            "SELECT n.node_id FROM nodes n JOIN snapshots s ON s.snapshot_id=n.current_snapshot_id "
+            "WHERE s.complete=1 AND s.word_count>=? ORDER BY n.node_id", (min_words,))]
+
+    def prominent_terms(self, node_ids: list[str]) -> set[str]:
+        """Terms in a title or heading, or at least 3 times, on one of these pages."""
+        return {r[0] for r in self.db.execute(
+            "SELECT DISTINCT term FROM page_terms WHERE (in_title=1 OR tf>=3) "
+            "AND node_id IN (SELECT value FROM json_each(?))", (json.dumps(node_ids),))}
+
+    def first_read_shares(self, node_ids: list[str]) -> list[float]:
+        """Share of new terms of each page when it was first read, oldest first."""
+        rows = self._all(
+            "SELECT node_id, new_term_share FROM snapshots WHERE node_id IN "
+            "(SELECT value FROM json_each(?)) ORDER BY fetched_at, snapshot_id",
+            (json.dumps(node_ids),))
+        first: dict[str, float | None] = {}
+        for row in rows:
+            first.setdefault(row["node_id"], row["new_term_share"])
+        return [share for share in first.values() if share is not None]
+
+    def pages_about(self, words: list[str], node_ids: list[str], limit: int) -> list[str]:
+        """Of ``node_ids``, the pages that use ``words`` most."""
+        return [r[0] for r in self.db.execute(
+            "SELECT node_id FROM page_terms WHERE node_id IN (SELECT value FROM json_each(?)) "
+            "AND term IN (SELECT value FROM json_each(?)) GROUP BY node_id "
+            "ORDER BY SUM(tf) DESC, node_id LIMIT ?",
+            (json.dumps(node_ids), json.dumps(words), limit))]
+
+    def goal_id(self) -> int | None:
+        row = self.db.execute(
+            "SELECT goal_id FROM goals WHERE active=1 ORDER BY goal_id DESC LIMIT 1").fetchone()
+        return row[0] if row else None
+
+    def save_assessment(self, verdict: str, reason_code: str, inputs: dict,
+                        rows: list[tuple[str, float, dict, list]]) -> tuple[int, list[int]]:
+        """Store a verdict and its ranked (node_id, score, parts, reasons) rows."""
+        with self.transaction():
+            assessment = self.db.execute(
+                "INSERT INTO assessments(goal_id,verdict,reason_code,inputs_json,created_at) "
+                "VALUES(?,?,?,?,?)", (self.goal_id(), verdict, reason_code,
+                                      json.dumps(inputs, sort_keys=True), self.now())).lastrowid
+            ids = [self.db.execute(
+                "INSERT INTO suggestions(assessment_id,node_id,rank,score,parts_json,reasons_json) "
+                "VALUES(?,?,?,?,?,?)", (assessment, node_id, rank, score,
+                                        json.dumps(parts, sort_keys=True), json.dumps(reasons))
+            ).lastrowid for rank, (node_id, score, parts, reasons) in enumerate(rows, 1)]
+        return assessment, ids
+
+    def assessment(self, assessment_id: int) -> dict | None:
+        row = self.db.execute("SELECT * FROM assessments WHERE assessment_id=?",
+                              (assessment_id,)).fetchone()
+        return dict(row) if row else None
+
+    def suggestions(self, assessment_id: int) -> list[dict]:
+        return self._all("SELECT * FROM suggestions WHERE assessment_id=? ORDER BY rank",
+                         (assessment_id,))
+
+    def save_judgement(self, assessment_id: int, judgement: dict, verdict: str,
+                       reason_code: str) -> None:
+        with self.transaction():
+            self.db.execute(
+                "UPDATE assessments SET judgement_json=?, verdict=?, reason_code=? "
+                "WHERE assessment_id=?",
+                (json.dumps(judgement, sort_keys=True), verdict, reason_code, assessment_id))
+            self.db.execute("UPDATE suggestions SET rating=NULL WHERE assessment_id=?",
+                            (assessment_id,))
+            self.db.executemany(
+                "UPDATE suggestions SET rating=? WHERE assessment_id=? AND suggestion_id=?",
+                [(r["rating"], assessment_id, r["suggestion_id"]) for r in judgement["ratings"]])
+
     # -- goal, hosts, owned files ----------------------------------------------
 
     def set_goal(self, text: str) -> None:
