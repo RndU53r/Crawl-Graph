@@ -1,4 +1,5 @@
 import re
+import time
 
 import pytest
 
@@ -32,7 +33,7 @@ ACTIVE = {
     "wikilink": re.compile(r"\[\["),
     "html": re.compile(r"<[A-Za-z!/?%]"),
     "comment": re.compile(r"%%"),
-    "plugin fence": re.compile(r"(`{3,}|~{3,})[^\S\n]*\{?(dataview|tasks|meta|button|run)", re.I),
+    "plugin fence": re.compile(r"(`{3,}|~{3,})(?![`~\u2060])[^\n]*(dataview|tasks|button)", re.I),
     "inline query": re.compile(r"`\s*\$?="),
     "app link": re.compile(r"\b(javascript|obsidian|file|data|vbscript):\S", re.I),
 }
@@ -46,6 +47,8 @@ HOSTILE = [
     "~~~dataview\nLIST\n~~~", "> ```dataviewjs\n> dv\n> ```", "- ```dataviewjs\n  dv\n  ```",
     "1. > ~~~ {dataviewjs}\n", "```py\n```\n    ```\n```dataviewjs\nx\n```", "```\u00a0dataview\n",
     "`$= dv.current()`", "``\n= this``", "\\`<img src=x>`", "`a\n<img src=x>\n`", "see obsidian://x",
+    "```js dataviewjs\n", "``` x ```dataview\n", "``` {.dataview}\n", "[x](\n> javascript:alert(1))",
+    "> [x](\n> javascript:alert(1))", "> [r]:\n> javascript:x", "%%%a%%%", "%%%%",
     "```\n<!-- linkgraph:end -->\n```", "<% tp.system.prompt() %>", "%%hidden%%", "[[[[x]]]]"]
 
 
@@ -70,3 +73,11 @@ def test_unclosed_fence_is_closed():
 def test_ordinary_markdown_is_unchanged():
     text = "# T\n\nSome *text* with [a link](https://e.com/a_(b)) and `a < b`.\n\n```py\nx<1\n```"
     assert safe_markdown(text) == text
+
+
+@pytest.mark.parametrize("hostile", ["![" + "\\" * 60_000, "](" * 60_000, "![](" * 40_000,
+                                     "`" + " " * 60_000, "[" * 60_000, "```" * 20_000])
+def test_hostile_text_is_handled_quickly(hostile):
+    started = time.monotonic()
+    safe_markdown(hostile)
+    assert time.monotonic() - started < 2

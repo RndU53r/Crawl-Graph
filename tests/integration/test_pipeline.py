@@ -45,13 +45,30 @@ def test_crawling_twice_makes_no_page_requests(site, guard, ws):
 
 
 def test_redirect_and_canonical_identity(site, guard, ws):
-    site.redirect("/old", "/new")
-    page(site, "/new", extra='<link rel="canonical" href="/canon">')
+    site.redirect("/old", "/new?view=1")
+    page(site, "/new", extra='<link rel="canonical" href="/new">')
     run = pipeline(ws, guard)
     run.crawl([site.url + "/old"])
     node = run.store.node_by_key(site.url + "/old")
-    assert node.node_key == site.url + "/canon" and node.status == "fetched"
-    assert run.store.node_by_key(site.url + "/new").node_id == node.node_id
+    assert node.node_key == site.url + "/new" and node.status == "fetched"
+    assert run.store.node_by_key(site.url + "/new?view=1").node_id == node.node_id
+
+
+@pytest.mark.parametrize("claim", ["/important", "/", "/a?admin=1"])
+def test_canonical_cannot_speak_for_another_page(site, guard, ws, claim):
+    page(site, "/a", extra=f'<link rel="canonical" href="{claim}">')
+    run = pipeline(ws, guard)
+    run.crawl([site.url + "/a"])
+    assert run.store.nodes("fetched")[0].node_key == site.url + "/a"
+    assert run.store.node_by_key(site.url + claim) is None
+
+
+def test_canonical_never_takes_over_a_known_page(site, guard, ws):
+    page(site, "/b")
+    page(site, "/b/index.html", extra='<link rel="canonical" href="/b">')
+    run = pipeline(ws, guard)
+    run.crawl([site.url + "/b", site.url + "/b/index.html"])
+    assert len(run.store.nodes("fetched")) == 2
 
 
 def test_redirect_onto_a_known_page_merges(site, guard, ws):

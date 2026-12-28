@@ -20,11 +20,11 @@ _JOINER = "\u2060"
 _BIDI = "\u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
 _CONTROL = re.compile(f"[\x00-\x08\x0b-\x1f\x7f-\x9f{_BIDI}\ud800-\udfff]")
 _ALLOWED_SCHEMES = ("http", "https", "mailto")
-_FENCE_RUN = re.compile(r"(`{3,}|~{3,})([^\S\n]*)([^\s`~]+)")
+_FENCE_RUN = re.compile(r"((?<!`)`{3,}(?!`)|(?<!~)~{3,}(?!~))(?!\u2060)(?=([^\n]*))")
 _INLINE_QUERY = re.compile(r"`(\s*)(?=\$?=)")
 _APP_SCHEME = re.compile(r"\b(obsidian|javascript|vbscript|file|data)(?=:\S)", re.IGNORECASE)
-_DESTINATION = re.compile(r"\](\(|:)(?=([^\n]*\n?[^\n]{0,400}))")
-_IMAGE = re.compile(r"!\[((?:[^\[\]\n]|\\.)*)\]\((<[^>\n]*>|(?:[^()\s]|\([^()\s]*\))*)\)")
+_DESTINATION = re.compile(r"\](\(|:)(?=([^\n]{0,400}))")
+_IMAGE = re.compile(r"!\[((?:[^\[\]\\\n]|\\.)*)\]\((<[^>\n]*>|(?:[^()\s]|\([^()\s]*\))*)\)")
 _HTML_START = re.compile(r"<(?=[A-Za-z!/?%])")
 
 
@@ -41,6 +41,8 @@ def _scheme_allowed(rest: str) -> bool:
     """Judge a link destination as a renderer would see it, after entities and escapes."""
     decoded = re.sub(r"\\(?=[!-/:-@\[-`{-~])", "", html.unescape(rest))
     decoded = decoded.lstrip().lstrip("<")
+    if not decoded or decoded[0] in ">\"'":     # nothing on this line, or a container marker
+        return False
     head = re.split(r"[/?#)>\"']", decoded, maxsplit=1)[0]
     if ":" not in head:
         return True
@@ -48,19 +50,20 @@ def _scheme_allowed(rest: str) -> bool:
     return scheme in _ALLOWED_SCHEMES
 
 
-def _fence_info(match: re.Match) -> str:
-    keep = match[3].lower() in FENCE_LANGUAGES
-    return match[1] + match[2] + (match[3] if keep else "")
+def _fence_run(match: re.Match) -> str:
+    """Leave a bare fence or a known language alone; otherwise spoil the whole info string."""
+    info = match[2].strip().lower()
+    return match[1] if not info or info in FENCE_LANGUAGES else match[1] + _JOINER
 
 
 def _neutralise(text: str) -> str:
-    text = _FENCE_RUN.sub(_fence_info, text)                  # plugin code-block languages
+    text = _FENCE_RUN.sub(_fence_run, text)                   # plugin code-block languages
     text = _INLINE_QUERY.sub(lambda m: "`" + _JOINER + m[1], text)      # Dataview inline
     text = _IMAGE.sub(lambda m: f"[image: {m[1]}]({m[2]})", text)       # readable form
     text = text.replace("![", "!" + _JOINER + "[")            # any image or embed left over
     while "[[" in text:                                       # wikilinks
         text = text.replace("[[", "[" + _JOINER + "[")
-    text = text.replace("%%", "%" + _JOINER + "%")            # hidden comments
+    text = re.sub(r"%(?=%)", "%" + _JOINER, text)             # hidden comments, every pair
     text = _HTML_START.sub("<" + _JOINER, text)               # HTML, Templater, our markers
     text = _DESTINATION.sub(
         lambda m: m[0] if _scheme_allowed(m[2]) else "]" + _JOINER + m[1], text)

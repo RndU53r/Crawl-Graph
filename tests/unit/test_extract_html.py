@@ -41,7 +41,7 @@ def test_note_is_inert():
     text = run().markdown
     assert "![" not in text and "[image: pixel](https://e.com/t.gif)" in text
     assert "[[" not in text and "%%" not in text and "<script" not in text and "<%" not in text
-    assert "dataviewjs" not in text
+    assert "```dataviewjs" not in text and "```\u2060dataviewjs" in text
     assert "`= this.file`" not in text
     assert "<!-- linkgraph:" not in text
     assert "javascript:" not in text

@@ -1,6 +1,7 @@
 """Crawl, fetch approved pages, refresh. One commit per page; only the main thread writes."""
 import json
 import posixpath
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
@@ -18,7 +19,7 @@ from .model import Document, Fetched, FoundLink, Node, SourceRef
 from .net.client import Client
 from .net.guard import Guard
 from .net.robots import HostPacer, Robots
-from .sanitize import safe_markdown
+from .sanitize import escape_label, safe_markdown
 from .store import Store, Target, content_hash
 
 LOGIN_WORDS = 150
@@ -303,7 +304,8 @@ class Pipeline:
         lines = [f"{len(listing.files)} file(s) read."]
         lines += [f"- {name}: {count} code file(s)" for name, count in sorted(languages.items())]
         lines += [f"- not read, {ext}: {count}" for ext, count in sorted(listing.other.items())]
-        lines += [f"- skipped ({reason}): {path}" for path, reason in listing.skipped[:100]]
+        lines += [f"- skipped ({reason}): {escape_label(path)}"
+                  for path, reason in listing.skipped[:100]]
         markdown = safe_markdown("\n".join(lines))
         targets = []
         for rel in listing.files:
@@ -408,9 +410,9 @@ class Pipeline:
                 wanted = urlsplit(urls.normalize_url(document.canonical))
             except ValueError:
                 return node
-            here = urlsplit(node.node_key)
-            root_of_other = wanted.path == "/" and not wanted.query and here.path != "/"
-            if wanted.netloc == here.netloc and not root_of_other:
+            key = wanted.geturl()
+            # Never onto a page we already know: a page must not speak for another one.
+            if _only_tidies(urlsplit(node.node_key), wanted) and not self.store.node_by_key(key):
                 node = self._become(node, document.canonical, "canonical")
         return node
 
@@ -469,6 +471,15 @@ class Pipeline:
             targets.append(Target(urls.file_key(source["source_id"], rel), source["source_id"],
                                   source["kind"], source["root_ref"], "file", rel, link))
         return targets, unresolved
+
+
+def _only_tidies(here, wanted) -> bool:
+    """A canonical address may drop parameters, a trailing slash or index.html, nothing else."""
+    def path(split):
+        return re.sub(r"/(index\.html?)?$", "", split.path)
+
+    return (here.scheme, here.netloc, path(here)) == (wanted.scheme, wanted.netloc, path(wanted)) \
+        and set(wanted.query.split("&")) - {""} <= set(here.query.split("&"))
 
 
 def _kind_of(key: str) -> str:
