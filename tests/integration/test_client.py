@@ -26,6 +26,14 @@ def test_get_sends_no_cookies_and_a_plain_agent(site, guard):
     assert "Cookie" not in headers and "Referer" not in headers
 
 
+def test_a_dead_first_address_does_not_fail_the_site(site, guard):
+    site.add("/a", "hello")
+    guard.answers["site.test"] = ["127.0.0.2", "127.0.0.1"]     # nothing answers on the first
+    guard.allows = lambda host, address: host == "site.test"
+    reply = client(guard, connect_timeout=.3).get(site.url + "/a", max_bytes=100)
+    assert reply.body == b"hello"
+
+
 def test_redirect_is_followed_and_recorded(site, guard):
     site.redirect("/a", "/b")
     site.add("/b", "done")

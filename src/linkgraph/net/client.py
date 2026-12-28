@@ -34,25 +34,39 @@ class Response:
     warnings: tuple[str, ...] = field(default_factory=tuple)
 
 
+_MAX_ADDRESSES = 4
+
+
+def _dial(addresses: list[str], port: int, timeout: float) -> socket.socket:
+    """The first address that answers. Every address was checked before it got here."""
+    tried = addresses[:_MAX_ADDRESSES]
+    for address in tried[:-1]:
+        try:
+            return socket.create_connection((address, port), timeout)
+        except OSError:
+            continue
+    return socket.create_connection((tried[-1], port), timeout)      # its error is reported
+
+
 class _PinnedHTTP(http.client.HTTPConnection):
-    def __init__(self, host, port, address, timeout):
+    def __init__(self, host, port, addresses, timeout):
         super().__init__(host, port, timeout=timeout)
-        self._address = address
+        self._addresses = addresses
 
     def connect(self):
-        self.sock = socket.create_connection((self._address, self.port), self.timeout)
+        self.sock = _dial(self._addresses, self.port, self.timeout)
 
 
 class _PinnedHTTPS(http.client.HTTPSConnection):
     """Connect to the checked address while TLS verifies the original host name."""
 
-    def __init__(self, host, port, address, timeout, context):
+    def __init__(self, host, port, addresses, timeout, context):
         super().__init__(host, port, timeout=timeout, context=context)
-        self._address = address
+        self._addresses = addresses
         self._tls = context
 
     def connect(self):
-        raw = socket.create_connection((self._address, self.port), self.timeout)
+        raw = _dial(self._addresses, self.port, self.timeout)
         self.sock = self._tls.wrap_socket(raw, server_hostname=self.host)
 
 
@@ -143,10 +157,10 @@ class Client:
         proxy = proxy_for(scheme, host)
         timeout = self.limits.connect_timeout
         if proxy is None:
-            address = self.guard.checked_addresses(host, port)[0]
+            addresses = self.guard.checked_addresses(host, port)
             if scheme == "https":
-                return _PinnedHTTPS(host, port, address, timeout, self.context), "", {}
-            return _PinnedHTTP(host, port, address, timeout), "", {}
+                return _PinnedHTTPS(host, port, addresses, timeout, self.context), "", {}
+            return _PinnedHTTP(host, port, addresses, timeout), "", {}
         self.guard.check_behind_proxy(host, port)
         warnings.add("proxy_used")
         split = urlsplit(proxy)
