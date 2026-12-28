@@ -65,12 +65,32 @@ def _environment(home: str, clone_url: str) -> dict:
     return env
 
 
-def _options(clone_url: str, guard: Guard) -> list[str]:
+def _require_modern_git() -> None:
+    """http.curloptResolve, which pins the address, arrived in git 2.37."""
+    try:
+        text = subprocess.run(["git", "--version"], capture_output=True, timeout=10,
+                              check=True).stdout.decode()
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise LinkGraphError("git_error", "git is not available") from exc
+    found = re.search(r"(\d+)\.(\d+)", text)
+    if not found or (int(found[1]), int(found[2])) < (2, 37):
+        raise LinkGraphError("git_error", "git 2.37 or later is needed")
+
+
+def _validated(clone_url: str, guard: Guard) -> tuple[str, str, int, str]:
+    """(scheme, host, port, URL rebuilt from exactly what was checked)."""
     scheme, host, port = guard.check_url(clone_url)
+    netloc = f"[{host}]" if ":" in host else host
+    return scheme, host, port, f"{scheme}://{netloc}:{port}{urlsplit(clone_url).path}"
+
+
+def _options(scheme: str, host: str, port: int, guard: Guard) -> list[str]:
     settings = ["core.hooksPath=" + os.devnull, "core.symlinks=false", "credential.helper=",
                 "protocol.allow=never", f"protocol.{scheme}.allow=always",
                 "http.followRedirects=false", "submodule.recurse=false"]
-    if proxy_for(scheme, host) is None:
+    if proxy_for(scheme, host) is not None:
+        guard.check_behind_proxy(host, port)
+    else:
         address = guard.checked_addresses(host, port)[0]
         if ":" in address:
             address = f"[{address}]"
@@ -108,17 +128,20 @@ class RepoFetcher:
         """Shallow clone into the cache. Returns (folder, commit, branch, tracked paths)."""
         if branch is not None and (not _BRANCH.fullmatch(branch) or ".." in branch):
             raise LinkGraphError("git_error", "That branch name is not accepted")
+        _require_modern_git()
+        scheme, host, port, url = _validated(clone_url, self.guard)
+        options = _options(scheme, host, port, self.guard)
         self.cache.mkdir(parents=True, exist_ok=True, mode=0o700)
         target = self.cache / name
         if target.is_symlink() or target.exists():
             shutil.rmtree(target)                     # the cache holds nothing of value
         with tempfile.TemporaryDirectory(dir=self.cache) as home:
-            env = _environment(home, clone_url)
-            command = ["git", *_options(clone_url, self.guard), "clone", "--quiet", "--depth", "1",
+            env = _environment(home, url)
+            command = ["git", *options, "clone", "--quiet", "--depth", "1",
                        "--single-branch", "--no-tags", "--no-recurse-submodules"]
             if branch:
                 command += ["--branch", branch]
-            command += ["--", clone_url, str(target)]
+            command += ["--", url, str(target)]
             try:
                 self._run_bounded(command, env, target, limits)
                 commit = self._git(env, target, "rev-parse", "HEAD").strip()

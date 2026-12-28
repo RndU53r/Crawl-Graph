@@ -69,3 +69,12 @@ def test_disk_and_home_are_refused(path):
     from pathlib import Path
     with pytest.raises(LinkGraphError):
         check_root(Path(path))
+
+
+def test_credential_folder_above_the_root_is_still_refused(tmp_path):
+    cache = tmp_path / ".aws" / "sso" / "cache"
+    cache.mkdir(parents=True)
+    (cache / "token.json").write_text("{}")
+    with pytest.raises(LinkGraphError) as caught:
+        read(cache.resolve(), "token.json")
+    assert caught.value.code == "secret_file"

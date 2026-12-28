@@ -157,7 +157,7 @@ class Pipeline:
         path = Path(raw).expanduser()
         if path.is_file():
             resolved = path.resolve()
-            if folders.secret_name("/".join(resolved.parts[-3:])):
+            if folders.secret_name(resolved.as_posix()):
                 raise LinkGraphError("secret_file", "Files that usually hold secrets are not read")
             source = urls.source_id("folder", str(resolved.parent))
             return self._user_node("folder", str(resolved.parent),

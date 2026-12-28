@@ -1,5 +1,6 @@
 """Which addresses may be contacted. Checked before every connection and every redirect."""
 import ipaddress
+import re
 import socket
 from urllib.parse import urlsplit
 
@@ -9,6 +10,10 @@ from ..urls import ascii_host
 _NAT64 = ipaddress.ip_network("64:ff9b::/96")
 _V4_COMPAT = ipaddress.ip_network("::/96")
 _GLOBAL_UNICAST = ipaddress.ip_network("2000::/3")
+_NAME = re.compile(r"(?=.{1,253}$)([a-z0-9_-]{1,63}\.)+[a-z0-9-]{2,63}")
+_HOST_CHARS = re.compile(r"[a-z0-9_.-]+|[0-9a-f:.]+")
+_INTERNAL_SUFFIXES = (".internal", ".local", ".localhost", ".localdomain", ".corp", ".lan",
+                      ".intranet", ".home.arpa")
 
 
 def _refused(message: str) -> LinkGraphError:
@@ -73,6 +78,8 @@ class Guard:
             host = ascii_host((split.hostname or "").rstrip("."))
         except ValueError as exc:
             raise _refused("This address is not a valid web URL") from exc
+        if host and not _HOST_CHARS.fullmatch(host):      # no "%", spaces or look-alikes
+            raise _refused("This host name is not accepted")
         if scheme not in ("http", "https") or not host:
             raise _refused("Only http and https addresses are read")
         if split.username is not None or split.password is not None:
@@ -81,3 +88,27 @@ class Guard:
         if not self.allows_port(port):
             raise _refused(f"Port {port} is not allowed")
         return scheme, host, port
+
+    def check_behind_proxy(self, host: str, port: int) -> None:
+        """The proxy resolves names, so refuse what is visibly private from here.
+
+        A name that only the proxy can resolve is allowed (cloud sandboxes work that way),
+        unless it looks internal. See the threat model, residual risk 3.
+        """
+        refused = _refused(f"{host} is not a public address")
+        if host == "localhost" or host.endswith(_INTERNAL_SUFFIXES):
+            raise refused
+        try:
+            addresses = self.resolve(host, port)
+        except LinkGraphError:
+            addresses = []
+        if addresses:
+            if any(not self.allows(host, a) for a in addresses):
+                raise refused
+            return
+        try:
+            public = is_public(host)
+        except ValueError:                     # a name, not an address
+            public = bool(_NAME.fullmatch(host)) and not host.rsplit(".", 1)[-1].isdigit()
+        if not public:
+            raise refused

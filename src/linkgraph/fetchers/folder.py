@@ -157,7 +157,7 @@ class FolderFetcher:
         # resolve() differs if any part of the path is, or has become, a link.
         if resolved != path or not resolved.is_relative_to(self.root):
             raise LinkGraphError("outside_root", "The file leads outside the folder")
-        if secret_name(relpath):
+        if secret_name(relpath) or secret_name(resolved.as_posix()):
             raise LinkGraphError("secret_file", "Files that usually hold secrets are not read")
         mime = MIME.get(path.suffix.lower())
         if mime is None:

@@ -79,3 +79,18 @@ def test_recognising_repositories(ref, expected):
 def test_blob_address():
     assert blob_url("https://github.com/o/r.git", "main", "a.md") \
         == "https://github.com/o/r/blob/main/a.md"
+
+
+@pytest.mark.parametrize("url", ["http://127.0.0.1:8000/x.git", "http://db.internal/x.git"])
+def test_private_address_is_refused_behind_a_proxy(tmp_path, monkeypatch, url):
+    from linkgraph.net.guard import Guard
+    monkeypatch.setenv("HTTP_PROXY", "http://127.0.0.1:9")
+    with pytest.raises(LinkGraphError) as caught:
+        RepoFetcher(tmp_path, Guard()).clone(url, None, "x", Limits())
+    assert caught.value.code == "private_address"
+
+
+def test_percent_in_a_host_is_refused(tmp_path, guard):
+    with pytest.raises(LinkGraphError) as caught:
+        RepoFetcher(tmp_path, guard).clone("https://e%2ecom/x.git", None, "x", Limits())
+    assert caught.value.code == "private_address"
