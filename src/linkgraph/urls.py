@@ -2,7 +2,7 @@
 import hashlib
 import re
 import unicodedata
-from urllib.parse import quote, urlsplit, urlunsplit
+from urllib.parse import quote, unquote_plus, urlsplit, urlunsplit
 
 TRACKING = frozenset({"gclid", "fbclid", "msclkid", "mc_cid", "mc_eid", "igshid"})  # plus utm_*
 _UNRESERVED = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
@@ -117,24 +117,32 @@ def same_site(a: str, b: str) -> bool:
 
 
 def _is_secret(name: str) -> bool:
-    name = name.lower()
+    # Decode first: "%74oken" names the same parameter as "token".
+    name = unquote_plus(name).strip().lower()
     return name in _SECRET_NAMES or name.startswith("x-amz-") or name.endswith(("_token", "_key"))
 
 
+def _clean(query: str) -> str:
+    return "&".join(p for p in query.split("&") if not _is_secret(_param_name(p)))
+
+
 def redact_url(url: str) -> str:
-    """Remove secret-looking query parameters and any credentials before showing a URL."""
+    """Remove secret-looking parameters and any credentials before showing a URL.
+
+    Applies to any scheme and to relative references; a plain path comes back unchanged.
+    """
     try:
         split = urlsplit(url)
     except ValueError:
         return ""
-    if split.scheme.lower() not in ("http", "https"):
-        return url
-
-    def clean(part: str) -> str:
-        return "&".join(p for p in part.split("&") if not _is_secret(_param_name(p)))
-
     netloc = split.netloc.rsplit("@", 1)[-1]
-    fragment = split.fragment
-    if "=" in fragment:  # OAuth-style "#access_token=..."
-        fragment = clean(fragment)
-    return urlunsplit((split.scheme, netloc, split.path, clean(split.query), fragment))
+    query = _clean(split.query)
+    # "#access_token=..." and single-page-app routes such as "#/reset?token=..."
+    route, mark, after = split.fragment.partition("?")
+    if mark:
+        fragment = _clean(route) + ("?" + _clean(after) if _clean(after) else "")
+    else:
+        fragment = _clean(route)
+    if (netloc, query, fragment) == (split.netloc, split.query, split.fragment):
+        return url
+    return urlunsplit((split.scheme, netloc, split.path, query, fragment))

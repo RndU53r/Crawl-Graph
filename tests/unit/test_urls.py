@@ -48,7 +48,15 @@ def test_same_site_compares_whole_labels():
     ("https://e.com/a?X-Amz-Signature=x&Code=y&my_api_key=z", "https://e.com/a"),
     ("https://u:p@e.com/a", "https://e.com/a"),
     ("https://e.com/cb#access_token=x&state=1", "https://e.com/cb#state=1"),
-    ("notes/readme.md", "notes/readme.md")])
+    ("notes/readme.md", "notes/readme.md"),
+    ("notes/readme.md#setup", "notes/readme.md#setup"),
+    ("https://e.com/?%74oken=x&access%5Ftoken=y&+key=z&a=1", "https://e.com/?a=1"),
+    ("https://e.com/#/reset?token=x", "https://e.com/#/reset"),
+    ("https://e.com/#!/cb?code=x&a=1", "https://e.com/#!/cb?a=1"),
+    ("https://e.com/#%74oken=x", "https://e.com/"),
+    ("ftp://u:p@e.com/f?sig=1", "ftp://e.com/f"),
+    ("//u:p@e.com/f?token=1", "//e.com/f"),
+    ("/relative?token=1&a=2", "/relative?a=2")])
 def test_redaction(raw, shown):
     assert urls.redact_url(raw) == shown
 
