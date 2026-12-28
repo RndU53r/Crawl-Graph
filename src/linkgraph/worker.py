@@ -3,6 +3,7 @@
 Protocol: one JSON header line and the raw body on stdin; one JSON object on stdout.
 """
 import json
+import re
 import subprocess
 import sys
 from dataclasses import asdict, replace
@@ -13,6 +14,7 @@ from .errors import LinkGraphError
 from .model import Document, Fetched, FoundLink, Limits
 from .sanitize import clean_inline, safe_markdown
 
+_PAGE_MARKER = re.compile("^<\u2060!-- page (\\d+) -->$", re.MULTILINE)
 _BOOT = "import sys; sys.path.insert(0, sys.argv[1]); from linkgraph.worker import child; child()"
 
 
@@ -23,8 +25,8 @@ def extract_here(fetched: Fetched, limits: Limits) -> Document:
         if extractor.handles(fetched.mime, fetched.final_ref):
             document = extractor.extract(fetched, limits)
             markdown = safe_markdown(document.markdown)
-            # PDF page markers are ours; give them back their angle bracket.
-            markdown = markdown.replace("&lt;!-- page ", "<!-- page ")
+            if name == "pdf":   # our own page markers; a bare comment is inert either way
+                markdown = _PAGE_MARKER.sub(r"<!-- page \1 -->", markdown)
             return replace(
                 document, markdown=markdown, title=clean_inline(document.title, 300),
                 description=clean_inline(document.description, 500),

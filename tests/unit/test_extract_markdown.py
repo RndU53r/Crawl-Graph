@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from linkgraph.model import Fetched, Limits
@@ -25,21 +27,40 @@ def test_links_are_collected_outside_code():
     assert {x.url: x.position for x in document.links}["https://e.org/l"] == "list"
 
 
-@pytest.mark.parametrize("hostile,forbidden", [
-    ("![x](https://track.example/p.gif)", "!["),
-    ("[![x](https://track.example/p.gif)](https://e.com)", "!["),
-    ("![[secret]]", "[["), ("![a][ref]", "!["),
-    ("[x](javascript:alert(1))", "javascript:"),
-    ("[x](obsidian://open?vault=a)", "obsidian:"),
-    ("[r]: file:///etc/passwd", "file:"),
-    ("<img src=x onerror=alert(1)>", "<img"),
-    ("~~~dataview\nLIST\n~~~", "~~~dataview"),
-    ("> ```dataviewjs\n> dv\n> ```", "dataviewjs"),
-    ("`$= dv.current()`", "`$="),
-    ("```\n<!-- linkgraph:end -->\n```", "<!-- linkgraph:"),
-    ("a\u202eb\x00c", "\u202e")])
-def test_hostile_markdown_is_neutralised(hostile, forbidden):
-    assert forbidden not in safe_markdown(hostile)
+ACTIVE = {
+    "image": re.compile(r"!\["),
+    "wikilink": re.compile(r"\[\["),
+    "html": re.compile(r"<[A-Za-z!/?%]"),
+    "comment": re.compile(r"%%"),
+    "plugin fence": re.compile(r"(`{3,}|~{3,})[^\S\n]*\{?(dataview|tasks|meta|button|run)", re.I),
+    "inline query": re.compile(r"`\s*\$?="),
+    "app link": re.compile(r"\b(javascript|obsidian|file|data|vbscript):\S", re.I),
+}
+
+HOSTILE = [
+    "![x](https://track.example/p.gif)", "[![x](https://track.example/p.gif)](https://e.com)",
+    "!![[secret]]", "!!![a](https://t.example/p)", "![[secret]]", "![a][ref]\n\n[ref]: https://t.example",
+    "[x](javascript:alert(1))", "[x](obsidian://open?vault=a)", "[x](java&#115;cript:alert(1))",
+    "[x](javascript\\:alert(1))", "[x](\njavascript:alert(1))", "> [r]: file:///etc/passwd",
+    "- [r]: <JavaScript:x>", "<img src=x onerror=alert(1)>", "<http://e.com>",
+    "~~~dataview\nLIST\n~~~", "> ```dataviewjs\n> dv\n> ```", "- ```dataviewjs\n  dv\n  ```",
+    "1. > ~~~ {dataviewjs}\n", "```py\n```\n    ```\n```dataviewjs\nx\n```", "```\u00a0dataview\n",
+    "`$= dv.current()`", "``\n= this``", "\\`<img src=x>`", "`a\n<img src=x>\n`", "see obsidian://x",
+    "```\n<!-- linkgraph:end -->\n```", "<% tp.system.prompt() %>", "%%hidden%%", "[[[[x]]]]"]
+
+
+@pytest.mark.parametrize("hostile", HOSTILE)
+def test_hostile_markdown_is_neutralised_in_any_context(hostile):
+    for prefix in ("", "text ", "> ", "- ", "    ", "```\n", "`", "\\"):
+        out = safe_markdown(prefix + hostile)
+        found = [name for name, pattern in ACTIVE.items() if pattern.search(out)]
+        assert not found, (prefix, found, out)
+        assert safe_markdown(out) == out
+
+
+def test_controls_and_markers_are_removed():
+    out = safe_markdown("a\u202eb\x00c <!-- linkgraph:end -->")
+    assert out.startswith("abc") and "<!-- linkgraph:" not in out
 
 
 def test_unclosed_fence_is_closed():
