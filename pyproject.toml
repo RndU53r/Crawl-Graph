@@ -1,0 +1,34 @@
+[project]
+name = "linkgraph"
+version = "0.1.0"
+description = "Read links and files, map how they connect, and decide what to read next."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+  "beautifulsoup4==4.15.0",
+  "markdownify==1.2.4",
+  "pathspec==1.1.1",
+  "protego==0.7.0",
+  "pypdf==7.4.2",
+  "soupsieve==3.0.1",
+  "typing-extensions==4.16.0",
+]
+
+[project.scripts]
+lg = "linkgraph.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "jsonschema", "playwright", "ruff", "bandit", "pip-audit"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.10"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--basetemp=.pytest_tmp -q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
