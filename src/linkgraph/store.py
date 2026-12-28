@@ -3,7 +3,7 @@ import hashlib
 import json
 import os
 import shutil
-import socket
+import platform
 import sqlite3
 import time
 from contextlib import contextmanager
@@ -60,7 +60,7 @@ class Lock:
         self.path = path
 
     def __enter__(self):
-        payload = json.dumps({"pid": os.getpid(), "host": socket.gethostname(),
+        payload = json.dumps({"pid": os.getpid(), "host": platform.node(),
                               "time": time.time()}).encode()
         for attempt in (1, 2):
             try:
@@ -86,7 +86,7 @@ class Lock:
                 return time.time() - self.path.stat().st_mtime > STALE_LOCK_SECONDS
             except OSError:
                 return True
-        if host != socket.gethostname():
+        if host != platform.node():
             return time.time() - started > STALE_LOCK_SECONDS
         try:
             os.kill(pid, 0)

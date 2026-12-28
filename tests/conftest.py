@@ -14,3 +14,17 @@ def _isolated_home(tmp_path, monkeypatch):
     monkeypatch.setenv("LINKGRAPH_HOME", str(tmp_path / "default-workspace"))
     for name in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):
         monkeypatch.delenv(name, raising=False)
+
+
+@pytest.fixture
+def site():
+    from server import Site
+    running = Site()
+    yield running
+    running.close()
+
+
+@pytest.fixture
+def guard():
+    from server import LocalGuard
+    return LocalGuard()

@@ -1,4 +1,5 @@
 import json
+import platform
 import stat
 
 import pytest
@@ -89,9 +90,8 @@ def test_second_writer_is_refused(store):
 
 
 def test_lock_of_a_dead_process_is_taken_over(store):
-    import socket
     store.lock().path.write_text(
-        json.dumps({"pid": 2**22 + 1, "host": socket.gethostname(), "time": 0}))
+        json.dumps({"pid": 2**22 + 1, "host": platform.node(), "time": 0}))
     with store.lock():
         pass
 
