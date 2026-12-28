@@ -323,6 +323,13 @@ class Store:
             "ORDER BY depth, rowid LIMIT ?", (limit,))
         return [Node(**dict(r)) for r in rows]
 
+    def files_of(self, source: str) -> dict[str, str]:
+        """Relative path -> node id, for the files of one folder or repository."""
+        rows = self.db.execute(
+            "SELECT fetch_ref, node_id FROM nodes WHERE source_id=? AND kind IN ('file','pdf','json')"
+            " ORDER BY fetch_ref", (source,))
+        return dict(rows.fetchall())
+
     def has_approved_suggestion(self, node_id: str) -> bool:
         return bool(self.db.execute(
             "SELECT 1 FROM suggestions WHERE node_id=? AND decision='approved'",
@@ -408,9 +415,10 @@ class Store:
             self.set_status(node_id, "fetched")
 
     def save_page(self, node_id: str, fetched: Fetched, document: Document,
-                  targets: list[Target], *, complete: bool, warnings: tuple[str, ...] = ()) -> None:
+                  targets: list[Target], *, complete: bool, warnings: tuple[str, ...] = (),
+                  at: str | None = None) -> None:
         """Store one page, its links, terms and search text in a single transaction."""
-        now = self.now()
+        now = at or self.now()
         digest = content_hash(document.markdown)
         with self.transaction():
             node = self.node(node_id)
