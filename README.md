@@ -1,8 +1,20 @@
 # Crawl and Graph
 
-Reads links, files and folders into Markdown notes and a link graph. Under construction: the command line works, the Claude Code plugin is not built yet.
+Reads links, files and folders into Markdown notes and a link graph. Under construction: the command line and the Claude Code plugin are built; the plugin has not yet been tried inside Claude.
 
 Design: [docs/architecture.md](docs/architecture.md). Risks: [docs/threat-model.md](docs/threat-model.md).
+
+## Install as a plugin
+
+```text
+/plugin marketplace add <path to this folder>
+```
+
+```text
+/plugin install crawl-and-graph@crawl-and-graph
+```
+
+After changing `src` or `packaging`, rebuild with `uv run python packaging/build_dist.py`.
 
 ## Try it
 

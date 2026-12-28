@@ -1,0 +1,12 @@
+{
+  "name": "crawl-and-graph",
+  "description": "Crawl and Graph: read links and files into notes and a link graph.",
+  "owner": {"name": "RndU53r"},
+  "plugins": [
+    {
+      "name": "crawl-and-graph",
+      "source": "./plugins/crawl-and-graph",
+      "description": "Read links and files, map how they connect, and decide what to read next."
+    }
+  ]
+}

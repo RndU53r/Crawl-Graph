@@ -1,0 +1,10 @@
+Third-party software included in Crawl and Graph
+
+beautifulsoup4 4.15.0 - MIT License
+markdownify 1.2.4 - MIT License
+pathspec 1.1.1 - Mozilla Public License 2.0 (MPL 2.0)
+Protego 0.7.0 - BSD-3-Clause
+pypdf 7.4.2 - BSD-3-Clause
+soupsieve 4.1.6 - MIT
+typing_extensions 4.16.0 - PSF-2.0
+vis-network 9.1.9 - Apache-2.0 OR MIT

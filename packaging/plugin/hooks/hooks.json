@@ -1,0 +1,17 @@
+{
+  "description": "Asks before crawl-and-graph reads new places or shares private pages.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/approval_guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

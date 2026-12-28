@@ -44,8 +44,9 @@ def extract(fetched: Fetched, limits: Limits) -> Document:
     message = json.dumps({"fetched": header, "limits": asdict(limits)}).encode() + b"\n" \
         + fetched.body
     package_parent = str(Path(__file__).resolve().parent.parent)
+    flags = ["-I", "-B"] if sys.dont_write_bytecode else ["-I"]
     try:
-        done = subprocess.run([sys.executable, "-I", "-c", _BOOT, package_parent], input=message,
+        done = subprocess.run([sys.executable, *flags, "-c", _BOOT, package_parent], input=message,
                               capture_output=True, timeout=limits.extract_timeout, check=False)
     except subprocess.TimeoutExpired as exc:
         raise LinkGraphError("parse_error", "Reading the document took too long") from exc

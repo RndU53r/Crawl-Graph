@@ -31,6 +31,10 @@ _PACKAGES = ("beautifulsoup4", "markdownify", "pypdf", "pathspec", "protego", "s
 
 
 class _Parser(argparse.ArgumentParser):
+    def __init__(self, *args, **kwargs):
+        # "--ignore-r" must not work: the approval hook looks for the full option names.
+        super().__init__(*args, **{**kwargs, "allow_abbrev": False})
+
     def error(self, message):
         raise LinkGraphError("usage", message)
 
