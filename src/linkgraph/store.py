@@ -154,7 +154,7 @@ class Store:
             except sqlite3.OperationalError:
                 pass                     # this Python has no FTS5; search falls back to LIKE
             return
-        cls._check_schema(db, allow_older=True)
+        cls.check_schema(db, allow_older=True)
         version = int(db.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()[0])
         if version > SCHEMA_VERSION:
             raise LinkGraphError("newer_schema", "This workspace was made by a newer version.")
@@ -163,10 +163,10 @@ class Store:
             for step in range(version, SCHEMA_VERSION):
                 db.executescript("BEGIN;" + MIGRATIONS[step] + "COMMIT;")
             db.execute("UPDATE meta SET value=? WHERE key='schema_version'", (str(SCHEMA_VERSION),))
-        cls._check_schema(db)
+        cls.check_schema(db)
 
     @staticmethod
-    def _check_schema(db: sqlite3.Connection, allow_older: bool = False) -> None:
+    def check_schema(db: sqlite3.Connection, allow_older: bool = False) -> None:
         """Accept only the objects we create. Anything else was planted.
 
         Before a migration only triggers, views and unknown names are refused.

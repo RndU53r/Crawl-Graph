@@ -9,12 +9,21 @@ from ..errors import LinkGraphError
 from ..model import Node
 from ..urls import redact_url
 
-_PRINTED = re.compile(r"https?://[^\s<>\"'`)\]]+", re.IGNORECASE)
+# Up to white space, a quote or the start of the next Markdown link.
+_PRINTED = re.compile(r"https?://(?:(?!\]\()[^\s<>\"])+", re.IGNORECASE)
 
 
 def redact_text(text: str) -> str:
     """Redact every URL written out inside a piece of text."""
-    return _PRINTED.sub(lambda m: redact_url(m[0]), text)
+    def redact(match: re.Match) -> str:
+        url, tail = match[0], ""
+        # Give back punctuation that belongs to the sentence, not the address.
+        while url and (url[-1] in ".,;:'`" or (url[-1] == ")" and url.count("(") < url.count(")"))
+                       or (url[-1] == "]" and url.count("[") < url.count("]"))):
+            url, tail = url[:-1], url[-1] + tail
+        return redact_url(url) + tail
+
+    return _PRINTED.sub(redact, text)
 
 
 def link_target(url: str) -> str:

@@ -81,3 +81,8 @@ def test_hostile_text_is_handled_quickly(hostile):
     started = time.monotonic()
     safe_markdown(hostile)
     assert time.monotonic() - started < 2
+
+
+@pytest.mark.parametrize("padding", [" " * 500, "&#32;" * 120, "&Tab;" * 120])
+def test_long_padding_cannot_hide_a_scheme(padding):
+    assert "](" not in safe_markdown(f"[x]({padding}javascript:alert(1))")

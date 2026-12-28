@@ -77,3 +77,27 @@ def test_note_folder_cannot_be_a_link_out_of_the_workspace(run, tmp_path):
     with pytest.raises(LinkGraphError):
         run("/a", "")
     assert list((tmp_path / "elsewhere").rglob("*.md")) == []
+
+
+def test_front_matter_and_goal_are_inert_and_redacted(run):
+    run.pipe.store.set_goal("see https://e.com/?token=GOALSECRET")
+    site_title = "<%* tp.x %> [[y]] `$= 1` https://e.com/?token=TITLESECRET"
+    run("/a", "")
+    node = run.pipe.store.node_by_key(run.url + "/a")
+    run.pipe.store.update_node(node.node_id, title=site_title)
+    path = run.ws / node.note_path
+    path.unlink()
+    run.pipe.store.disown(node.note_path)
+    render_all(run.pipe.store, run.ws)
+    text = path.read_text()
+    assert "<%" not in text and "[[y" not in text and "`$=" not in text
+    assert "TITLESECRET" not in text
+    assert "GOALSECRET" not in (run.ws / "Start here.md").read_text()
+
+
+@pytest.mark.parametrize("text", [
+    "https://e.com/a(1)?token=S1", "https://e.com/a[1]?token=S1", "https://e.com/it's?token=S1",
+    "(see https://e.com/?token=S1).", "[a](https://e.com/?token=S1)[b](https://e.com/?key=S1)"])
+def test_redaction_in_running_text(text):
+    from linkgraph.render.common import redact_text
+    assert "S1" not in redact_text(text)

@@ -37,11 +37,13 @@ def clean_inline(text: str, limit: int = 200) -> str:
     return " ".join(strip_controls(text or "").split())[:limit]
 
 
-def _scheme_allowed(rest: str) -> bool:
+def _scheme_allowed(rest: str, cut: bool = False) -> bool:
     """Judge a link destination as a renderer would see it, after entities and escapes."""
     decoded = re.sub(r"\\(?=[!-/:-@\[-`{-~])", "", html.unescape(rest))
     decoded = decoded.lstrip().lstrip("<")
     if not decoded or decoded[0] in ">\"'":     # nothing on this line, or a container marker
+        return False
+    if cut and not re.search(r"[/:)]", decoded):   # too long to judge, so refuse
         return False
     head = re.split(r"[/?#)>\"']", decoded, maxsplit=1)[0]
     if ":" not in head:
@@ -66,8 +68,14 @@ def _neutralise(text: str) -> str:
     text = re.sub(r"%(?=%)", "%" + _JOINER, text)             # hidden comments, every pair
     text = _HTML_START.sub("<" + _JOINER, text)               # HTML, Templater, our markers
     text = _DESTINATION.sub(
-        lambda m: m[0] if _scheme_allowed(m[2]) else "]" + _JOINER + m[1], text)
+        lambda m: m[0] if _scheme_allowed(m[2], len(m[2]) == 400) else "]" + _JOINER + m[1],
+        text)
     return _APP_SCHEME.sub(lambda m: m[1] + _JOINER, text)
+
+
+def neutralise_value(text: str) -> str:
+    """For front matter: the raw line and the parsed property must both be inert."""
+    return _neutralise(unicodedata.normalize("NFC", strip_controls(text)))
 
 
 def escape_label(text: str, limit: int = 200) -> str:

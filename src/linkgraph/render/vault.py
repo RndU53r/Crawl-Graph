@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from ..model import Node, RenderOptions, RenderResult
-from ..sanitize import escape_label, safe_markdown
+from ..sanitize import escape_label, neutralise_value, safe_markdown
 from ..store import content_hash
 from .common import (group_of, inside, link_target, redact_text, slug, web_url, write_atomic)
 
@@ -46,7 +46,7 @@ class VaultRenderer:
             folder = f"files/{slug(group_of(node, source), 'files')}"
         else:
             folder = f"pages/{_host_folder(group_of(node, source))}"
-        title = slug(node.title or "")
+        title = slug(redact_text(node.title or ""))
         digits = node.node_id.removeprefix("n_")
         for length in (8, 12, 16):
             path = f"{folder}/{title}--{digits[:length]}.md"
@@ -58,10 +58,11 @@ class VaultRenderer:
         snapshot = snapshots[node.node_id]
         url = web_url(node) or node.fetch_ref
         title = redact_text(node.title or url)
-        front = {"title": title, "url": url, "status": node.status, "kind": node.kind,
-                 "access": node.access, "fetched_at": snapshot["fetched_at"],
+        front = {"title": neutralise_value(title), "url": neutralise_value(url),
+                 "status": node.status, "kind": node.kind, "access": node.access,
+                 "fetched_at": neutralise_value(snapshot["fetched_at"]),
                  "words": snapshot["word_count"],
-                 "warnings": json.loads(snapshot["warnings_json"]),
+                 "warnings": [neutralise_value(w) for w in json.loads(snapshot["warnings_json"])],
                  "tags": [f"linkgraph/{node.status}"]}
         lines = ["---"]
         lines += [f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in front.items()]
@@ -99,7 +100,7 @@ class VaultRenderer:
             counts[node.status] = counts.get(node.status, 0) + 1
         lines = [START, "# Start here", ""]
         goal = store.goal()
-        lines += [f"**Goal:** {escape_label(goal, 500)}" if goal else "No goal set.", ""]
+        lines += [f"**Goal:** {escape_label(redact_text(goal), 500)}" if goal else "No goal set.", ""]
         lines += [f"- {status}: {count}" for status, count in sorted(counts.items())]
         lines += ["", "[Open the graph](graph.html) · [[Suggestions]]", ""]
         recent = sorted(snapshots, key=lambda i: (snapshots[i]["fetched_at"], i), reverse=True)
