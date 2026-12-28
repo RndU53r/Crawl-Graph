@@ -132,3 +132,44 @@ def test_search(store, fts):
     save(store, node, [], text='rate limits 100% "quoted"')
     assert store.search('rate "quoted"') == [node.node_id]
     assert store.search("absent") == []
+
+
+def test_planted_table_or_changed_schema_is_refused(tmp_path):
+    for number, statement in enumerate((
+            "CREATE TABLE extra(x)", "CREATE INDEX planted ON nodes(lower(title))",
+            "ALTER TABLE goals ADD COLUMN x")):
+        workspace = tmp_path / str(number)
+        store = Store.open(workspace)
+        store.db.execute(statement)
+        store.close()
+        with pytest.raises(LinkGraphError) as caught:
+            Store.open(workspace)
+        assert caught.value.code == "unsafe_workspace"
+
+
+def test_migration_copies_the_database_first(tmp_path, monkeypatch):
+    from linkgraph import store as module
+    Store.open(tmp_path).close()
+    step = "CREATE TABLE later(x);"
+    monkeypatch.setattr(module, "SCHEMA_VERSION", 2)
+    monkeypatch.setattr(module, "MIGRATIONS", {1: step})
+    monkeypatch.setattr(module, "_SCHEMA", module._SCHEMA + step)
+    Store.open(tmp_path).close()
+    assert (tmp_path / ".linkgraph/graph.db.v1.bak").exists()
+
+
+def test_private_access_is_sticky(store):
+    page(store, A)
+    source = store.ensure_source("web", urls.origin_of(A))
+    store.ensure_node(A, source, "page", A, origin="user", status="approved", access="private")
+    store.ensure_node(A, source, "page", A, origin="link", status="discovered")
+    assert store.node_by_key(A).access == "private"
+
+
+def test_forgetting_a_private_page_leaves_no_trace_of_its_links(store):
+    node = page(store, A)
+    store.update_node(node.node_id, access="private")
+    save(store, node, [B])
+    assert store.private_only_targets() == {store.node_by_key(B).node_id}
+    store.forget(node.node_id)
+    assert store.nodes() == []

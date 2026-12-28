@@ -24,6 +24,9 @@ _NODE_COLUMNS = ", ".join(f.name for f in fields(Node))
 _STATUSES = ("discovered", "approved", "fetching", "fetched", "failed", "blocked",
              "needs_login", "skipped", "dismissed")
 _SCHEMA = (Path(__file__).parent / "schema.sql").read_text(encoding="utf-8")
+_FTS = "CREATE VIRTUAL TABLE notes_fts USING fts5(node_id UNINDEXED, title, body)"
+_FTS_TABLES = {"notes_fts"} | {f"notes_fts_{x}" for x in
+                               ("data", "idx", "content", "docsize", "config")}
 
 
 def utcnow() -> str:
@@ -130,9 +133,9 @@ class Store:
             db.execute("PRAGMA foreign_keys=ON")
             db.execute("PRAGMA journal_mode=DELETE")
             db.execute("PRAGMA trusted_schema=OFF")
-            if db.execute("SELECT 1 FROM sqlite_schema WHERE type IN ('trigger','view')").fetchone():
-                raise LinkGraphError("unsafe_workspace",
-                                     "The database holds triggers or views that we never create.")
+            if hasattr(db, "setconfig"):                              # Python 3.12 and later
+                db.setconfig(sqlite3.SQLITE_DBCONFIG_ENABLE_TRIGGER, False)
+                db.setconfig(sqlite3.SQLITE_DBCONFIG_ENABLE_VIEW, False)
             cls._prepare(db, path)
         except sqlite3.DatabaseError as exc:
             db.close()
@@ -142,16 +145,16 @@ class Store:
             raise
         return cls(path, db, clock)
 
-    @staticmethod
-    def _prepare(db: sqlite3.Connection, path: Path) -> None:
+    @classmethod
+    def _prepare(cls, db: sqlite3.Connection, path: Path) -> None:
         if not db.execute("SELECT 1 FROM sqlite_schema WHERE name='meta'").fetchone():
             db.executescript("BEGIN;" + _SCHEMA + "COMMIT;")
             try:
-                db.execute("CREATE VIRTUAL TABLE notes_fts USING fts5"
-                           "(node_id UNINDEXED, title, body)")
+                db.execute(_FTS)
             except sqlite3.OperationalError:
                 pass                     # this Python has no FTS5; search falls back to LIKE
             return
+        cls._check_schema(db, allow_older=True)
         version = int(db.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()[0])
         if version > SCHEMA_VERSION:
             raise LinkGraphError("newer_schema", "This workspace was made by a newer version.")
@@ -160,6 +163,37 @@ class Store:
             for step in range(version, SCHEMA_VERSION):
                 db.executescript("BEGIN;" + MIGRATIONS[step] + "COMMIT;")
             db.execute("UPDATE meta SET value=? WHERE key='schema_version'", (str(SCHEMA_VERSION),))
+        cls._check_schema(db)
+
+    @staticmethod
+    def _check_schema(db: sqlite3.Connection, allow_older: bool = False) -> None:
+        """Accept only the objects we create. Anything else was planted.
+
+        Before a migration only triggers, views and unknown names are refused.
+        """
+        def objects(connection):
+            return {(r[0], r[1], " ".join((r[2] or "").split())) for r in connection.execute(
+                "SELECT type, name, sql FROM sqlite_schema")}
+
+        reference = sqlite3.connect(":memory:")
+        try:
+            reference.executescript(_SCHEMA)
+            try:
+                reference.execute(_FTS)
+            except sqlite3.OperationalError:
+                pass
+            expected = objects(reference)
+        finally:
+            reference.close()
+        names = {(kind, name) for kind, name, _ in expected}
+        for kind, name, sql in objects(db):
+            if (kind, name, sql) in expected or (
+                    kind == "table" and name in _FTS_TABLES - {"notes_fts"}):
+                continue
+            if allow_older and kind in ("table", "index") and (kind, name) in names:
+                continue
+            raise LinkGraphError("unsafe_workspace",
+                                 "The database holds objects that we never create.")
 
     def close(self) -> None:
         self.db.close()
@@ -242,6 +276,8 @@ class Store:
         if found:
             if depth < found.depth:
                 self.db.execute("UPDATE nodes SET depth=? WHERE node_id=?", (depth, found.node_id))
+            if access == "private" and found.access != "private":
+                self.update_node(found.node_id, access="private")   # never the other way
             return self.node(found.node_id)
         node_id = urls.node_id(key)
         now = self.now()
@@ -476,7 +512,7 @@ class Store:
         """Nodes never read, known only because a private page linked to them."""
         return {r[0] for r in self.db.execute(
             "SELECT n.node_id FROM nodes n WHERE n.current_snapshot_id IS NULL "
-            "AND n.origin!='user' AND EXISTS(SELECT 1 FROM links l WHERE l.dst_id=n.node_id) "
+            "AND n.origin!='user' "
             "AND NOT EXISTS(SELECT 1 FROM links l JOIN nodes s ON s.node_id=l.src_id "
             "WHERE l.dst_id=n.node_id AND s.access='public')")}
 
@@ -540,9 +576,12 @@ class Store:
         self.db.execute("DELETE FROM owned_files WHERE rel_path=?", (rel_path,))
 
     def forget(self, node_id: str) -> None:
-        """Remove one page. Snapshots, links and terms go with it."""
+        """Remove one page, and the never-read targets that only it led to."""
         with self.transaction():
             if self.has_fts:
                 self.db.execute("DELETE FROM notes_fts WHERE node_id=?", (node_id,))
             self.db.execute("DELETE FROM links WHERE src_id=?1 OR dst_id=?1", (node_id,))
             self.db.execute("DELETE FROM nodes WHERE node_id=?", (node_id,))
+            self.db.execute(
+                "DELETE FROM nodes WHERE current_snapshot_id IS NULL AND origin!='user' AND "
+                "node_id NOT IN (SELECT dst_id FROM links)")
