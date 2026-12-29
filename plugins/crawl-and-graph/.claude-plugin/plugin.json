@@ -1,0 +1,9 @@
+{
+  "name": "crawl-and-graph",
+  "displayName": "Crawl and Graph",
+  "version": "0.1.0",
+  "description": "Read links and files, map how they connect, and decide what to read next.",
+  "author": {"name": "RndU53r"},
+  "license": "Apache-2.0",
+  "keywords": ["crawler", "knowledge-graph", "obsidian", "markdown"]
+}

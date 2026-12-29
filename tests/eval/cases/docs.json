@@ -1,0 +1,4443 @@
+{
+ "goal": "sending requests and handling errors with urllib",
+ "pages": [
+  {
+   "given": true,
+   "links": [
+    {
+     "anchor": "Python logo",
+     "context_terms": "abstractba auto basehandler content dark extensible httpcookieprocessor httppasswordmgr httppasswordmgrwithpriorauth httpredirecthandler library light object openerdirector opening proxyhandler request table theme url urllib.request",
+     "position": "nav",
+     "section": "",
+     "url": "https://www.python.org/"
+    },
+    {
+     "anchor": "Table of Contents",
+     "context_terms": "content table",
+     "position": "nav",
+     "section": "Table of Contents",
+     "url": "https://docs.python.org/3/contents.html"
+    },
+    {
+     "anchor": "urllib",
+     "context_terms": "2.0.0.11 2.6 20071127 5.0 agent default example firefox gecko i686 identify itself linux may mozilla python python-urllib string urllib user x11",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://docs.python.org/3/library/urllib.html"
+    },
+    {
+     "anchor": "quote()",
+     "context_terms": "encode function path quote use",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://docs.python.org/3/library/urllib.parse.html"
+    },
+    {
+     "anchor": "Report a bug",
+     "context_terms": "bug report",
+     "position": "nav",
+     "section": "This page",
+     "url": "https://docs.python.org/3/bugs.html"
+    },
+    {
+     "anchor": "Improve this page",
+     "context_terms": "improve page",
+     "position": "nav",
+     "section": "This page",
+     "url": "https://docs.python.org/3/improve-page-nojs.html"
+    },
+    {
+     "anchor": "Show source",
+     "context_terms": "show source",
+     "position": "nav",
+     "section": "This page",
+     "url": "https://github.com/python/cpython/blob/3.15/Doc/library/urllib.request.rst?plain=1"
+    },
+    {
+     "anchor": "index",
+     "context_terms": "index",
+     "position": "nav",
+     "section": "Navigation",
+     "url": "https://docs.python.org/3/genindex.html"
+    },
+    {
+     "anchor": "modules",
+     "context_terms": "module",
+     "position": "nav",
+     "section": "Navigation",
+     "url": "https://docs.python.org/3/py-modindex.html"
+    },
+    {
+     "anchor": "3.15.3 documentation",
+     "context_terms": "3.15.3 documentation",
+     "position": "nav",
+     "section": "Navigation",
+     "url": "https://docs.python.org/3/index.html"
+    },
+    {
+     "anchor": "The Python standard library",
+     "context_terms": "library python standard",
+     "position": "nav",
+     "section": "Navigation",
+     "url": "https://docs.python.org/3/library/index.html"
+    },
+    {
+     "anchor": "Internet Protocols and Support",
+     "context_terms": "internet protocol support",
+     "position": "nav",
+     "section": "Navigation",
+     "url": "https://docs.python.org/3/library/internet.html"
+    },
+    {
+     "anchor": "Lib/urllib/request.py",
+     "context_terms": "code lib request.py source urllib",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://github.com/python/cpython/tree/3.15/Lib/urllib/request.py"
+    },
+    {
+     "anchor": "Requests package",
+     "context_terms": "client higher-level http interface package recommended request",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://requests.readthedocs.io/en/master/"
+    },
+    {
+     "anchor": "os.fork()",
+     "context_terms": "api getproxie higher-level implementation maco module os.fork program system unsafe use using",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://docs.python.org/3/library/os.html"
+    },
+    {
+     "anchor": "Availability",
+     "context_terms": "availability wasi",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://docs.python.org/3/library/intro.html"
+    },
+    {
+     "anchor": "ssl.SSLContext",
+     "context_terms": "context describing instance must option specified ssl ssl.sslcontext variou",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://docs.python.org/3/library/ssl.html"
+    },
+    {
+     "anchor": "HTTPSConnection",
+     "context_terms": "detail httpsconnection see",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://docs.python.org/3/library/http.client.html"
+    },
+    {
+     "anchor": "context manager",
+     "context_terms": "alway context function header manager object propertie return statu url work",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://docs.python.org/3/glossary.html"
+    },
+    {
+     "anchor": "URLError",
+     "context_terms": "error protocol raise urlerror",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://docs.python.org/3/library/urllib.error.html"
+    },
+    {
+     "anchor": "OSError",
+     "context_terms": "badstatusline close connection http.client.httpexception include line malformed oserror remotedisconnected respond response second sending server statu subclasse timeout timeouterror within without",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://docs.python.org/3/builtins/exceptions.html"
+    },
+    {
+     "anchor": "auditing event",
+     "context_terms": "argument auditing data default event fullurl header method object opener raise request taken urllib.request",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://docs.python.org/3/library/sys.html"
+    },
+    {
+     "anchor": "socket.gethostbyname()",
+     "context_terms": "8089 address authority discarded ip local matche otherwise per resolve_host resolved rfc set socket.gethostbyname true using",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://docs.python.org/3/library/socket.html"
+    },
+    {
+     "anchor": "RFC 8089 \u00a73",
+     "context_terms": "8089 address authority discarded ip local matche otherwise per resolve_host resolved rfc set socket.gethostbyname true using",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://datatracker.ietf.org/doc/html/rfc8089.html"
+    },
+    {
+     "anchor": "RFC 7230",
+     "context_terms": "3.3.1 7230 byte chunked content-length file iterable object rfc section send specified transfer-encoding used",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://datatracker.ietf.org/doc/html/rfc7230.html"
+    },
+    {
+     "anchor": "RFC 2965",
+     "context_terms": "2965 defined origin origin_req_host request-host rfc transaction",
+     "position": "body",
+     "section": "urllib.request \u2014 Extensible library for opening URLs \u00b6",
+     "url": "https://datatracker.ietf.org/doc/html/rfc2965.html"
+    },
+    {
+     "anchor": "None",
+     "context_terms": "computation default get_method mean method none normal used value",
+     "position": "body",
+     "section": "Request Objects \u00b6",
+     "url": "https://docs.python.org/3/builtins/constants.html"
+    },
+    {
+     "anchor": "RFC 2616",
+     "context_terms": "2616 code detail meaning precise redirection rfc see variou",
+     "position": "body",
+     "section": "HTTPRedirectHandler Objects \u00b6",
+     "url": "https://datatracker.ietf.org/doc/html/rfc2616.html"
+    },
+    {
+     "anchor": "http.cookiejar.CookieJar",
+     "context_terms": "cookie http.cookiejar.cookiejar stored",
+     "position": "body",
+     "section": "HTTPCookieProcessor Objects \u00b6",
+     "url": "https://docs.python.org/3/library/http.cookiejar.html"
+    },
+    {
+     "anchor": "email.message.Message",
+     "context_terms": "case-insensitive email.message.message get_all header implement lookup mapping-like method must object wsgiref.headers.header",
+     "position": "body",
+     "section": "AbstractBasicAuthHandler Objects \u00b6",
+     "url": "https://docs.python.org/3/library/email.compat32-message.html"
+    },
+    {
+     "anchor": "wsgiref.headers.Headers",
+     "context_terms": "case-insensitive email.message.message get_all header implement lookup mapping-like method must object wsgiref.headers.header",
+     "position": "body",
+     "section": "AbstractBasicAuthHandler Objects \u00b6",
+     "url": "https://docs.python.org/3/library/wsgiref.html"
+    },
+    {
+     "anchor": "RFC 2397",
+     "context_terms": "2397 data rfc specified syntax url",
+     "position": "body",
+     "section": "DataHandler Objects \u00b6",
+     "url": "https://datatracker.ietf.org/doc/html/rfc2397.html"
+    },
+    {
+     "anchor": "ftplib.FTP.login()",
+     "context_terms": "default ftplib.ftp.login login see",
+     "position": "body",
+     "section": "FTPHandler Objects \u00b6",
+     "url": "https://docs.python.org/3/library/ftplib.html"
+    },
+    {
+     "anchor": "Fetching internet resources with urllib",
+     "context_terms": "addition example fetching given internet resource urllib",
+     "position": "body",
+     "section": "Examples \u00b6",
+     "url": "https://docs.python.org/3/howto/urllib2.html"
+    },
+    {
+     "anchor": "bytes",
+     "context_terms": "byte calling note object read response return returned urlopen",
+     "position": "body",
+     "section": "Examples \u00b6",
+     "url": "https://docs.python.org/3/builtins/stdtypes.html"
+    },
+    {
+     "anchor": "https://html.spec.whatwg.org/#charset",
+     "context_terms": "charset document encoding following html html.spec.whatwg.org http information list spec specified variou way xml",
+     "position": "body",
+     "section": "Examples \u00b6",
+     "url": "https://html.spec.whatwg.org/"
+    },
+    {
+     "anchor": "https://www.w3.org/International/questions/qa-html-encoding-declarations",
+     "context_terms": "additional document http information international qa-html-encoding-declaration question see w3c www.w3.org",
+     "position": "body",
+     "section": "Examples \u00b6",
+     "url": "https://www.w3.org/International/questions/qa-html-encoding-declarations"
+    },
+    {
+     "anchor": "pypac",
+     "context_terms": "consult evaluate file find handler pac package per proxyresolver pypac request used write",
+     "position": "body",
+     "section": "Examples \u00b6",
+     "url": "https://pypi.org/project/pypac/"
+    },
+    {
+     "anchor": "html.parser",
+     "context_terms": "data html html.parser module parse returned use",
+     "position": "list",
+     "section": "urllib.request Restrictions \u00b6",
+     "url": "https://docs.python.org/3/library/html.parser.html"
+    },
+    {
+     "anchor": "Copyright",
+     "context_terms": "2001 copyright foundation python software",
+     "position": "body",
+     "section": "Navigation",
+     "url": "https://docs.python.org/3/copyright.html"
+    },
+    {
+     "anchor": "History and License",
+     "context_terms": "history information license see",
+     "position": "body",
+     "section": "Navigation",
+     "url": "https://docs.python.org/license.html"
+    },
+    {
+     "anchor": "Please donate.",
+     "context_terms": "2026 21 28 52 dec donate last please updated utc",
+     "position": "body",
+     "section": "Navigation",
+     "url": "https://www.python.org/psf/donations/"
+    },
+    {
+     "anchor": "Found a bug",
+     "context_terms": "bug found",
+     "position": "body",
+     "section": "Navigation",
+     "url": "https://docs.python.org/bugs.html"
+    },
+    {
+     "anchor": "Sphinx",
+     "context_terms": "9.1.1 created sphinx using",
+     "position": "body",
+     "section": "Navigation",
+     "url": "https://www.sphinx-doc.org/"
+    }
+   ],
+   "terms": {
+    "0.1": [
+     1,
+     0
+    ],
+    "0.9": [
+     1,
+     0
+    ],
+    "1.0": [
+     1,
+     0
+    ],
+    "1.1": [
+     2,
+     0
+    ],
+    "100": [
+     2,
+     0
+    ],
+    "100-continue": [
+     1,
+     0
+    ],
+    "2-tuple": [
+     1,
+     0
+    ],
+    "2.0.0.11": [
+     1,
+     0
+    ],
+    "2.6": [
+     3,
+     0
+    ],
+    "2001": [
+     1,
+     0
+    ],
+    "20071127": [
+     1,
+     0
+    ],
+    "2026": [
+     1,
+     0
+    ],
+    "20f": [
+     1,
+     0
+    ],
+    "20file": [
+     1,
+     0
+    ],
+    "21": [
+     1,
+     0
+    ],
+    "28": [
+     1,
+     0
+    ],
+    "2xx": [
+     1,
+     0
+    ],
+    "3.10": [
+     1,
+     0
+    ],
+    "3.11": [
+     1,
+     0
+    ],
+    "3.13": [
+     1,
+     0
+    ],
+    "3.14": [
+     8,
+     0
+    ],
+    "3.15": [
+     1,
+     0
+    ],
+    "3.15.3": [
+     0,
+     1
+    ],
+    "3.2": [
+     3,
+     0
+    ],
+    "3.3": [
+     6,
+     0
+    ],
+    "3.3.1": [
+     1,
+     0
+    ],
+    "3.4": [
+     9,
+     0
+    ],
+    "3.4.3": [
+     1,
+     0
+    ],
+    "3.5": [
+     2,
+     0
+    ],
+    "3.6": [
+     1,
+     0
+    ],
+    "3.9": [
+     5,
+     0
+    ],
+    "300": [
+     2,
+     0
+    ],
+    "301": [
+     1,
+     0
+    ],
+    "302": [
+     1,
+     0
+    ],
+    "3128": [
+     1,
+     0
+    ],
+    "401": [
+     2,
+     0
+    ],
+    "404": [
+     1,
+     0
+    ],
+    "40x": [
+     1,
+     0
+    ],
+    "5.0": [
+     2,
+     0
+    ],
+    "52": [
+     1,
+     0
+    ],
+    "550": [
+     2,
+     0
+    ],
+    "80": [
+     1,
+     0
+    ],
+    "8080": [
+     3,
+     0
+    ],
+    "8092": [
+     1,
+     0
+    ],
+    "9.1.1": [
+     1,
+     0
+    ],
+    "absent": [
+     1,
+     0
+    ],
+    "abstractbasicauthhandler": [
+     3,
+     1
+    ],
+    "abstractdigestauthhandler": [
+     3,
+     1
+    ],
+    "abstraction": [
+     1,
+     0
+    ],
+    "accessible": [
+     2,
+     0
+    ],
+    "according": [
+     1,
+     0
+    ],
+    "accordingly": [
+     1,
+     0
+    ],
+    "achieve": [
+     1,
+     0
+    ],
+    "action": [
+     1,
+     0
+    ],
+    "actual": [
+     2,
+     0
+    ],
+    "actually": [
+     3,
+     0
+    ],
+    "add": [
+     5,
+     0
+    ],
+    "add_data": [
+     1,
+     0
+    ],
+    "add_handler": [
+     1,
+     0
+    ],
+    "add_header": [
+     3,
+     0
+    ],
+    "add_parent": [
+     1,
+     0
+    ],
+    "add_password": [
+     4,
+     0
+    ],
+    "add_scheme": [
+     5,
+     0
+    ],
+    "add_unredirected_header": [
+     1,
+     0
+    ],
+    "added": [
+     26,
+     0
+    ],
+    "addheader": [
+     1,
+     0
+    ],
+    "addinfourl": [
+     1,
+     0
+    ],
+    "adding": [
+     1,
+     0
+    ],
+    "addition": [
+     3,
+     0
+    ],
+    "additional": [
+     4,
+     0
+    ],
+    "additionally": [
+     1,
+     0
+    ],
+    "address": [
+     2,
+     0
+    ],
+    "adopted": [
+     1,
+     0
+    ],
+    "agent": [
+     1,
+     0
+    ],
+    "algorithm": [
+     4,
+     0
+    ],
+    "allow": [
+     5,
+     0
+    ],
+    "allowed": [
+     1,
+     0
+    ],
+    "alpn": [
+     2,
+     0
+    ],
+    "alway": [
+     3,
+     0
+    ],
+    "amount": [
+     2,
+     0
+    ],
+    "another": [
+     2,
+     0
+    ],
+    "api": [
+     1,
+     0
+    ],
+    "appear": [
+     1,
+     0
+    ],
+    "appended": [
+     1,
+     0
+    ],
+    "applicable": [
+     1,
+     0
+    ],
+    "application": [
+     4,
+     0
+    ],
+    "apply": [
+     2,
+     0
+    ],
+    "approach": [
+     2,
+     0
+    ],
+    "appropriate": [
+     3,
+     0
+    ],
+    "appropriately": [
+     1,
+     0
+    ],
+    "approve": [
+     2,
+     0
+    ],
+    "arbitrarily": [
+     1,
+     0
+    ],
+    "arg": [
+     1,
+     0
+    ],
+    "argument": [
+     18,
+     0
+    ],
+    "ascii": [
+     2,
+     0
+    ],
+    "assigned": [
+     1,
+     0
+    ],
+    "assume": [
+     1,
+     0
+    ],
+    "assumed": [
+     1,
+     0
+    ],
+    "attempt": [
+     3,
+     0
+    ],
+    "attempting": [
+     1,
+     0
+    ],
+    "attribute": [
+     9,
+     0
+    ],
+    "auth_handler": [
+     3,
+     0
+    ],
+    "authenticate": [
+     2,
+     0
+    ],
+    "authentication": [
+     33,
+     0
+    ],
+    "authority": [
+     10,
+     0
+    ],
+    "authorization": [
+     1,
+     0
+    ],
+    "authreq": [
+     4,
+     0
+    ],
+    "authuri": [
+     3,
+     0
+    ],
+    "auto": [
+     2,
+     0
+    ],
+    "auto-config": [
+     2,
+     0
+    ],
+    "autodetected": [
+     1,
+     0
+    ],
+    "automatic": [
+     2,
+     0
+    ],
+    "automatically": [
+     5,
+     0
+    ],
+    "available": [
+     9,
+     0
+    ],
+    "avoid": [
+     1,
+     0
+    ],
+    "away": [
+     1,
+     0
+    ],
+    "back": [
+     1,
+     0
+    ],
+    "backward": [
+     1,
+     0
+    ],
+    "bacon": [
+     2,
+     0
+    ],
+    "base": [
+     1,
+     0
+    ],
+    "base64": [
+     2,
+     0
+    ],
+    "basehandler": [
+     12,
+     1
+    ],
+    "basehandler.http_error_": [
+     1,
+     0
+    ],
+    "basic": [
+     6,
+     0
+    ],
+    "basicauth": [
+     1,
+     0
+    ],
+    "become": [
+     1,
+     0
+    ],
+    "beginning": [
+     1,
+     0
+    ],
+    "behavior": [
+     3,
+     0
+    ],
+    "behind": [
+     1,
+     0
+    ],
+    "bin": [
+     1,
+     0
+    ],
+    "binary": [
+     1,
+     0
+    ],
+    "block": [
+     3,
+     0
+    ],
+    "blocking": [
+     2,
+     0
+    ],
+    "body": [
+     2,
+     0
+    ],
+    "boolean": [
+     1,
+     0
+    ],
+    "bound": [
+     1,
+     0
+    ],
+    "browser": [
+     4,
+     0
+    ],
+    "bsd": [
+     1,
+     0
+    ],
+    "buffer": [
+     1,
+     0
+    ],
+    "build": [
+     1,
+     0
+    ],
+    "build_opener": [
+     7,
+     0
+    ],
+    "bypass": [
+     1,
+     0
+    ],
+    "byte": [
+     11,
+     0
+    ],
+    "bytes-like": [
+     1,
+     0
+    ],
+    "cache": [
+     2,
+     0
+    ],
+    "cached": [
+     1,
+     0
+    ],
+    "cacheftphandler": [
+     4,
+     1
+    ],
+    "caching": [
+     1,
+     0
+    ],
+    "cadefault": [
+     2,
+     0
+    ],
+    "cafile": [
+     2,
+     0
+    ],
+    "calculated": [
+     1,
+     0
+    ],
+    "call": [
+     10,
+     0
+    ],
+    "callable": [
+     2,
+     0
+    ],
+    "called": [
+     22,
+     0
+    ],
+    "calling": [
+     2,
+     0
+    ],
+    "camel": [
+     1,
+     0
+    ],
+    "cannot": [
+     7,
+     0
+    ],
+    "capath": [
+     2,
+     0
+    ],
+    "case": [
+     12,
+     0
+    ],
+    "case-insensitive": [
+     2,
+     0
+    ],
+    "catch": [
+     2,
+     0
+    ],
+    "catch-all": [
+     3,
+     0
+    ],
+    "cause": [
+     6,
+     0
+    ],
+    "cern.ch": [
+     1,
+     0
+    ],
+    "cgi": [
+     6,
+     0
+    ],
+    "cgi-bin": [
+     1,
+     0
+    ],
+    "chain": [
+     3,
+     0
+    ],
+    "chained": [
+     1,
+     0
+    ],
+    "chaining": [
+     1,
+     0
+    ],
+    "change": [
+     2,
+     0
+    ],
+    "changed": [
+     27,
+     0
+    ],
+    "changing": [
+     4,
+     0
+    ],
+    "character": [
+     2,
+     0
+    ],
+    "check": [
+     4,
+     0
+    ],
+    "check_hostname": [
+     3,
+     0
+    ],
+    "chunked": [
+     2,
+     0
+    ],
+    "circumstance": [
+     1,
+     0
+    ],
+    "class": [
+     42,
+     0
+    ],
+    "classe": [
+     9,
+     1
+    ],
+    "clause": [
+     1,
+     0
+    ],
+    "clean": [
+     1,
+     0
+    ],
+    "client": [
+     5,
+     0
+    ],
+    "close": [
+     5,
+     0
+    ],
+    "code": [
+     31,
+     0
+    ],
+    "collide": [
+     1,
+     0
+    ],
+    "colon": [
+     1,
+     0
+    ],
+    "come": [
+     1,
+     0
+    ],
+    "coming": [
+     1,
+     0
+    ],
+    "comma-separated": [
+     1,
+     0
+    ],
+    "common": [
+     2,
+     0
+    ],
+    "commonly": [
+     1,
+     0
+    ],
+    "compatibility": [
+     1,
+     0
+    ],
+    "compatible": [
+     6,
+     0
+    ],
+    "complete": [
+     1,
+     0
+    ],
+    "complex": [
+     1,
+     0
+    ],
+    "component": [
+     3,
+     0
+    ],
+    "compressed": [
+     1,
+     0
+    ],
+    "compression": [
+     1,
+     0
+    ],
+    "computation": [
+     2,
+     0
+    ],
+    "configuration": [
+     2,
+     0
+    ],
+    "confirmation": [
+     1,
+     0
+    ],
+    "confusing": [
+     1,
+     0
+    ],
+    "connecting": [
+     1,
+     0
+    ],
+    "connection": [
+     12,
+     0
+    ],
+    "consider": [
+     1,
+     0
+    ],
+    "consideration": [
+     1,
+     0
+    ],
+    "considered": [
+     1,
+     0
+    ],
+    "constructor": [
+     8,
+     0
+    ],
+    "consult": [
+     1,
+     0
+    ],
+    "contact": [
+     1,
+     0
+    ],
+    "contain": [
+     5,
+     0
+    ],
+    "containing": [
+     5,
+     0
+    ],
+    "content": [
+     4,
+     1
+    ],
+    "content-encoding": [
+     4,
+     0
+    ],
+    "content-length": [
+     8,
+     0
+    ],
+    "content-type": [
+     5,
+     0
+    ],
+    "context": [
+     9,
+     0
+    ],
+    "continue": [
+     1,
+     0
+    ],
+    "control": [
+     1,
+     0
+    ],
+    "convention": [
+     1,
+     0
+    ],
+    "convert": [
+     2,
+     0
+    ],
+    "converted": [
+     4,
+     0
+    ],
+    "cookie": [
+     4,
+     0
+    ],
+    "cookiejar": [
+     2,
+     0
+    ],
+    "copied": [
+     1,
+     0
+    ],
+    "copy": [
+     2,
+     0
+    ],
+    "corporation": [
+     1,
+     0
+    ],
+    "correct": [
+     1,
+     0
+    ],
+    "correspond": [
+     1,
+     0
+    ],
+    "count": [
+     1,
+     0
+    ],
+    "couple": [
+     1,
+     0
+    ],
+    "create": [
+     1,
+     0
+    ],
+    "created": [
+     1,
+     0
+    ],
+    "credential": [
+     10,
+     0
+    ],
+    "current": [
+     1,
+     0
+    ],
+    "currently": [
+     5,
+     0
+    ],
+    "custom": [
+     1,
+     0
+    ],
+    "customize": [
+     1,
+     0
+    ],
+    "dark": [
+     2,
+     0
+    ],
+    "data": [
+     73,
+     0
+    ],
+    "data-stream": [
+     1,
+     0
+    ],
+    "data_open": [
+     1,
+     0
+    ],
+    "database": [
+     3,
+     0
+    ],
+    "datahandler": [
+     3,
+     1
+    ],
+    "debuglevel": [
+     1,
+     0
+    ],
+    "dec": [
+     1,
+     0
+    ],
+    "decode": [
+     16,
+     0
+    ],
+    "decoding": [
+     1,
+     0
+    ],
+    "decompress": [
+     3,
+     0
+    ],
+    "def": [
+     4,
+     0
+    ],
+    "default": [
+     32,
+     0
+    ],
+    "default_open": [
+     1,
+     0
+    ],
+    "defaulting": [
+     1,
+     0
+    ],
+    "define": [
+     11,
+     0
+    ],
+    "defined": [
+     14,
+     0
+    ],
+    "defining": [
+     1,
+     0
+    ],
+    "delay": [
+     2,
+     0
+    ],
+    "delete": [
+     1,
+     0
+    ],
+    "deleter": [
+     1,
+     0
+    ],
+    "deliver": [
+     1,
+     0
+    ],
+    "denoted": [
+     1,
+     0
+    ],
+    "depending": [
+     2,
+     0
+    ],
+    "deprecated": [
+     10,
+     0
+    ],
+    "derived": [
+     2,
+     0
+    ],
+    "describe": [
+     1,
+     0
+    ],
+    "described": [
+     2,
+     0
+    ],
+    "describing": [
+     1,
+     0
+    ],
+    "detail": [
+     4,
+     0
+    ],
+    "detect": [
+     1,
+     0
+    ],
+    "detected": [
+     2,
+     0
+    ],
+    "determine": [
+     6,
+     0
+    ],
+    "determined": [
+     1,
+     0
+    ],
+    "dictionary": [
+     6,
+     0
+    ],
+    "different": [
+     2,
+     0
+    ],
+    "differentiate": [
+     1,
+     0
+    ],
+    "difficult": [
+     1,
+     0
+    ],
+    "digest": [
+     6,
+     0
+    ],
+    "direct": [
+     2,
+     0
+    ],
+    "directly": [
+     2,
+     0
+    ],
+    "director": [
+     2,
+     0
+    ],
+    "directory": [
+     5,
+     0
+    ],
+    "disable": [
+     1,
+     0
+    ],
+    "disabled": [
+     1,
+     0
+    ],
+    "disagree": [
+     1,
+     0
+    ],
+    "discarded": [
+     4,
+     0
+    ],
+    "discontinued": [
+     1,
+     0
+    ],
+    "display": [
+     1,
+     0
+    ],
+    "document": [
+     5,
+     0
+    ],
+    "documentation": [
+     3,
+     1
+    ],
+    "doesn": [
+     1,
+     0
+    ],
+    "don": [
+     1,
+     0
+    ],
+    "done": [
+     1,
+     0
+    ],
+    "download": [
+     2,
+     0
+    ],
+    "downloaded": [
+     2,
+     0
+    ],
+    "drive": [
+     4,
+     0
+    ],
+    "e.g": [
+     5,
+     0
+    ],
+    "earlier": [
+     1,
+     0
+    ],
+    "egg": [
+     2,
+     0
+    ],
+    "ehopper": [
+     1,
+     0
+    ],
+    "either": [
+     10,
+     0
+    ],
+    "empty": [
+     5,
+     0
+    ],
+    "enc": [
+     4,
+     0
+    ],
+    "encode": [
+     2,
+     0
+    ],
+    "encoded": [
+     7,
+     0
+    ],
+    "encoding": [
+     5,
+     0
+    ],
+    "end": [
+     3,
+     0
+    ],
+    "ensure": [
+     1,
+     0
+    ],
+    "entity": [
+     1,
+     0
+    ],
+    "env": [
+     1,
+     0
+    ],
+    "environment": [
+     18,
+     0
+    ],
+    "error": [
+     37,
+     0
+    ],
+    "establishment": [
+     1,
+     0
+    ],
+    "etc": [
+     2,
+     0
+    ],
+    "evaluate": [
+     1,
+     0
+    ],
+    "even": [
+     1,
+     0
+    ],
+    "eventually": [
+     1,
+     0
+    ],
+    "every": [
+     4,
+     0
+    ],
+    "example": [
+     30,
+     1
+    ],
+    "except": [
+     1,
+     0
+    ],
+    "exception": [
+     15,
+     0
+    ],
+    "exceptional": [
+     1,
+     0
+    ],
+    "execute": [
+     1,
+     0
+    ],
+    "exist": [
+     2,
+     0
+    ],
+    "expect": [
+     1,
+     0
+    ],
+    "expectation": [
+     1,
+     0
+    ],
+    "expected": [
+     2,
+     0
+    ],
+    "expiration": [
+     1,
+     0
+    ],
+    "explanation": [
+     1,
+     0
+    ],
+    "explicitly": [
+     2,
+     0
+    ],
+    "extend": [
+     1,
+     0
+    ],
+    "extensible": [
+     1,
+     1
+    ],
+    "extension": [
+     1,
+     0
+    ],
+    "fact": [
+     1,
+     0
+    ],
+    "fail": [
+     1,
+     0
+    ],
+    "failed": [
+     2,
+     0
+    ],
+    "fall": [
+     1,
+     0
+    ],
+    "false": [
+     10,
+     0
+    ],
+    "far": [
+     1,
+     0
+    ],
+    "favor": [
+     4,
+     0
+    ],
+    "feature": [
+     2,
+     0
+    ],
+    "fetch": [
+     1,
+     0
+    ],
+    "fetching": [
+     1,
+     0
+    ],
+    "field": [
+     1,
+     0
+    ],
+    "file": [
+     37,
+     0
+    ],
+    "file-like": [
+     4,
+     0
+    ],
+    "file_open": [
+     1,
+     0
+    ],
+    "filehandler": [
+     3,
+     1
+    ],
+    "filename": [
+     4,
+     0
+    ],
+    "finally": [
+     1,
+     0
+    ],
+    "find": [
+     3,
+     0
+    ],
+    "find_user_password": [
+     2,
+     0
+    ],
+    "fine": [
+     1,
+     0
+    ],
+    "fine-grained": [
+     1,
+     0
+    ],
+    "firefox": [
+     2,
+     0
+    ],
+    "first": [
+     5,
+     0
+    ],
+    "fit": [
+     1,
+     0
+    ],
+    "five": [
+     1,
+     0
+    ],
+    "flag": [
+     3,
+     0
+    ],
+    "follow": [
+     1,
+     0
+    ],
+    "followed": [
+     1,
+     0
+    ],
+    "following": [
+     19,
+     0
+    ],
+    "form": [
+     1,
+     0
+    ],
+    "format": [
+     3,
+     0
+    ],
+    "found": [
+     3,
+     0
+    ],
+    "foundation": [
+     3,
+     0
+    ],
+    "fp": [
+     12,
+     0
+    ],
+    "fragment": [
+     2,
+     0
+    ],
+    "framework": [
+     1,
+     0
+    ],
+    "front": [
+     1,
+     0
+    ],
+    "ftp": [
+     13,
+     0
+    ],
+    "ftp_open": [
+     1,
+     0
+    ],
+    "ftphandler": [
+     3,
+     1
+    ],
+    "full": [
+     1,
+     0
+    ],
+    "full_url": [
+     3,
+     0
+    ],
+    "fullurl": [
+     1,
+     0
+    ],
+    "function": [
+     20,
+     0
+    ],
+    "functionality": [
+     2,
+     0
+    ],
+    "future": [
+     1,
+     0
+    ],
+    "gaining": [
+     1,
+     0
+    ],
+    "gecko": [
+     1,
+     0
+    ],
+    "general": [
+     1,
+     0
+    ],
+    "generated": [
+     1,
+     0
+    ],
+    "get": [
+     15,
+     0
+    ],
+    "get_all": [
+     1,
+     0
+    ],
+    "get_data": [
+     1,
+     0
+    ],
+    "get_full_url": [
+     1,
+     0
+    ],
+    "get_header": [
+     1,
+     0
+    ],
+    "get_host": [
+     1,
+     0
+    ],
+    "get_method": [
+     3,
+     0
+    ],
+    "get_origin_req_host": [
+     1,
+     0
+    ],
+    "get_pac": [
+     2,
+     0
+    ],
+    "get_proxy": [
+     1,
+     0
+    ],
+    "get_selector": [
+     1,
+     0
+    ],
+    "get_type": [
+     1,
+     0
+    ],
+    "getcode": [
+     1,
+     0
+    ],
+    "getproxie": [
+     1,
+     0
+    ],
+    "getter": [
+     1,
+     0
+    ],
+    "getting": [
+     4,
+     0
+    ],
+    "geturl": [
+     1,
+     0
+    ],
+    "given": [
+     34,
+     0
+    ],
+    "global": [
+     6,
+     0
+    ],
+    "globally": [
+     1,
+     0
+    ],
+    "go": [
+     2,
+     0
+    ],
+    "got": [
+     2,
+     0
+    ],
+    "guesse": [
+     1,
+     0
+    ],
+    "gzip": [
+     10,
+     0
+    ],
+    "hack": [
+     1,
+     0
+    ],
+    "handle": [
+     25,
+     0
+    ],
+    "handled": [
+     2,
+     0
+    ],
+    "handler": [
+     44,
+     0
+    ],
+    "handler_order": [
+     1,
+     0
+    ],
+    "handling": [
+     3,
+     0
+    ],
+    "happen": [
+     2,
+     0
+    ],
+    "has_data": [
+     1,
+     0
+    ],
+    "has_header": [
+     1,
+     0
+    ],
+    "hdr": [
+     12,
+     0
+    ],
+    "head": [
+     1,
+     0
+    ],
+    "header": [
+     62,
+     0
+    ],
+    "header-specific": [
+     1,
+     0
+    ],
+    "header_item": [
+     1,
+     0
+    ],
+    "header_name": [
+     2,
+     0
+    ],
+    "header_value": [
+     1,
+     0
+    ],
+    "help": [
+     3,
+     0
+    ],
+    "helper": [
+     1,
+     0
+    ],
+    "higher-level": [
+     2,
+     0
+    ],
+    "hold": [
+     1,
+     0
+    ],
+    "host": [
+     24,
+     0
+    ],
+    "hostname": [
+     5,
+     0
+    ],
+    "html": [
+     8,
+     0
+    ],
+    "http": [
+     91,
+     0
+    ],
+    "http.cookiejar.request_host": [
+     1,
+     0
+    ],
+    "http_error_": [
+     3,
+     0
+    ],
+    "http_error_30": [
+     2,
+     0
+    ],
+    "http_error_301": [
+     1,
+     0
+    ],
+    "http_error_302": [
+     1,
+     0
+    ],
+    "http_error_303": [
+     1,
+     0
+    ],
+    "http_error_307": [
+     1,
+     0
+    ],
+    "http_error_308": [
+     1,
+     0
+    ],
+    "http_error_401": [
+     2,
+     0
+    ],
+    "http_error_404": [
+     1,
+     0
+    ],
+    "http_error_407": [
+     2,
+     0
+    ],
+    "http_error_auth_reqed": [
+     2,
+     0
+    ],
+    "http_error_default": [
+     1,
+     0
+    ],
+    "http_open": [
+     2,
+     0
+    ],
+    "http_proxy": [
+     4,
+     0
+    ],
+    "http_response": [
+     2,
+     0
+    ],
+    "httpbasicauthhandler": [
+     5,
+     1
+    ],
+    "httpbin.org": [
+     1,
+     0
+    ],
+    "httpcookieprocessor": [
+     3,
+     1
+    ],
+    "httpdefaulterrorhandler": [
+     1,
+     0
+    ],
+    "httpdigestauthhandler": [
+     3,
+     1
+    ],
+    "httperrorprocessor": [
+     4,
+     1
+    ],
+    "httphandler": [
+     3,
+     1
+    ],
+    "httppasswordmgr": [
+     4,
+     1
+    ],
+    "httppasswordmgrwithdefaultrealm": [
+     1,
+     0
+    ],
+    "httppasswordmgrwithpriorauth": [
+     6,
+     1
+    ],
+    "httpredirecthandler": [
+     9,
+     1
+    ],
+    "httpresponse": [
+     1,
+     0
+    ],
+    "https_open": [
+     2,
+     0
+    ],
+    "https_response": [
+     1,
+     0
+    ],
+    "httpshandler": [
+     3,
+     1
+    ],
+    "i.e": [
+     1,
+     0
+    ],
+    "i686": [
+     1,
+     0
+    ],
+    "identifier": [
+     1,
+     0
+    ],
+    "identify": [
+     2,
+     0
+    ],
+    "ie": [
+     1,
+     0
+    ],
+    "ignore": [
+     1,
+     0
+    ],
+    "ignored": [
+     4,
+     0
+    ],
+    "ile": [
+     1,
+     0
+    ],
+    "illustrate": [
+     1,
+     0
+    ],
+    "image": [
+     5,
+     0
+    ],
+    "immediately": [
+     2,
+     0
+    ],
+    "implement": [
+     2,
+     0
+    ],
+    "implementation": [
+     7,
+     0
+    ],
+    "implemented": [
+     2,
+     0
+    ],
+    "implementing": [
+     1,
+     0
+    ],
+    "import": [
+     24,
+     0
+    ],
+    "imported": [
+     1,
+     0
+    ],
+    "inaccessible": [
+     1,
+     0
+    ],
+    "include": [
+     6,
+     0
+    ],
+    "included": [
+     3,
+     0
+    ],
+    "including": [
+     2,
+     0
+    ],
+    "indicate": [
+     5,
+     0
+    ],
+    "indicated": [
+     2,
+     0
+    ],
+    "indicating": [
+     1,
+     0
+    ],
+    "indicator": [
+     1,
+     0
+    ],
+    "info": [
+     2,
+     0
+    ],
+    "information": [
+     24,
+     0
+    ],
+    "init__": [
+     2,
+     0
+    ],
+    "initial": [
+     1,
+     0
+    ],
+    "initiated": [
+     1,
+     0
+    ],
+    "injected": [
+     1,
+     0
+    ],
+    "insensitive": [
+     1,
+     0
+    ],
+    "inspect": [
+     1,
+     0
+    ],
+    "inspected": [
+     1,
+     0
+    ],
+    "install": [
+     3,
+     0
+    ],
+    "install_opener": [
+     2,
+     0
+    ],
+    "installation": [
+     2,
+     0
+    ],
+    "installed": [
+     4,
+     0
+    ],
+    "installing": [
+     1,
+     0
+    ],
+    "instance": [
+     19,
+     0
+    ],
+    "instead": [
+     6,
+     0
+    ],
+    "integer": [
+     1,
+     0
+    ],
+    "intend": [
+     1,
+     0
+    ],
+    "intended": [
+     1,
+     0
+    ],
+    "interactive": [
+     1,
+     0
+    ],
+    "interest": [
+     1,
+     0
+    ],
+    "interface": [
+     13,
+     1
+    ],
+    "internally": [
+     1,
+     0
+    ],
+    "internet": [
+     1,
+     0
+    ],
+    "interrupted": [
+     1,
+     0
+    ],
+    "involve": [
+     1,
+     0
+    ],
+    "involved": [
+     1,
+     0
+    ],
+    "ip": [
+     2,
+     0
+    ],
+    "is_authenticated": [
+     15,
+     0
+    ],
+    "is_unverifiable": [
+     1,
+     0
+    ],
+    "isn": [
+     1,
+     0
+    ],
+    "iterable": [
+     4,
+     0
+    ],
+    "itself": [
+     5,
+     0
+    ],
+    "job": [
+     1,
+     0
+    ],
+    "joe": [
+     1,
+     0
+    ],
+    "kadidd": [
+     1,
+     0
+    ],
+    "keep": [
+     2,
+     0
+    ],
+    "keeping": [
+     1,
+     0
+    ],
+    "key": [
+     5,
+     0
+    ],
+    "kind": [
+     1,
+     0
+    ],
+    "klem": [
+     1,
+     0
+    ],
+    "know": [
+     5,
+     0
+    ],
+    "last": [
+     1,
+     0
+    ],
+    "later": [
+     1,
+     0
+    ],
+    "lead": [
+     2,
+     0
+    ],
+    "least": [
+     1,
+     0
+    ],
+    "left": [
+     2,
+     0
+    ],
+    "legacy": [
+     2,
+     1
+    ],
+    "less": [
+     2,
+     0
+    ],
+    "letter": [
+     4,
+     0
+    ],
+    "level": [
+     2,
+     0
+    ],
+    "library": [
+     2,
+     1
+    ],
+    "license": [
+     2,
+     0
+    ],
+    "licensed": [
+     2,
+     0
+    ],
+    "light": [
+     2,
+     0
+    ],
+    "like": [
+     7,
+     0
+    ],
+    "line": [
+     1,
+     0
+    ],
+    "linux": [
+     1,
+     0
+    ],
+    "list": [
+     9,
+     0
+    ],
+    "listing": [
+     1,
+     0
+    ],
+    "local": [
+     12,
+     0
+    ],
+    "local_filename": [
+     2,
+     0
+    ],
+    "localhost": [
+     5,
+     0
+    ],
+    "locally": [
+     1,
+     0
+    ],
+    "location": [
+     3,
+     0
+    ],
+    "login": [
+     1,
+     0
+    ],
+    "login.html": [
+     2,
+     0
+    ],
+    "long": [
+     1,
+     0
+    ],
+    "longer": [
+     4,
+     0
+    ],
+    "look": [
+     2,
+     0
+    ],
+    "looking": [
+     1,
+     0
+    ],
+    "lookup": [
+     2,
+     0
+    ],
+    "loss": [
+     1,
+     0
+    ],
+    "lower": [
+     1,
+     0
+    ],
+    "lowercase": [
+     3,
+     0
+    ],
+    "maco": [
+     4,
+     0
+    ],
+    "mahler": [
+     1,
+     0
+    ],
+    "main": [
+     1,
+     0
+    ],
+    "make": [
+     4,
+     0
+    ],
+    "malformed": [
+     1,
+     0
+    ],
+    "manage": [
+     1,
+     0
+    ],
+    "manager": [
+     1,
+     0
+    ],
+    "many": [
+     1,
+     0
+    ],
+    "mapped": [
+     1,
+     0
+    ],
+    "mapping": [
+     10,
+     0
+    ],
+    "mapping-like": [
+     2,
+     0
+    ],
+    "match": [
+     1,
+     0
+    ],
+    "matche": [
+     3,
+     0
+    ],
+    "matching": [
+     2,
+     0
+    ],
+    "maximum": [
+     1,
+     0
+    ],
+    "may": [
+     15,
+     0
+    ],
+    "mean": [
+     2,
+     0
+    ],
+    "meaning": [
+     4,
+     0
+    ],
+    "meaningful": [
+     1,
+     0
+    ],
+    "meant": [
+     1,
+     0
+    ],
+    "mechanic": [
+     1,
+     0
+    ],
+    "message": [
+     1,
+     0
+    ],
+    "meta": [
+     1,
+     0
+    ],
+    "method": [
+     73,
+     0
+    ],
+    "might": [
+     2,
+     0
+    ],
+    "mind": [
+     1,
+     0
+    ],
+    "minimal": [
+     1,
+     0
+    ],
+    "minimize": [
+     1,
+     0
+    ],
+    "misleading": [
+     1,
+     0
+    ],
+    "missing": [
+     2,
+     0
+    ],
+    "mixin": [
+     2,
+     0
+    ],
+    "modified": [
+     1,
+     0
+    ],
+    "modify": [
+     2,
+     0
+    ],
+    "module": [
+     13,
+     0
+    ],
+    "mostly": [
+     1,
+     0
+    ],
+    "moved": [
+     1,
+     0
+    ],
+    "mozilla": [
+     3,
+     0
+    ],
+    "msg": [
+     13,
+     0
+    ],
+    "must": [
+     17,
+     0
+    ],
+    "name": [
+     10,
+     0
+    ],
+    "named": [
+     12,
+     0
+    ],
+    "navigation": [
+     2,
+     1
+    ],
+    "ncsa.uiuc.edu": [
+     1,
+     0
+    ],
+    "necessary": [
+     1,
+     0
+    ],
+    "need": [
+     1,
+     0
+    ],
+    "needed": [
+     3,
+     0
+    ],
+    "neither": [
+     1,
+     0
+    ],
+    "network": [
+     3,
+     0
+    ],
+    "never": [
+     1,
+     0
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "newurl": [
+     2,
+     0
+    ],
+    "next": [
+     3,
+     1
+    ],
+    "nnn": [
+     3,
+     0
+    ],
+    "no_proxy": [
+     4,
+     0
+    ],
+    "non": [
+     2,
+     0
+    ],
+    "non-profit": [
+     1,
+     0
+    ],
+    "none": [
+     39,
+     0
+    ],
+    "normal": [
+     1,
+     0
+    ],
+    "normally": [
+     2,
+     0
+    ],
+    "note": [
+     16,
+     0
+    ],
+    "number": [
+     1,
+     0
+    ],
+    "object": [
+     68,
+     1
+    ],
+    "obtain": [
+     1,
+     0
+    ],
+    "obtained": [
+     2,
+     0
+    ],
+    "occur": [
+     2,
+     0
+    ],
+    "often": [
+     2,
+     0
+    ],
+    "old": [
+     1,
+     0
+    ],
+    "older": [
+     1,
+     0
+    ],
+    "omit": [
+     2,
+     0
+    ],
+    "one": [
+     8,
+     0
+    ],
+    "open": [
+     30,
+     0
+    ],
+    "opened": [
+     1,
+     0
+    ],
+    "opener": [
+     19,
+     0
+    ],
+    "openerdirector": [
+     11,
+     1
+    ],
+    "opening": [
+     4,
+     1
+    ],
+    "operating": [
+     2,
+     0
+    ],
+    "operation": [
+     2,
+     0
+    ],
+    "opposed": [
+     2,
+     0
+    ],
+    "option": [
+     3,
+     0
+    ],
+    "optional": [
+     3,
+     0
+    ],
+    "optionally": [
+     2,
+     0
+    ],
+    "order": [
+     3,
+     0
+    ],
+    "origin": [
+     1,
+     0
+    ],
+    "origin_req_host": [
+     3,
+     0
+    ],
+    "original": [
+     5,
+     0
+    ],
+    "os.environ": [
+     1,
+     0
+    ],
+    "other": [
+     2,
+     0
+    ],
+    "otherwise": [
+     7,
+     0
+    ],
+    "output": [
+     1,
+     0
+    ],
+    "overridden": [
+     1,
+     0
+    ],
+    "override": [
+     2,
+     0
+    ],
+    "overriding": [
+     3,
+     0
+    ],
+    "overwrite": [
+     1,
+     0
+    ],
+    "pac": [
+     7,
+     0
+    ],
+    "pac_open": [
+     3,
+     0
+    ],
+    "package": [
+     1,
+     0
+    ],
+    "pacproxyhandler": [
+     2,
+     0
+    ],
+    "padding": [
+     1,
+     0
+    ],
+    "page": [
+     4,
+     1
+    ],
+    "pair": [
+     1,
+     0
+    ],
+    "param": [
+     3,
+     0
+    ],
+    "parameter": [
+     10,
+     0
+    ],
+    "parent": [
+     9,
+     0
+    ],
+    "parse": [
+     3,
+     0
+    ],
+    "parsed": [
+     1,
+     0
+    ],
+    "parsing": [
+     1,
+     0
+    ],
+    "particular": [
+     1,
+     0
+    ],
+    "pass": [
+     2,
+     0
+    ],
+    "passe": [
+     1,
+     0
+    ],
+    "passed": [
+     6,
+     0
+    ],
+    "passing": [
+     3,
+     0
+    ],
+    "passwd": [
+     5,
+     0
+    ],
+    "passwd_mgr": [
+     1,
+     0
+    ],
+    "password": [
+     10,
+     0
+    ],
+    "password_mgr": [
+     12,
+     0
+    ],
+    "path": [
+     15,
+     0
+    ],
+    "pathname2url": [
+     3,
+     0
+    ],
+    "pdq": [
+     1,
+     0
+    ],
+    "per": [
+     2,
+     0
+    ],
+    "perform": [
+     2,
+     0
+    ],
+    "permanent": [
+     1,
+     0
+    ],
+    "permanently": [
+     1,
+     0
+    ],
+    "permission": [
+     2,
+     0
+    ],
+    "phrase": [
+     1,
+     0
+    ],
+    "place": [
+     1,
+     0
+    ],
+    "plain": [
+     2,
+     0
+    ],
+    "platform": [
+     2,
+     0
+    ],
+    "point": [
+     4,
+     0
+    ],
+    "port": [
+     3,
+     0
+    ],
+    "ported": [
+     1,
+     0
+    ],
+    "position": [
+     1,
+     0
+    ],
+    "positional": [
+     1,
+     0
+    ],
+    "possible": [
+     4,
+     0
+    ],
+    "post": [
+     12,
+     0
+    ],
+    "post-process": [
+     3,
+     0
+    ],
+    "pre-process": [
+     3,
+     0
+    ],
+    "precise": [
+     1,
+     0
+    ],
+    "preferred": [
+     1,
+     0
+    ],
+    "prefix": [
+     3,
+     0
+    ],
+    "prepare": [
+     1,
+     0
+    ],
+    "present": [
+     6,
+     0
+    ],
+    "presented": [
+     3,
+     0
+    ],
+    "previou": [
+     3,
+     1
+    ],
+    "previously": [
+     2,
+     0
+    ],
+    "print": [
+     15,
+     0
+    ],
+    "problem": [
+     1,
+     0
+    ],
+    "process": [
+     3,
+     0
+    ],
+    "processing": [
+     1,
+     0
+    ],
+    "processor": [
+     1,
+     0
+    ],
+    "produce": [
+     1,
+     0
+    ],
+    "program": [
+     6,
+     0
+    ],
+    "programmatically": [
+     1,
+     0
+    ],
+    "propagate": [
+     2,
+     0
+    ],
+    "proper": [
+     1,
+     0
+    ],
+    "properly": [
+     2,
+     0
+    ],
+    "propertie": [
+     2,
+     0
+    ],
+    "property": [
+     1,
+     0
+    ],
+    "proto": [
+     1,
+     0
+    ],
+    "protocol": [
+     45,
+     0
+    ],
+    "protocol-specific": [
+     1,
+     0
+    ],
+    "provide": [
+     5,
+     0
+    ],
+    "provided": [
+     5,
+     0
+    ],
+    "providing": [
+     1,
+     0
+    ],
+    "proxie": [
+     12,
+     0
+    ],
+    "proxy": [
+     47,
+     0
+    ],
+    "proxy.example.com": [
+     1,
+     0
+    ],
+    "proxy_auth_handler": [
+     3,
+     0
+    ],
+    "proxy_handler": [
+     2,
+     0
+    ],
+    "proxy_open": [
+     1,
+     0
+    ],
+    "proxybasicauthhandler": [
+     4,
+     1
+    ],
+    "proxydigestauthhandler": [
+     3,
+     1
+    ],
+    "proxyhandler": [
+     10,
+     1
+    ],
+    "proxyresolver": [
+     3,
+     0
+    ],
+    "public": [
+     2,
+     0
+    ],
+    "put": [
+     2,
+     0
+    ],
+    "pypac": [
+     1,
+     0
+    ],
+    "pypac.resolver": [
+     1,
+     0
+    ],
+    "python": [
+     9,
+     1
+    ],
+    "python-urllib": [
+     1,
+     0
+    ],
+    "python.org": [
+     8,
+     0
+    ],
+    "query": [
+     2,
+     0
+    ],
+    "raise": [
+     16,
+     0
+    ],
+    "raised": [
+     14,
+     0
+    ],
+    "rather": [
+     1,
+     0
+    ],
+    "raw": [
+     1,
+     0
+    ],
+    "re-interpreted": [
+     1,
+     0
+    ],
+    "re-sent": [
+     1,
+     0
+    ],
+    "re-trying": [
+     1,
+     0
+    ],
+    "reached": [
+     1,
+     0
+    ],
+    "read": [
+     26,
+     0
+    ],
+    "reading": [
+     2,
+     0
+    ],
+    "readline": [
+     1,
+     0
+    ],
+    "real": [
+     1,
+     0
+    ],
+    "reality": [
+     1,
+     0
+    ],
+    "realm": [
+     20,
+     0
+    ],
+    "reason": [
+     3,
+     0
+    ],
+    "receive": [
+     1,
+     0
+    ],
+    "received": [
+     2,
+     0
+    ],
+    "recipe": [
+     1,
+     0
+    ],
+    "recommended": [
+     1,
+     0
+    ],
+    "recovery": [
+     1,
+     0
+    ],
+    "redirect": [
+     7,
+     0
+    ],
+    "redirect_request": [
+     1,
+     0
+    ],
+    "redirected": [
+     4,
+     0
+    ],
+    "redirection": [
+     7,
+     0
+    ],
+    "refer": [
+     8,
+     0
+    ],
+    "referer": [
+     1,
+     0
+    ],
+    "registered": [
+     4,
+     0
+    ],
+    "registration": [
+     1,
+     0
+    ],
+    "registry": [
+     2,
+     0
+    ],
+    "regular": [
+     2,
+     0
+    ],
+    "remaining": [
+     1,
+     0
+    ],
+    "remember": [
+     1,
+     0
+    ],
+    "remote": [
+     6,
+     0
+    ],
+    "remove": [
+     3,
+     0
+    ],
+    "remove_header": [
+     1,
+     0
+    ],
+    "removed": [
+     1,
+     0
+    ],
+    "repeated": [
+     2,
+     0
+    ],
+    "replace": [
+     5,
+     0
+    ],
+    "replaced": [
+     2,
+     0
+    ],
+    "reply": [
+     1,
+     0
+    ],
+    "reported": [
+     1,
+     0
+    ],
+    "reporthook": [
+     1,
+     0
+    ],
+    "reproduce": [
+     1,
+     0
+    ],
+    "req": [
+     44,
+     0
+    ],
+    "req.data": [
+     2,
+     0
+    ],
+    "request": [
+     120,
+     1
+    ],
+    "request-host": [
+     2,
+     0
+    ],
+    "request.data": [
+     1,
+     0
+    ],
+    "request.full_url": [
+     1,
+     0
+    ],
+    "request.set_proxy": [
+     1,
+     0
+    ],
+    "request_method": [
+     2,
+     0
+    ],
+    "require": [
+     1,
+     0
+    ],
+    "require_scheme": [
+     5,
+     0
+    ],
+    "reset": [
+     1,
+     0
+    ],
+    "resolve_host": [
+     3,
+     0
+    ],
+    "resolved": [
+     1,
+     0
+    ],
+    "resolver": [
+     4,
+     0
+    ],
+    "resource": [
+     1,
+     0
+    ],
+    "respond": [
+     1,
+     0
+    ],
+    "response": [
+     40,
+     1
+    ],
+    "restriction": [
+     1,
+     1
+    ],
+    "result": [
+     3,
+     0
+    ],
+    "retried": [
+     1,
+     0
+    ],
+    "retrieval": [
+     1,
+     0
+    ],
+    "retrieve": [
+     2,
+     0
+    ],
+    "retrieved": [
+     2,
+     0
+    ],
+    "retry": [
+     4,
+     0
+    ],
+    "return": [
+     50,
+     0
+    ],
+    "returned": [
+     13,
+     0
+    ],
+    "right": [
+     1,
+     0
+    ],
+    "running": [
+     1,
+     0
+    ],
+    "sample": [
+     1,
+     0
+    ],
+    "say": [
+     1,
+     0
+    ],
+    "scan": [
+     1,
+     0
+    ],
+    "scenario": [
+     1,
+     0
+    ],
+    "scheme": [
+     19,
+     0
+    ],
+    "scoped": [
+     1,
+     0
+    ],
+    "script": [
+     2,
+     0
+    ],
+    "searched": [
+     3,
+     0
+    ],
+    "second": [
+     5,
+     0
+    ],
+    "section": [
+     9,
+     0
+    ],
+    "security": [
+     1,
+     0
+    ],
+    "see": [
+     18,
+     0
+    ],
+    "select": [
+     3,
+     0
+    ],
+    "selector": [
+     3,
+     0
+    ],
+    "self": [
+     12,
+     0
+    ],
+    "send": [
+     8,
+     0
+    ],
+    "sending": [
+     2,
+     0
+    ],
+    "sent": [
+     9,
+     0
+    ],
+    "separated": [
+     1,
+     0
+    ],
+    "sequence": [
+     2,
+     0
+    ],
+    "server": [
+     15,
+     0
+    ],
+    "session": [
+     1,
+     0
+    ],
+    "set": [
+     20,
+     0
+    ],
+    "set_proxy": [
+     1,
+     0
+    ],
+    "setmaxconn": [
+     1,
+     0
+    ],
+    "setter": [
+     1,
+     0
+    ],
+    "settimeout": [
+     1,
+     0
+    ],
+    "setting": [
+     10,
+     0
+    ],
+    "several": [
+     1,
+     0
+    ],
+    "sha-256": [
+     1,
+     0
+    ],
+    "shouldn": [
+     1,
+     0
+    ],
+    "show": [
+     2,
+     0
+    ],
+    "signal": [
+     5,
+     0
+    ],
+    "simple": [
+     1,
+     0
+    ],
+    "simply": [
+     3,
+     0
+    ],
+    "since": [
+     6,
+     0
+    ],
+    "single": [
+     1,
+     0
+    ],
+    "site-updates.py": [
+     1,
+     0
+    ],
+    "size": [
+     5,
+     0
+    ],
+    "slash": [
+     1,
+     0
+    ],
+    "slightly": [
+     1,
+     0
+    ],
+    "sock": [
+     3,
+     0
+    ],
+    "software": [
+     3,
+     0
+    ],
+    "some.host": [
+     1,
+     0
+    ],
+    "someone": [
+     1,
+     0
+    ],
+    "something": [
+     6,
+     0
+    ],
+    "sometime": [
+     1,
+     0
+    ],
+    "sorting": [
+     1,
+     0
+    ],
+    "source": [
+     2,
+     0
+    ],
+    "space": [
+     1,
+     0
+    ],
+    "spam": [
+     2,
+     0
+    ],
+    "spec": [
+     1,
+     0
+    ],
+    "special": [
+     2,
+     0
+    ],
+    "specific": [
+     4,
+     0
+    ],
+    "specifie": [
+     4,
+     0
+    ],
+    "specified": [
+     12,
+     0
+    ],
+    "specify": [
+     2,
+     0
+    ],
+    "specifying": [
+     2,
+     0
+    ],
+    "spoof": [
+     1,
+     0
+    ],
+    "ssl": [
+     3,
+     0
+    ],
+    "stage": [
+     3,
+     0
+    ],
+    "standard": [
+     3,
+     0
+    ],
+    "startswith": [
+     1,
+     0
+    ],
+    "state": [
+     1,
+     0
+    ],
+    "static": [
+     1,
+     0
+    ],
+    "statu": [
+     7,
+     0
+    ],
+    "stdin": [
+     4,
+     0
+    ],
+    "still": [
+     3,
+     0
+    ],
+    "stored": [
+     3,
+     0
+    ],
+    "stream": [
+     1,
+     0
+    ],
+    "strictly": [
+     1,
+     0
+    ],
+    "string": [
+     11,
+     0
+    ],
+    "subclass": [
+     3,
+     0
+    ],
+    "subclasse": [
+     15,
+     0
+    ],
+    "subsequent": [
+     1,
+     0
+    ],
+    "succeed": [
+     1,
+     0
+    ],
+    "successful": [
+     1,
+     0
+    ],
+    "suffix": [
+     1,
+     0
+    ],
+    "suffixe": [
+     1,
+     0
+    ],
+    "super": [
+     1,
+     0
+    ],
+    "supplied": [
+     3,
+     0
+    ],
+    "support": [
+     9,
+     0
+    ],
+    "supported": [
+     10,
+     0
+    ],
+    "suppresse": [
+     1,
+     0
+    ],
+    "sure": [
+     2,
+     0
+    ],
+    "syntax": [
+     1,
+     0
+    ],
+    "sys": [
+     2,
+     0
+    ],
+    "system": [
+     6,
+     0
+    ],
+    "table": [
+     0,
+     1
+    ],
+    "tag": [
+     1,
+     0
+    ],
+    "take": [
+     2,
+     0
+    ],
+    "taken": [
+     2,
+     0
+    ],
+    "tempfile": [
+     1,
+     0
+    ],
+    "temporary": [
+     2,
+     0
+    ],
+    "test.cgi": [
+     1,
+     0
+    ],
+    "text": [
+     2,
+     0
+    ],
+    "theme": [
+     2,
+     0
+    ],
+    "thereafter": [
+     1,
+     0
+    ],
+    "thing": [
+     1,
+     0
+    ],
+    "third": [
+     2,
+     0
+    ],
+    "third-party": [
+     1,
+     0
+    ],
+    "though": [
+     2,
+     0
+    ],
+    "thread": [
+     1,
+     0
+    ],
+    "three": [
+     3,
+     0
+    ],
+    "three-digit": [
+     2,
+     0
+    ],
+    "thu": [
+     1,
+     0
+    ],
+    "time": [
+     3,
+     0
+    ],
+    "timeout": [
+     11,
+     0
+    ],
+    "together": [
+     1,
+     0
+    ],
+    "topic": [
+     2,
+     1
+    ],
+    "total": [
+     1,
+     0
+    ],
+    "tracking": [
+     1,
+     0
+    ],
+    "trailing": [
+     1,
+     0
+    ],
+    "transaction": [
+     1,
+     0
+    ],
+    "transfer": [
+     1,
+     0
+    ],
+    "transfer-encoding": [
+     2,
+     0
+    ],
+    "transferred": [
+     1,
+     0
+    ],
+    "treated": [
+     3,
+     0
+    ],
+    "tried": [
+     2,
+     0
+    ],
+    "true": [
+     10,
+     0
+    ],
+    "truly": [
+     1,
+     0
+    ],
+    "try": [
+     4,
+     0
+    ],
+    "tuple": [
+     2,
+     0
+    ],
+    "turned": [
+     1,
+     0
+    ],
+    "two": [
+     1,
+     0
+    ],
+    "type": [
+     12,
+     0
+    ],
+    "typical": [
+     1,
+     0
+    ],
+    "typically": [
+     1,
+     0
+    ],
+    "unable": [
+     1,
+     0
+    ],
+    "unc": [
+     2,
+     0
+    ],
+    "unchanged": [
+     1,
+     0
+    ],
+    "unexpected": [
+     1,
+     0
+    ],
+    "unhandled": [
+     2,
+     0
+    ],
+    "unknown": [
+     1,
+     0
+    ],
+    "unknown_open": [
+     2,
+     0
+    ],
+    "unknownhandler": [
+     3,
+     1
+    ],
+    "unless": [
+     3,
+     0
+    ],
+    "unreadable": [
+     1,
+     0
+    ],
+    "unredirected": [
+     2,
+     0
+    ],
+    "unsafe": [
+     1,
+     0
+    ],
+    "unsupported": [
+     1,
+     0
+    ],
+    "unverifiable": [
+     6,
+     0
+    ],
+    "update": [
+     1,
+     0
+    ],
+    "update_authenticated": [
+     3,
+     0
+    ],
+    "updated": [
+     1,
+     0
+    ],
+    "uppercase": [
+     4,
+     0
+    ],
+    "uri": [
+     32,
+     0
+    ],
+    "url": [
+     87,
+     1
+    ],
+    "url2pathname": [
+     3,
+     0
+    ],
+    "urlcleanup": [
+     1,
+     0
+    ],
+    "urlencode": [
+     3,
+     0
+    ],
+    "urlerror": [
+     3,
+     0
+    ],
+    "urllib": [
+     32,
+     1
+    ],
+    "urllib-example": [
+     1,
+     0
+    ],
+    "urllib.error": [
+     1,
+     0
+    ],
+    "urllib.parse": [
+     2,
+     0
+    ],
+    "urllib.request": [
+     55,
+     1
+    ],
+    "urllib.request.urlopen": [
+     1,
+     0
+    ],
+    "urllib.response": [
+     3,
+     1
+    ],
+    "urllib.urlopen": [
+     2,
+     0
+    ],
+    "urllib2": [
+     1,
+     0
+    ],
+    "urllib2.urlopen": [
+     1,
+     0
+    ],
+    "urlopen": [
+     16,
+     0
+    ],
+    "urlretrieve": [
+     5,
+     0
+    ],
+    "us": [
+     1,
+     0
+    ],
+    "usage": [
+     1,
+     0
+    ],
+    "use": [
+     33,
+     0
+    ],
+    "used": [
+     25,
+     1
+    ],
+    "useful": [
+     1,
+     0
+    ],
+    "user": [
+     16,
+     0
+    ],
+    "user-agent": [
+     5,
+     0
+    ],
+    "user-visible": [
+     1,
+     0
+    ],
+    "userinfo": [
+     1,
+     0
+    ],
+    "username": [
+     2,
+     0
+    ],
+    "using": [
+     14,
+     0
+    ],
+    "usr": [
+     1,
+     0
+    ],
+    "usually": [
+     2,
+     0
+    ],
+    "utc": [
+     1,
+     0
+    ],
+    "utf-8": [
+     14,
+     0
+    ],
+    "val": [
+     1,
+     0
+    ],
+    "valid": [
+     4,
+     0
+    ],
+    "value": [
+     31,
+     0
+    ],
+    "variable": [
+     15,
+     0
+    ],
+    "variant": [
+     1,
+     0
+    ],
+    "variou": [
+     3,
+     0
+    ],
+    "version": [
+     40,
+     0
+    ],
+    "via": [
+     5,
+     0
+    ],
+    "virtual": [
+     1,
+     0
+    ],
+    "w3c": [
+     1,
+     0
+    ],
+    "waiting": [
+     2,
+     0
+    ],
+    "want": [
+     6,
+     0
+    ],
+    "warning": [
+     1,
+     0
+    ],
+    "wasi": [
+     1,
+     0
+    ],
+    "way": [
+     4,
+     0
+    ],
+    "web": [
+     1,
+     0
+    ],
+    "webassembly": [
+     1,
+     0
+    ],
+    "website": [
+     1,
+     0
+    ],
+    "whatever": [
+     2,
+     0
+    ],
+    "whether": [
+     5,
+     0
+    ],
+    "white": [
+     1,
+     0
+    ],
+    "whose": [
+     2,
+     0
+    ],
+    "window": [
+     11,
+     0
+    ],
+    "within": [
+     2,
+     0
+    ],
+    "without": [
+     7,
+     0
+    ],
+    "work": [
+     7,
+     0
+    ],
+    "world": [
+     1,
+     0
+    ],
+    "wrapped": [
+     2,
+     0
+    ],
+    "write": [
+     1,
+     0
+    ],
+    "wrong": [
+     1,
+     0
+    ],
+    "www.example.com": [
+     6,
+     0
+    ],
+    "www.python.org": [
+     7,
+     0
+    ],
+    "x-www-form-urlencoded": [
+     3,
+     0
+    ],
+    "x11": [
+     1,
+     0
+    ],
+    "xml": [
+     1,
+     0
+    ],
+    "zero": [
+     1,
+     0
+    ]
+   },
+   "url": "https://docs.python.org/3/library/urllib.request.html"
+  }
+ ],
+ "useful": [
+  "https://docs.python.org/3/howto/urllib2.html",
+  "https://docs.python.org/3/library/http.client.html",
+  "https://docs.python.org/3/library/http.cookiejar.html",
+  "https://docs.python.org/3/library/ssl.html",
+  "https://docs.python.org/3/library/urllib.error.html",
+  "https://docs.python.org/3/library/urllib.html",
+  "https://docs.python.org/3/library/urllib.parse.html",
+  "https://requests.readthedocs.io/en/master/"
+ ]
+}

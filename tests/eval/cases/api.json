@@ -1,0 +1,863 @@
+{
+ "goal": "releases and contributors of CPython",
+ "pages": [
+  {
+   "given": true,
+   "links": [
+    {
+     "anchor": "avatar_url",
+     "context_terms": "owner.avatar_url",
+     "position": "data",
+     "section": "",
+     "url": "https://avatars.githubusercontent.com/u/1525981?v=4"
+    },
+    {
+     "anchor": "url",
+     "context_terms": "owner.url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/users/python"
+    },
+    {
+     "anchor": "html_url",
+     "context_terms": "owner.html_url",
+     "position": "data",
+     "section": "",
+     "url": "https://github.com/python"
+    },
+    {
+     "anchor": "followers_url",
+     "context_terms": "owner.followers_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/users/python/followers"
+    },
+    {
+     "anchor": "following_url",
+     "context_terms": "owner.following_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/users/python/following%7B/other_user%7D"
+    },
+    {
+     "anchor": "gists_url",
+     "context_terms": "owner.gists_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/users/python/gists%7B/gist_id%7D"
+    },
+    {
+     "anchor": "starred_url",
+     "context_terms": "owner.starred_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/users/python/starred%7B/owner%7D%7B/repo%7D"
+    },
+    {
+     "anchor": "subscriptions_url",
+     "context_terms": "owner.subscriptions_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/users/python/subscriptions"
+    },
+    {
+     "anchor": "organizations_url",
+     "context_terms": "owner.organizations_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/users/python/orgs"
+    },
+    {
+     "anchor": "repos_url",
+     "context_terms": "owner.repos_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/users/python/repos"
+    },
+    {
+     "anchor": "events_url",
+     "context_terms": "owner.events_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/users/python/events%7B/privacy%7D"
+    },
+    {
+     "anchor": "received_events_url",
+     "context_terms": "owner.received_events_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/users/python/received_events"
+    },
+    {
+     "anchor": "html_url",
+     "context_terms": "html_url",
+     "position": "data",
+     "section": "",
+     "url": "https://github.com/python/cpython"
+    },
+    {
+     "anchor": "forks_url",
+     "context_terms": "forks_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/forks"
+    },
+    {
+     "anchor": "keys_url",
+     "context_terms": "keys_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/keys%7B/key_id%7D"
+    },
+    {
+     "anchor": "collaborators_url",
+     "context_terms": "collaborators_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/collaborators%7B/collaborator%7D"
+    },
+    {
+     "anchor": "teams_url",
+     "context_terms": "teams_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/teams"
+    },
+    {
+     "anchor": "hooks_url",
+     "context_terms": "hooks_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/hooks"
+    },
+    {
+     "anchor": "issue_events_url",
+     "context_terms": "issue_events_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/issues/events%7B/number%7D"
+    },
+    {
+     "anchor": "events_url",
+     "context_terms": "events_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/events"
+    },
+    {
+     "anchor": "assignees_url",
+     "context_terms": "assignees_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/assignees%7B/user%7D"
+    },
+    {
+     "anchor": "branches_url",
+     "context_terms": "branches_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/branches%7B/branch%7D"
+    },
+    {
+     "anchor": "tags_url",
+     "context_terms": "tags_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/tags"
+    },
+    {
+     "anchor": "blobs_url",
+     "context_terms": "blobs_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/git/blobs%7B/sha%7D"
+    },
+    {
+     "anchor": "git_tags_url",
+     "context_terms": "git_tags_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/git/tags%7B/sha%7D"
+    },
+    {
+     "anchor": "git_refs_url",
+     "context_terms": "git_refs_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/git/refs%7B/sha%7D"
+    },
+    {
+     "anchor": "trees_url",
+     "context_terms": "trees_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/git/trees%7B/sha%7D"
+    },
+    {
+     "anchor": "statuses_url",
+     "context_terms": "statuses_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/statuses/%7Bsha%7D"
+    },
+    {
+     "anchor": "languages_url",
+     "context_terms": "languages_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/languages"
+    },
+    {
+     "anchor": "stargazers_url",
+     "context_terms": "stargazers_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/stargazers"
+    },
+    {
+     "anchor": "contributors_url",
+     "context_terms": "contributors_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/contributors"
+    },
+    {
+     "anchor": "subscribers_url",
+     "context_terms": "subscribers_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/subscribers"
+    },
+    {
+     "anchor": "subscription_url",
+     "context_terms": "subscription_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/subscription"
+    },
+    {
+     "anchor": "commits_url",
+     "context_terms": "commits_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/commits%7B/sha%7D"
+    },
+    {
+     "anchor": "git_commits_url",
+     "context_terms": "git_commits_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/git/commits%7B/sha%7D"
+    },
+    {
+     "anchor": "comments_url",
+     "context_terms": "comments_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/comments%7B/number%7D"
+    },
+    {
+     "anchor": "issue_comment_url",
+     "context_terms": "issue_comment_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/issues/comments%7B/number%7D"
+    },
+    {
+     "anchor": "contents_url",
+     "context_terms": "contents_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/contents/%7B+path%7D"
+    },
+    {
+     "anchor": "compare_url",
+     "context_terms": "compare_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/compare/%7Bbase%7D...%7Bhead%7D"
+    },
+    {
+     "anchor": "merges_url",
+     "context_terms": "merges_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/merges"
+    },
+    {
+     "anchor": "archive_url",
+     "context_terms": "archive_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/%7Barchive_format%7D%7B/ref%7D"
+    },
+    {
+     "anchor": "downloads_url",
+     "context_terms": "downloads_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/downloads"
+    },
+    {
+     "anchor": "issues_url",
+     "context_terms": "issues_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/issues%7B/number%7D"
+    },
+    {
+     "anchor": "pulls_url",
+     "context_terms": "pulls_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/pulls%7B/number%7D"
+    },
+    {
+     "anchor": "milestones_url",
+     "context_terms": "milestones_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/milestones%7B/number%7D"
+    },
+    {
+     "anchor": "notifications_url",
+     "context_terms": "notifications_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/notifications%7B?since,all,participating%7D"
+    },
+    {
+     "anchor": "labels_url",
+     "context_terms": "labels_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/labels%7B/name%7D"
+    },
+    {
+     "anchor": "releases_url",
+     "context_terms": "releases_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/releases%7B/id%7D"
+    },
+    {
+     "anchor": "deployments_url",
+     "context_terms": "deployments_url",
+     "position": "data",
+     "section": "",
+     "url": "https://api.github.com/repos/python/cpython/deployments"
+    },
+    {
+     "anchor": "clone_url",
+     "context_terms": "clone_url",
+     "position": "data",
+     "section": "",
+     "url": "https://github.com/python/cpython.git"
+    },
+    {
+     "anchor": "homepage",
+     "context_terms": "homepage",
+     "position": "data",
+     "section": "",
+     "url": "https://www.python.org/"
+    }
+   ],
+   "terms": {
+    "02": [
+     1,
+     0
+    ],
+    "2017-02-10t19": [
+     1,
+     0
+    ],
+    "2026-12-28t20": [
+     1,
+     0
+    ],
+    "2026-12-28t21": [
+     1,
+     0
+    ],
+    "23": [
+     1,
+     0
+    ],
+    "28z": [
+     1,
+     0
+    ],
+    "49z": [
+     1,
+     0
+    ],
+    "51z": [
+     1,
+     0
+    ],
+    "53": [
+     1,
+     0
+    ],
+    "allow_forking": [
+     1,
+     0
+    ],
+    "archive_url": [
+     1,
+     0
+    ],
+    "archived": [
+     1,
+     0
+    ],
+    "assignees_url": [
+     1,
+     0
+    ],
+    "avatar_url": [
+     2,
+     0
+    ],
+    "blobs_url": [
+     1,
+     0
+    ],
+    "branches_url": [
+     1,
+     0
+    ],
+    "clone_url": [
+     1,
+     0
+    ],
+    "collaborators_url": [
+     1,
+     0
+    ],
+    "comments_url": [
+     1,
+     0
+    ],
+    "commits_url": [
+     1,
+     0
+    ],
+    "compare_url": [
+     1,
+     0
+    ],
+    "contents_url": [
+     1,
+     0
+    ],
+    "contributors_url": [
+     1,
+     0
+    ],
+    "cpython": [
+     2,
+     1
+    ],
+    "cpython.git": [
+     2,
+     0
+    ],
+    "created_at": [
+     1,
+     0
+    ],
+    "custom_propertie": [
+     1,
+     0
+    ],
+    "default_branch": [
+     1,
+     0
+    ],
+    "deployments_url": [
+     1,
+     0
+    ],
+    "description": [
+     1,
+     0
+    ],
+    "disabled": [
+     1,
+     0
+    ],
+    "downloads_url": [
+     1,
+     0
+    ],
+    "events_url": [
+     3,
+     0
+    ],
+    "followers_url": [
+     2,
+     0
+    ],
+    "following_url": [
+     2,
+     0
+    ],
+    "fork": [
+     2,
+     0
+    ],
+    "forks_count": [
+     1,
+     0
+    ],
+    "forks_url": [
+     1,
+     0
+    ],
+    "full_name": [
+     1,
+     0
+    ],
+    "gists_url": [
+     2,
+     0
+    ],
+    "git": [
+     2,
+     0
+    ],
+    "git_commits_url": [
+     1,
+     0
+    ],
+    "git_refs_url": [
+     1,
+     0
+    ],
+    "git_tags_url": [
+     1,
+     0
+    ],
+    "git_url": [
+     1,
+     0
+    ],
+    "github.com": [
+     2,
+     0
+    ],
+    "gravatar_id": [
+     2,
+     0
+    ],
+    "has_discussion": [
+     1,
+     0
+    ],
+    "has_download": [
+     1,
+     0
+    ],
+    "has_issue": [
+     1,
+     0
+    ],
+    "has_page": [
+     1,
+     0
+    ],
+    "has_project": [
+     1,
+     0
+    ],
+    "has_pull_request": [
+     1,
+     0
+    ],
+    "has_wiki": [
+     1,
+     0
+    ],
+    "homepage": [
+     1,
+     0
+    ],
+    "hooks_url": [
+     1,
+     0
+    ],
+    "html_url": [
+     3,
+     0
+    ],
+    "id": [
+     3,
+     0
+    ],
+    "is_template": [
+     1,
+     0
+    ],
+    "issue_comment_url": [
+     1,
+     0
+    ],
+    "issue_events_url": [
+     1,
+     0
+    ],
+    "issues_url": [
+     1,
+     0
+    ],
+    "key": [
+     1,
+     0
+    ],
+    "keys_url": [
+     1,
+     0
+    ],
+    "labels_url": [
+     1,
+     0
+    ],
+    "language": [
+     2,
+     0
+    ],
+    "languages_url": [
+     1,
+     0
+    ],
+    "license": [
+     1,
+     0
+    ],
+    "login": [
+     2,
+     0
+    ],
+    "main": [
+     1,
+     0
+    ],
+    "mdc6tgljzw5zzta": [
+     1,
+     0
+    ],
+    "mdewoljlcg9zaxrvcnk4mtu5odk2mq": [
+     1,
+     0
+    ],
+    "mdeyok9yz2fuaxphdglvbje1mju5ode": [
+     2,
+     0
+    ],
+    "merges_url": [
+     1,
+     0
+    ],
+    "milestones_url": [
+     1,
+     0
+    ],
+    "mirror_url": [
+     1,
+     0
+    ],
+    "name": [
+     2,
+     0
+    ],
+    "network_count": [
+     1,
+     0
+    ],
+    "noassertion": [
+     1,
+     0
+    ],
+    "node_id": [
+     4,
+     0
+    ],
+    "notifications_url": [
+     1,
+     0
+    ],
+    "open_issue": [
+     1,
+     0
+    ],
+    "open_issues_count": [
+     1,
+     0
+    ],
+    "organization": [
+     3,
+     0
+    ],
+    "organizations_url": [
+     2,
+     0
+    ],
+    "owner": [
+     1,
+     0
+    ],
+    "private": [
+     1,
+     0
+    ],
+    "programming": [
+     1,
+     0
+    ],
+    "public": [
+     3,
+     0
+    ],
+    "pull_request_creation_policy": [
+     1,
+     0
+    ],
+    "pulls_url": [
+     1,
+     0
+    ],
+    "pushed_at": [
+     1,
+     0
+    ],
+    "python": [
+     7,
+     0
+    ],
+    "received_events_url": [
+     2,
+     0
+    ],
+    "releases_url": [
+     1,
+     0
+    ],
+    "repos_url": [
+     2,
+     0
+    ],
+    "site_admin": [
+     2,
+     0
+    ],
+    "size": [
+     1,
+     0
+    ],
+    "spdx_id": [
+     1,
+     0
+    ],
+    "ssh_url": [
+     1,
+     0
+    ],
+    "stargazers_count": [
+     1,
+     0
+    ],
+    "stargazers_url": [
+     1,
+     0
+    ],
+    "starred_url": [
+     2,
+     0
+    ],
+    "statuses_url": [
+     1,
+     0
+    ],
+    "subscribers_count": [
+     1,
+     0
+    ],
+    "subscribers_url": [
+     1,
+     0
+    ],
+    "subscription_url": [
+     1,
+     0
+    ],
+    "subscriptions_url": [
+     2,
+     0
+    ],
+    "svn_url": [
+     1,
+     0
+    ],
+    "tags_url": [
+     1,
+     0
+    ],
+    "teams_url": [
+     1,
+     0
+    ],
+    "temp_clone_token": [
+     1,
+     0
+    ],
+    "topic": [
+     1,
+     0
+    ],
+    "trees_url": [
+     1,
+     0
+    ],
+    "type": [
+     2,
+     0
+    ],
+    "updated_at": [
+     1,
+     0
+    ],
+    "url": [
+     4,
+     0
+    ],
+    "user_view_type": [
+     2,
+     0
+    ],
+    "visibility": [
+     1,
+     0
+    ],
+    "watcher": [
+     1,
+     0
+    ],
+    "watchers_count": [
+     1,
+     0
+    ],
+    "web_commit_signoff_required": [
+     1,
+     0
+    ]
+   },
+   "url": "https://api.github.com/repos/python/cpython"
+  }
+ ],
+ "useful": [
+  "https://api.github.com/repos/python/cpython/contributors",
+  "https://api.github.com/repos/python/cpython/tags",
+  "https://github.com/python/cpython"
+ ]
+}

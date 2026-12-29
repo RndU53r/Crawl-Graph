@@ -1,0 +1,518 @@
+{
+ "goal": "security fixes in Python releases",
+ "pages": [
+  {
+   "given": true,
+   "links": [
+    {
+     "anchor": "All posts",
+     "context_terms": "post recent",
+     "position": "body",
+     "section": "Recent",
+     "url": "https://blog.python.org/blog"
+    },
+    {
+     "anchor": "RSS",
+     "context_terms": "2011 29 355 author post rss since",
+     "position": "body",
+     "section": "",
+     "url": "https://blog.python.org/rss.xml"
+    },
+    {
+     "anchor": "Modernising speed.python.org Stan Ulbrych \u00b7 December 27, 2026 What happened to the benchmark results on the Python Speed Center homepage?",
+     "context_terms": "2026 27 benchmark center december happened homepage latest modernising python result speed speed.python.org stan ulbrych",
+     "position": "body",
+     "section": "",
+     "url": "https://blog.python.org/2026/12/spe-refresh"
+    },
+    {
+     "anchor": "Python 3.16.0 alpha 3 is now available",
+     "context_terms": "15 2026 3.16.0 alpha available december featuring new ostrowski python savannah try",
+     "position": "body",
+     "section": "Recent",
+     "url": "https://blog.python.org/2026/12/python-3160-alpha-3-is-now-available"
+    },
+    {
+     "anchor": "Stable ABI for Free-Threaded Builds",
+     "context_terms": "14 2026 abi build december free-threaded petr stable viktorin",
+     "position": "body",
+     "section": "Python 3.16.0 alpha 3 is now available",
+     "url": "https://blog.python.org/2026/12/abi3t"
+    },
+    {
+     "anchor": "Python 3.15.3 and 3.14.11 are out",
+     "context_terms": "2026 3.14.11 3.15.3 bug december fixe get hugo kemenade python van yer",
+     "position": "body",
+     "section": "Stable ABI for Free-Threaded Builds",
+     "url": "https://blog.python.org/2026/12/python-3153-31411"
+    },
+    {
+     "anchor": "XTM Transifex sponsors Python\u2019s documentation translations",
+     "context_terms": "16 2026 access documentation free growth november plan python sponsor stan supporting team transifex translation ulbrych xtm year",
+     "position": "body",
+     "section": "Python 3.15.3 and 3.14.11 are out",
+     "url": "https://blog.python.org/2026/11/transifex-sponsors-python-docs"
+    },
+    {
+     "anchor": "Python 3.16.0 alpha 2 is now available",
+     "context_terms": "10 2026 3.16 3.16.0 alpha available developer november ostrowski preview python ready savannah second testing",
+     "position": "body",
+     "section": "XTM Transifex sponsors Python\u2019s documentation translations",
+     "url": "https://blog.python.org/2026/11/python-3160-alpha-2-is-now-available"
+    },
+    {
+     "anchor": "Python 3.15.2, 3.14.10, 3.13.18, 3.12.16 and 3.11.18 are out",
+     "context_terms": "2026 26 3.11.18 3.12.16 3.13.18 3.14.10 3.15.2 ca compromised distrust emudhra expedited five hugo intermediate kemenade key october python release security van",
+     "position": "body",
+     "section": "Python 3.16.0 alpha 2 is now available",
+     "url": "https://blog.python.org/2026/10/python-3152-31410-31318-31216-31118"
+    },
+    {
+     "anchor": "Python 3.15.1, 3.14.9 and 3.13.17 are out",
+     "context_terms": "2026 21 3.13 3.13.17 3.14 3.14.9 3.15 3.15.1 certified hugo kemenade october python release security three van",
+     "position": "body",
+     "section": "Python 3.15.2, 3.14.10, 3.13.18, 3.12.16 and 3.11.18 are out",
+     "url": "https://blog.python.org/2026/10/python-3151-3149-31317"
+    },
+    {
+     "anchor": "Python 3.16.0 alpha 1 is now available",
+     "context_terms": "13 2026 3.16 3.16.0 alpha available developer first october ostrowski preview python ready savannah testing",
+     "position": "body",
+     "section": "Python 3.15.1, 3.14.9 and 3.13.17 are out",
+     "url": "https://blog.python.org/2026/10/python-3160-alpha-1-is-now-available"
+    },
+    {
+     "anchor": "Python.org",
+     "context_terms": "python.org",
+     "position": "footer",
+     "section": "Related Links",
+     "url": "https://www.python.org/"
+    },
+    {
+     "anchor": "Python Discourse",
+     "context_terms": "discourse python",
+     "position": "footer",
+     "section": "Related Links",
+     "url": "https://discuss.python.org/"
+    },
+    {
+     "anchor": "Python Developer's Guide",
+     "context_terms": "developer guide python",
+     "position": "footer",
+     "section": "Related Links",
+     "url": "https://devguide.python.org/"
+    },
+    {
+     "anchor": "Browse by Tag",
+     "context_terms": "browse tag",
+     "position": "footer",
+     "section": "Subscribe",
+     "url": "https://blog.python.org/tags"
+    },
+    {
+     "anchor": "CC BY-NC-SA 3.0",
+     "context_terms": "3.0 by-nc-sa cc",
+     "position": "footer",
+     "section": "Subscribe",
+     "url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+    }
+   ],
+   "terms": {
+    "10": [
+     1,
+     0
+    ],
+    "13": [
+     1,
+     0
+    ],
+    "14": [
+     1,
+     0
+    ],
+    "15": [
+     1,
+     0
+    ],
+    "16": [
+     1,
+     0
+    ],
+    "2011": [
+     1,
+     0
+    ],
+    "2026": [
+     8,
+     0
+    ],
+    "21": [
+     1,
+     0
+    ],
+    "26": [
+     1,
+     0
+    ],
+    "29": [
+     1,
+     0
+    ],
+    "3.11.18": [
+     0,
+     1
+    ],
+    "3.12.16": [
+     0,
+     1
+    ],
+    "3.13": [
+     1,
+     0
+    ],
+    "3.13.17": [
+     0,
+     1
+    ],
+    "3.13.18": [
+     0,
+     1
+    ],
+    "3.14": [
+     1,
+     0
+    ],
+    "3.14.10": [
+     0,
+     1
+    ],
+    "3.14.11": [
+     0,
+     1
+    ],
+    "3.14.9": [
+     0,
+     1
+    ],
+    "3.15": [
+     1,
+     0
+    ],
+    "3.15.1": [
+     0,
+     1
+    ],
+    "3.15.2": [
+     0,
+     1
+    ],
+    "3.15.3": [
+     0,
+     1
+    ],
+    "3.16": [
+     2,
+     0
+    ],
+    "3.16.0": [
+     1,
+     1
+    ],
+    "355": [
+     1,
+     0
+    ],
+    "abi": [
+     0,
+     1
+    ],
+    "access": [
+     1,
+     0
+    ],
+    "alpha": [
+     1,
+     1
+    ],
+    "author": [
+     1,
+     0
+    ],
+    "available": [
+     0,
+     1
+    ],
+    "bug": [
+     1,
+     0
+    ],
+    "build": [
+     0,
+     1
+    ],
+    "ca": [
+     1,
+     0
+    ],
+    "certified": [
+     1,
+     0
+    ],
+    "compromised": [
+     1,
+     0
+    ],
+    "core": [
+     1,
+     0
+    ],
+    "december": [
+     3,
+     0
+    ],
+    "developer": [
+     2,
+     0
+    ],
+    "distrust": [
+     1,
+     0
+    ],
+    "documentation": [
+     1,
+     1
+    ],
+    "emudhra": [
+     1,
+     0
+    ],
+    "expedited": [
+     1,
+     0
+    ],
+    "fallback": [
+     1,
+     0
+    ],
+    "featuring": [
+     1,
+     0
+    ],
+    "first": [
+     1,
+     0
+    ],
+    "five": [
+     1,
+     0
+    ],
+    "fixe": [
+     1,
+     0
+    ],
+    "free": [
+     1,
+     0
+    ],
+    "free-threaded": [
+     0,
+     1
+    ],
+    "get": [
+     1,
+     0
+    ],
+    "growth": [
+     1,
+     0
+    ],
+    "hugo": [
+     3,
+     0
+    ],
+    "insider": [
+     0,
+     1
+    ],
+    "intermediate": [
+     1,
+     0
+    ],
+    "kemenade": [
+     3,
+     0
+    ],
+    "key": [
+     1,
+     0
+    ],
+    "latest": [
+     1,
+     0
+    ],
+    "modernising": [
+     0,
+     1
+    ],
+    "new": [
+     2,
+     0
+    ],
+    "none": [
+     1,
+     0
+    ],
+    "november": [
+     2,
+     0
+    ],
+    "october": [
+     3,
+     0
+    ],
+    "operator": [
+     1,
+     0
+    ],
+    "ostrowski": [
+     3,
+     0
+    ],
+    "petr": [
+     1,
+     0
+    ],
+    "plan": [
+     1,
+     0
+    ],
+    "post": [
+     1,
+     0
+    ],
+    "preview": [
+     2,
+     0
+    ],
+    "python": [
+     5,
+     1
+    ],
+    "ready": [
+     2,
+     0
+    ],
+    "recent": [
+     1,
+     1
+    ],
+    "release": [
+     2,
+     0
+    ],
+    "savannah": [
+     3,
+     0
+    ],
+    "second": [
+     1,
+     0
+    ],
+    "security": [
+     2,
+     0
+    ],
+    "since": [
+     1,
+     0
+    ],
+    "speed.python.org": [
+     0,
+     1
+    ],
+    "sponsor": [
+     0,
+     1
+    ],
+    "stable": [
+     0,
+     1
+    ],
+    "stan": [
+     1,
+     0
+    ],
+    "supplying": [
+     1,
+     0
+    ],
+    "supporting": [
+     1,
+     0
+    ],
+    "team": [
+     2,
+     0
+    ],
+    "testing": [
+     2,
+     0
+    ],
+    "three": [
+     1,
+     0
+    ],
+    "transifex": [
+     1,
+     1
+    ],
+    "translation": [
+     1,
+     1
+    ],
+    "try": [
+     1,
+     0
+    ],
+    "ulbrych": [
+     1,
+     0
+    ],
+    "update": [
+     1,
+     0
+    ],
+    "value": [
+     1,
+     0
+    ],
+    "van": [
+     3,
+     0
+    ],
+    "viktorin": [
+     1,
+     0
+    ],
+    "xtm": [
+     1,
+     1
+    ],
+    "year": [
+     1,
+     0
+    ],
+    "yer": [
+     1,
+     0
+    ]
+   },
+   "url": "https://blog.python.org/"
+  }
+ ],
+ "useful": [
+  "https://blog.python.org/2026/10/python-3151-3149-31317",
+  "https://blog.python.org/2026/10/python-3152-31410-31318-31216-31118",
+  "https://blog.python.org/2026/12/python-3153-31411"
+ ]
+}

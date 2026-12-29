@@ -1,0 +1,7 @@
+Crawl and Graph
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party software:
+- vis-network 9.1.9 (Apache-2.0 OR MIT), https://github.com/visjs/vis-network
+- beautifulsoup4 (MIT), soupsieve (MIT), markdownify (MIT), typing-extensions (PSF-2.0),
+  pypdf (BSD-3-Clause), protego (BSD-3-Clause), pathspec (MPL-2.0)

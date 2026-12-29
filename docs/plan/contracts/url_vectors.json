@@ -1,0 +1,90 @@
+[
+ {
+  "in": "HTTPS://Example.COM:443",
+  "out": "https://example.com/"
+ },
+ {
+  "in": "http://example.com:80/a",
+  "out": "http://example.com/a"
+ },
+ {
+  "in": "http://example.com:8080/a",
+  "out": "http://example.com:8080/a"
+ },
+ {
+  "in": "https://example.com/a/../b/./c",
+  "out": "https://example.com/b/c"
+ },
+ {
+  "in": "https://example.com/a/b/..",
+  "out": "https://example.com/a/"
+ },
+ {
+  "in": "https://example.com/a?utm_source=x&b=2&a=1&gclid=z",
+  "out": "https://example.com/a?a=1&b=2"
+ },
+ {
+  "in": "https://example.com/a?ref=home",
+  "out": "https://example.com/a?ref=home"
+ },
+ {
+  "in": "https://example.com/%7Euser/%e2%82%ac",
+  "out": "https://example.com/~user/%E2%82%AC"
+ },
+ {
+  "in": "https://example.com/€",
+  "out": "https://example.com/%E2%82%AC"
+ },
+ {
+  "in": "https://example.com/a#part",
+  "out": "https://example.com/a"
+ },
+ {
+  "in": "https://app.example.com/#/users/1",
+  "out": "https://app.example.com/#/users/1"
+ },
+ {
+  "in": "https://bücher.example/x",
+  "out": "https://xn--bcher-kva.example/x"
+ },
+ {
+  "in": "https://example.com./a",
+  "out": "https://example.com/a"
+ },
+ {
+  "in": "https://example.com/a/",
+  "out": "https://example.com/a/"
+ },
+ {
+  "in": "https://example.com/a?",
+  "out": "https://example.com/a"
+ },
+ {
+  "in": "https://example.com/a?b&a=",
+  "out": "https://example.com/a?a=&b"
+ },
+ {
+  "in": "https://example.com/a?x=1&x=0",
+  "out": "https://example.com/a?x=1&x=0"
+ },
+ {
+  "in": "http://[2606:4700::1]:80/z",
+  "out": "http://[2606:4700::1]/z"
+ },
+ {
+  "in": "ftp://example.com/x",
+  "error": "unsupported_scheme"
+ },
+ {
+  "in": "https://user:pw@example.com/",
+  "error": "credentials_in_url"
+ },
+ {
+  "in": "https:///x",
+  "error": "no_host"
+ },
+ {
+  "in": "https://example.com/a%2Fb",
+  "out": "https://example.com/a%2Fb"
+ }
+]

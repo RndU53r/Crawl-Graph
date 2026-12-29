@@ -1,0 +1,9082 @@
+{
+ "goal": "crawler politeness and robots rules",
+ "pages": [
+  {
+   "given": true,
+   "links": [
+    {
+     "anchor": "Main page",
+     "context_terms": "main page",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/wiki/Main_Page"
+    },
+    {
+     "anchor": "Contents",
+     "context_terms": "content",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/wiki/Wikipedia:Contents"
+    },
+    {
+     "anchor": "Current events",
+     "context_terms": "current event",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/wiki/Portal:Current_events"
+    },
+    {
+     "anchor": "Random article",
+     "context_terms": "article random",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/wiki/Special:Random"
+    },
+    {
+     "anchor": "About Wikipedia",
+     "context_terms": "wikipedia",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/wiki/Wikipedia:About"
+    },
+    {
+     "anchor": "Contact us",
+     "context_terms": "contact us",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/wiki/Wikipedia:Contact_us"
+    },
+    {
+     "anchor": "Help",
+     "context_terms": "help",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/wiki/Help:Contents"
+    },
+    {
+     "anchor": "Learn to edit",
+     "context_terms": "edit learn",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/wiki/Help:Introduction"
+    },
+    {
+     "anchor": "Community portal",
+     "context_terms": "community portal",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/wiki/Wikipedia:Community_portal"
+    },
+    {
+     "anchor": "Recent changes",
+     "context_terms": "change recent",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/wiki/Special:RecentChanges"
+    },
+    {
+     "anchor": "Upload file",
+     "context_terms": "file upload",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/wiki/Wikipedia:File_upload_wizard"
+    },
+    {
+     "anchor": "Special pages",
+     "context_terms": "page special",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/wiki/Special:SpecialPages"
+    },
+    {
+     "anchor": "Search",
+     "context_terms": "search",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/wiki/Special:Search"
+    },
+    {
+     "anchor": "Donate",
+     "context_terms": "donate",
+     "position": "nav",
+     "section": "",
+     "url": "https://donate.wikimedia.org/?uselang=en&wmf_campaign=en.wikipedia.org&wmf_medium=sidebar&wmf_source=donate"
+    },
+    {
+     "anchor": "Create account",
+     "context_terms": "account create",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/w/index.php?returnto=Web+crawler&title=Special:CreateAccount"
+    },
+    {
+     "anchor": "Log in",
+     "context_terms": "log",
+     "position": "nav",
+     "section": "",
+     "url": "https://en.wikipedia.org/w/index.php?returnto=Web+crawler&title=Special:UserLogin"
+    },
+    {
+     "anchor": "Afrikaans",
+     "context_terms": "afrikaan",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://af.wikipedia.org/wiki/Webkruiper"
+    },
+    {
+     "anchor": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+     "context_terms": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://ar.wikipedia.org/wiki/%D8%B2%D8%A7%D8%AD%D9%81_%D9%88%D9%8A%D8%A8"
+    },
+    {
+     "anchor": "\u0627\u0644\u062f\u0627\u0631\u062c\u0629",
+     "context_terms": "\u0627\u0644\u062f\u0627\u0631\u062c\u0629",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://ary.wikipedia.org/wiki/%D8%B1%D8%AA%D9%8A%D9%84%D8%A9_(%D8%A8%D9%88%D8%AA)"
+    },
+    {
+     "anchor": "Az\u0259rbaycanca",
+     "context_terms": "az\u0259rbaycanca",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://az.wikipedia.org/wiki/Axtar%C4%B1%C5%9F_botu"
+    },
+    {
+     "anchor": "Boarisch",
+     "context_terms": "boarisch",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://bar.wikipedia.org/wiki/Webcrawler"
+    },
+    {
+     "anchor": "Catal\u00e0",
+     "context_terms": "catal\u00e0",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://ca.wikipedia.org/wiki/Aranya_web"
+    },
+    {
+     "anchor": "\u06a9\u0648\u0631\u062f\u06cc",
+     "context_terms": "\u06a9\u0648\u0631\u062f\u06cc",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://ckb.wikipedia.org/wiki/%D9%88%DB%8E%D8%A8_%DA%A9%D8%B1%D8%A7%D9%88%D9%84%DB%95%D8%B1"
+    },
+    {
+     "anchor": "\u010ce\u0161tina",
+     "context_terms": "\u010de\u0161tina",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://cs.wikipedia.org/wiki/Web_crawler"
+    },
+    {
+     "anchor": "Cymraeg",
+     "context_terms": "cymraeg",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://cy.wikipedia.org/wiki/Ymgripiwr_gwe"
+    },
+    {
+     "anchor": "Deutsch",
+     "context_terms": "deutsch",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://de.wikipedia.org/wiki/Webcrawler"
+    },
+    {
+     "anchor": "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+     "context_terms": "\u03b5\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://el.wikipedia.org/wiki/%CE%91%CE%BD%CE%B9%CF%87%CE%BD%CE%B5%CF%85%CF%84%CE%AE%CF%82_%CE%B9%CF%83%CF%84%CE%BF%CF%8D"
+    },
+    {
+     "anchor": "Espa\u00f1ol",
+     "context_terms": "espa\u00f1ol",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://es.wikipedia.org/wiki/Ara%C3%B1a_web"
+    },
+    {
+     "anchor": "Eesti",
+     "context_terms": "eesti",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://et.wikipedia.org/wiki/Veebi%C3%A4mblik"
+    },
+    {
+     "anchor": "Euskara",
+     "context_terms": "euskara",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://eu.wikipedia.org/wiki/Web_crawler"
+    },
+    {
+     "anchor": "\u0641\u0627\u0631\u0633\u06cc",
+     "context_terms": "\u0641\u0627\u0631\u0633\u06cc",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://fa.wikipedia.org/wiki/%D8%AE%D8%B2%D9%86%D8%AF%D9%87_%D9%88%D8%A8"
+    },
+    {
+     "anchor": "Suomi",
+     "context_terms": "suomi",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://fi.wikipedia.org/wiki/Hakurobotti"
+    },
+    {
+     "anchor": "Fran\u00e7ais",
+     "context_terms": "fran\u00e7ai",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://fr.wikipedia.org/wiki/Robot_d%27indexation"
+    },
+    {
+     "anchor": "\u05e2\u05d1\u05e8\u05d9\u05ea",
+     "context_terms": "\u05e2\u05d1\u05e8\u05d9\u05ea",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://he.wikipedia.org/wiki/%D7%96%D7%97%D7%9C%D7%9F_%D7%A8%D7%A9%D7%AA"
+    },
+    {
+     "anchor": "Hrvatski",
+     "context_terms": "hrvatski",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://hr.wikipedia.org/wiki/Web_pauk"
+    },
+    {
+     "anchor": "Magyar",
+     "context_terms": "magyar",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://hu.wikipedia.org/wiki/Keres%C5%91robot"
+    },
+    {
+     "anchor": "\u0540\u0561\u0575\u0565\u0580\u0565\u0576",
+     "context_terms": "\u0570\u0561\u0575\u0565\u0580\u0565\u0576",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://hy.wikipedia.org/wiki/%D5%88%D6%80%D5%B8%D5%B6%D5%B8%D5%B2%D5%A1%D5%AF%D5%A1%D5%B6_%D5%BC%D5%B8%D5%A2%D5%B8%D5%BF"
+    },
+    {
+     "anchor": "Interlingua",
+     "context_terms": "interlingua",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://ia.wikipedia.org/wiki/Rastreator_de_rete"
+    },
+    {
+     "anchor": "Bahasa Indonesia",
+     "context_terms": "bahasa indonesia",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://id.wikipedia.org/wiki/Perangkak_web"
+    },
+    {
+     "anchor": "Ido",
+     "context_terms": "ido",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://io.wikipedia.org/wiki/Webala_roboto"
+    },
+    {
+     "anchor": "Italiano",
+     "context_terms": "italiano",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://it.wikipedia.org/wiki/Crawler"
+    },
+    {
+     "anchor": "\u65e5\u672c\u8a9e",
+     "context_terms": "\u65e5\u672c\u8a9e",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://ja.wikipedia.org/wiki/%E3%82%AF%E3%83%AD%E3%83%BC%E3%83%A9"
+    },
+    {
+     "anchor": "\ud55c\uad6d\uc5b4",
+     "context_terms": "\ud55c\uad6d\uc5b4",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://ko.wikipedia.org/wiki/%EC%9B%B9_%ED%81%AC%EB%A1%A4%EB%9F%AC"
+    },
+    {
+     "anchor": "Lietuvi\u0173",
+     "context_terms": "lietuvi\u0173",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://lt.wikipedia.org/wiki/Interneto_robotas"
+    },
+    {
+     "anchor": "Latvie\u0161u",
+     "context_terms": "latvie\u0161u",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://lv.wikipedia.org/wiki/T%C4%ABmek%C4%BCa_r%C4%81pu%C4%BCprogramma"
+    },
+    {
+     "anchor": "\u041e\u043b\u044b\u043a \u043c\u0430\u0440\u0438\u0439",
+     "context_terms": "\u043c\u0430\u0440\u0438\u0439 \u043e\u043b\u044b\u043a",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://mhr.wikipedia.org/wiki/%D0%9A%D1%8B%D1%87%D0%B0%D0%BB%D1%88%D0%B5_%D1%80%D0%BE%D0%B1%D0%BE%D1%82"
+    },
+    {
+     "anchor": "Bahasa Melayu",
+     "context_terms": "bahasa melayu",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://ms.wikipedia.org/wiki/Perangkak_web"
+    },
+    {
+     "anchor": "Nedersaksies",
+     "context_terms": "nedersaksie",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://nds-nl.wikipedia.org/wiki/Webkroeper"
+    },
+    {
+     "anchor": "Nederlands",
+     "context_terms": "nederland",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://nl.wikipedia.org/wiki/Spider"
+    },
+    {
+     "anchor": "Norsk nynorsk",
+     "context_terms": "norsk nynorsk",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://nn.wikipedia.org/wiki/S%C3%B8kerobot"
+    },
+    {
+     "anchor": "Norsk bokm\u00e5l",
+     "context_terms": "bokm\u00e5l norsk",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://no.wikipedia.org/wiki/S%C3%B8kerobot"
+    },
+    {
+     "anchor": "Polski",
+     "context_terms": "polski",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://pl.wikipedia.org/wiki/Robot_internetowy"
+    },
+    {
+     "anchor": "Portugu\u00eas",
+     "context_terms": "portugu\u00ea",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://pt.wikipedia.org/wiki/Rastreador_web"
+    },
+    {
+     "anchor": "Runa Simi",
+     "context_terms": "runa simi",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://qu.wikipedia.org/wiki/Web_aysakuq"
+    },
+    {
+     "anchor": "Rom\u00e2n\u0103",
+     "context_terms": "rom\u00e2n\u0103",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://ro.wikipedia.org/wiki/Robot_de_c%C4%83utare"
+    },
+    {
+     "anchor": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+     "context_terms": "\u0440\u0443\u0441\u0441\u043a\u0438\u0439",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%80%D0%BE%D0%B1%D0%BE%D1%82"
+    },
+    {
+     "anchor": "Simple English",
+     "context_terms": "english simple",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://simple.wikipedia.org/wiki/Web_crawler"
+    },
+    {
+     "anchor": "\u0421\u0440\u043f\u0441\u043a\u0438 / srpski",
+     "context_terms": "srpski \u0441\u0440\u043f\u0441\u043a\u0438",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://sr.wikipedia.org/wiki/Veb-popisiva%C4%8D"
+    },
+    {
+     "anchor": "Svenska",
+     "context_terms": "svenska",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://sv.wikipedia.org/wiki/Spindel_(internet)"
+    },
+    {
+     "anchor": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd",
+     "context_terms": "\u0ba4\u0bae",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%B2%E0%AF%88_%E0%AE%8A%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AE%BF"
+    },
+    {
+     "anchor": "\u0e44\u0e17\u0e22",
+     "context_terms": "\u0e44\u0e17\u0e22",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://th.wikipedia.org/wiki/%E0%B9%80%E0%B8%A7%E0%B9%87%E0%B8%9A%E0%B8%84%E0%B8%A3%E0%B8%AD%E0%B8%A7%E0%B9%8C%E0%B9%80%E0%B8%A5%E0%B8%AD%E0%B8%A3%E0%B9%8C"
+    },
+    {
+     "anchor": "T\u00fcrk\u00e7e",
+     "context_terms": "t\u00fcrk\u00e7e",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://tr.wikipedia.org/wiki/Arama_robotu"
+    },
+    {
+     "anchor": "\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430",
+     "context_terms": "\u0443\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://uk.wikipedia.org/wiki/%D0%9F%D0%BE%D1%88%D1%83%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D1%80%D0%BE%D0%B1%D0%BE%D1%82"
+    },
+    {
+     "anchor": "\u6587\u8a00",
+     "context_terms": "\u6587\u8a00",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://zh-classical.wikipedia.org/wiki/%E7%88%AC%E7%B6%B2%E8%9F%B2%E6%A2%B0"
+    },
+    {
+     "anchor": "\u4e2d\u6587",
+     "context_terms": "\u4e2d\u6587",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://zh.wikipedia.org/wiki/%E7%B6%B2%E8%B7%AF%E7%88%AC%E8%9F%B2"
+    },
+    {
+     "anchor": "Edit links",
+     "context_terms": "edit link",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://www.wikidata.org/wiki/Special:EntityPage/Q45842"
+    },
+    {
+     "anchor": "Talk",
+     "context_terms": "talk",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Talk:Web_crawler"
+    },
+    {
+     "anchor": "Edit",
+     "context_terms": "edit",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&title=Web_crawler"
+    },
+    {
+     "anchor": "View history",
+     "context_terms": "history view",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/w/index.php?action=history&title=Web_crawler"
+    },
+    {
+     "anchor": "What links here",
+     "context_terms": "link",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Special:WhatLinksHere/Web_crawler"
+    },
+    {
+     "anchor": "Related changes",
+     "context_terms": "change related",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Special:RecentChangesLinked/Web_crawler"
+    },
+    {
+     "anchor": "Upload file",
+     "context_terms": "file upload",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Wikipedia:File_Upload_Wizard"
+    },
+    {
+     "anchor": "https://en.wikipedia.org/w/index.php?title=Web_crawler&oldid=1392487781",
+     "context_terms": "1392487781 en.wikipedia.org http index.php oldid retrieved title web_crawler",
+     "position": "body",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392487781&title=Web_crawler"
+    },
+    {
+     "anchor": "Page information",
+     "context_terms": "information page",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/w/index.php?action=info&title=Web_crawler"
+    },
+    {
+     "anchor": "Cite this page",
+     "context_terms": "cite page",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/w/index.php?id=1392487781&page=Web_crawler&title=Special:CiteThisPage&wpFormIdentifier=titleform"
+    },
+    {
+     "anchor": "Get shortened URL",
+     "context_terms": "get shortened url",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/w/index.php?title=Special:UrlShortener&url=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FWeb_crawler"
+    },
+    {
+     "anchor": "Switch to legacy parser",
+     "context_terms": "legacy parser switch",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/w/index.php?title=Web_crawler&useparsoid=0"
+    },
+    {
+     "anchor": "Download as PDF",
+     "context_terms": "download pdf",
+     "position": "nav",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/w/index.php?action=show-download-screen&page=Web_crawler&title=Special:DownloadAsPdf"
+    },
+    {
+     "anchor": "WebCrawler",
+     "context_terms": "engine search see webcrawler",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/WebCrawler"
+    },
+    {
+     "anchor": "Spider web",
+     "context_terms": "confused redirect spider web",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Spider_web"
+    },
+    {
+     "anchor": "Spiderbot (video game)",
+     "context_terms": "confused game redirect spiderbot video",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Spiderbot_(video_game)"
+    },
+    {
+     "anchor": "",
+     "context_terms": "architecture article bot browse confused cr engine game internet redirect search see software spider spiderbot systematically video web webcrawler wide world",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/File:WebCrawlerArchitecture.svg"
+    },
+    {
+     "anchor": "Internet bot",
+     "context_terms": "bot browse called crawler engine indexing internet often operated purpose search shortened sometime spider spiderbot spidering systematically typically web wide world",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Internet_bot"
+    },
+    {
+     "anchor": "World Wide Web",
+     "context_terms": "bot browse called crawler engine indexing internet often operated purpose search shortened sometime spider spiderbot spidering systematically typically web wide world",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/World_Wide_Web"
+    },
+    {
+     "anchor": "search engines",
+     "context_terms": "bot browse called crawler engine indexing internet often operated purpose search shortened sometime spider spiderbot spidering systematically typically web wide world",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Search_engines"
+    },
+    {
+     "anchor": "Web indexing",
+     "context_terms": "bot browse called crawler engine indexing internet often operated purpose search shortened sometime spider spiderbot spidering systematically typically web wide world",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Web_indexing"
+    },
+    {
+     "anchor": "websites",
+     "context_terms": "content crawling engine indice search site software spidering update use web website",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Website"
+    },
+    {
+     "anchor": "software",
+     "context_terms": "content crawling engine indice search site software spidering update use web website",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Software"
+    },
+    {
+     "anchor": "web content",
+     "context_terms": "content crawling engine indice search site software spidering update use web website",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Web_content"
+    },
+    {
+     "anchor": "indexes",
+     "context_terms": "copy crawler downloaded efficiently engine indexe page processing search user web",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Index_(search_engine)"
+    },
+    {
+     "anchor": "hyperlinks",
+     "context_terms": "code crawler html hyperlink validate",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Hyperlink"
+    },
+    {
+     "anchor": "HTML",
+     "context_terms": "code crawler html hyperlink validate",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/HTML"
+    },
+    {
+     "anchor": "web scraping",
+     "context_terms": "data-driven programming scraping used web",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Web_scraping"
+    },
+    {
+     "anchor": "data-driven programming",
+     "context_terms": "data-driven programming scraping used web",
+     "position": "body",
+     "section": "Web crawler",
+     "url": "https://en.wikipedia.org/wiki/Data-driven_programming"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "edit nomenclature",
+     "position": "body",
+     "section": "Nomenclature",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=1&title=Web_crawler"
+    },
+    {
+     "anchor": "FOAF",
+     "context_terms": "ant automatic context crawler foaf indexer known scutter software spider web",
+     "position": "body",
+     "section": "Nomenclature",
+     "url": "https://en.wikipedia.org/wiki/FOAF_(software)"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "edit overview",
+     "position": "body",
+     "section": "Overview",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=2&title=Web_crawler"
+    },
+    {
+     "anchor": "URLs",
+     "context_terms": "crawler list start url visit web",
+     "position": "body",
+     "section": "Overview",
+     "url": "https://en.wikipedia.org/wiki/URL"
+    },
+    {
+     "anchor": "web servers",
+     "context_terms": "add called communicating crawl crawler frontier hyperlink identifie list page respond retrieved server url visit web",
+     "position": "body",
+     "section": "Overview",
+     "url": "https://en.wikipedia.org/wiki/Web_server"
+    },
+    {
+     "anchor": "crawl frontier",
+     "context_terms": "add called communicating crawl crawler frontier hyperlink identifie list page respond retrieved server url visit web",
+     "position": "body",
+     "section": "Overview",
+     "url": "https://en.wikipedia.org/wiki/Crawl_frontier"
+    },
+    {
+     "anchor": "recursively",
+     "context_terms": "according frontier policie recursively set url visited",
+     "position": "body",
+     "section": "Overview",
+     "url": "https://en.wikipedia.org/wiki/Recursion"
+    },
+    {
+     "anchor": "web archiving",
+     "context_terms": "archiving copie crawler goe information performing save web website",
+     "position": "body",
+     "section": "Overview",
+     "url": "https://en.wikipedia.org/wiki/Web_archiving"
+    },
+    {
+     "anchor": "duplicate content",
+     "context_terms": "avoid content crawled crawler difficult duplicate generated made number possible retrieving server-side software url web",
+     "position": "body",
+     "section": "Overview",
+     "url": "https://en.wikipedia.org/wiki/Duplicate_content"
+    },
+    {
+     "anchor": "HTTP",
+     "context_terms": "actually combination content endless exist get http parameter return selection small unique url-based",
+     "position": "body",
+     "section": "Overview",
+     "url": "https://en.wikipedia.org/wiki/HTTP"
+    },
+    {
+     "anchor": "thumbnail",
+     "context_terms": "48 accessed choice content different disable exist file format four image linked may option set site size sort three thumbnail two url user-provided way",
+     "position": "body",
+     "section": "Overview",
+     "url": "https://en.wikipedia.org/wiki/Thumbnail"
+    },
+    {
+     "anchor": "mathematical combination",
+     "context_terms": "change combination content crawler create endless mathematical minor must order problem relatively retrieve scripted sort unique",
+     "position": "body",
+     "section": "Overview",
+     "url": "https://en.wikipedia.org/wiki/Mathematical_combination"
+    },
+    {
+     "anchor": "bandwidth",
+     "context_terms": "bandwidth becoming carefully choose conducting crawl crawler efficient essential free freshness given infinite maintained measure must neither noted quality reasonable scalable step way web",
+     "position": "body",
+     "section": "Overview",
+     "url": "https://en.wikipedia.org/wiki/Bandwidth_(computing)"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "crawling edit policy",
+     "position": "body",
+     "section": "Crawling policy",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=3&title=Web_crawler"
+    },
+    {
+     "anchor": "websites",
+     "context_terms": "avoid overloading policy politeness state website",
+     "position": "list",
+     "section": "Crawling policy",
+     "url": "https://en.wikipedia.org/wiki/Websites"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "edit policy selection",
+     "position": "body",
+     "section": "Selection policy",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=4&title=Web_crawler"
+    },
+    {
+     "anchor": "Steve Lawrence",
+     "context_terms": "11 16 1999 2009 40 70 engine even gile index indexable indexed large-scale lawrence lee previou search showed steve study web",
+     "position": "body",
+     "section": "Selection policy",
+     "url": "https://en.wikipedia.org/wiki/Steve_Lawrence_(computer_scientist)"
+    },
+    {
+     "anchor": "Lee Giles",
+     "context_terms": "11 16 1999 2009 40 70 engine even gile index indexable indexed large-scale lawrence lee previou search showed steve study web",
+     "position": "body",
+     "section": "Selection policy",
+     "url": "https://en.wikipedia.org/wiki/Lee_Giles"
+    },
+    {
+     "anchor": "search engine indexed",
+     "context_terms": "11 16 1999 2009 40 70 engine even gile index indexable indexed large-scale lawrence lee previou search showed steve study web",
+     "position": "body",
+     "section": "Selection policy",
+     "url": "https://en.wikipedia.org/wiki/Search_engine_indexing"
+    },
+    {
+     "anchor": "Web pages",
+     "context_terms": "12 alway contain crawler desirable download downloaded fraction highly page random relevant sample web",
+     "position": "body",
+     "section": "Selection policy",
+     "url": "https://en.wikipedia.org/wiki/Web_pages"
+    },
+    {
+     "anchor": "intrinsic",
+     "context_terms": "case domain engine even fixed function importance intrinsic latter link page popularity quality restricted search single site term top-level url vertical visit web",
+     "position": "body",
+     "section": "Selection policy",
+     "url": "https://en.wikipedia.org/wiki/Intrinsic_and_extrinsic_properties_(philosophy)"
+    },
+    {
+     "anchor": "vertical search engines",
+     "context_terms": "case domain engine even fixed function importance intrinsic latter link page popularity quality restricted search single site term top-level url vertical visit web",
+     "position": "body",
+     "section": "Selection policy",
+     "url": "https://en.wikipedia.org/wiki/Vertical_search"
+    },
+    {
+     "anchor": "top-level domain",
+     "context_terms": "case domain engine even fixed function importance intrinsic latter link page popularity quality restricted search single site term top-level url vertical visit web",
+     "position": "body",
+     "section": "Selection policy",
+     "url": "https://en.wikipedia.org/wiki/Top-level_domain"
+    },
+    {
+     "anchor": "breadth-first",
+     "context_terms": "13 backlink breadth-first calculation count metric ordering pagerank partial tested",
+     "position": "body",
+     "section": "Selection policy",
+     "url": "https://en.wikipedia.org/wiki/Breadth-first_search"
+    },
+    {
+     "anchor": "backlink",
+     "context_terms": "13 backlink breadth-first calculation count metric ordering pagerank partial tested",
+     "position": "body",
+     "section": "Selection policy",
+     "url": "https://en.wikipedia.org/wiki/Backlink"
+    },
+    {
+     "anchor": "PageRank",
+     "context_terms": "13 backlink breadth-first calculation count metric ordering pagerank partial tested",
+     "position": "body",
+     "section": "Selection policy",
+     "url": "https://en.wikipedia.org/wiki/PageRank"
+    },
+    {
+     "anchor": "Marc Najork",
+     "context_terms": "328 actual breadth-first crawl janet marc million najork ordering page performed using wiener",
+     "position": "body",
+     "section": "Selection policy",
+     "url": "https://en.wikipedia.org/wiki/Marc_Najork"
+    },
+    {
+     "anchor": "algorithm",
+     "context_terms": "abiteboul algorithm based called computation crawling designed importance on-line opic page strategy",
+     "position": "body",
+     "section": "Selection policy",
+     "url": "https://en.wikipedia.org/wiki/Algorithm"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "edit followed link restricting",
+     "position": "body",
+     "section": "Restricting followed links",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=5&title=Web_crawler"
+    },
+    {
+     "anchor": "MIME types",
+     "context_terms": "avoid crawler html may mime page seek type want",
+     "position": "body",
+     "section": "Restricting followed links",
+     "url": "https://en.wikipedia.org/wiki/Internet_media_type"
+    },
+    {
+     "anchor": "\"?\"",
+     "context_terms": "avoid cause crawler download dynamically infinite may number order produced requesting resource site spider trap url web",
+     "position": "body",
+     "section": "Restricting followed links",
+     "url": "https://en.wikipedia.org/wiki/Query_string"
+    },
+    {
+     "anchor": "spider traps",
+     "context_terms": "avoid cause crawler download dynamically infinite may number order produced requesting resource site spider trap url web",
+     "position": "body",
+     "section": "Restricting followed links",
+     "url": "https://en.wikipedia.org/wiki/Spider_trap"
+    },
+    {
+     "anchor": "URL rewriting",
+     "context_terms": "rewriting simplify site strategy unreliable url use",
+     "position": "body",
+     "section": "Restricting followed links",
+     "url": "https://en.wikipedia.org/wiki/URL_rewriting"
+    },
+    {
+     "anchor": "robots.txt",
+     "context_terms": "allowed crawler file forbidden instruct may owner request resource robots.txt website",
+     "position": "body",
+     "section": "Restricting followed links",
+     "url": "https://en.wikipedia.org/wiki/Robots_exclusion_protocol"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "edit normalization url",
+     "position": "body",
+     "section": "URL normalization",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=6&title=Web_crawler"
+    },
+    {
+     "anchor": "URL normalization",
+     "context_terms": "article main normalization url",
+     "position": "body",
+     "section": "URL normalization",
+     "url": "https://en.wikipedia.org/wiki/URL_normalization"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "crawling edit path-ascending",
+     "position": "body",
+     "section": "Path-ascending crawling",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=7&title=Web_crawler"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "crawling edit focused",
+     "position": "body",
+     "section": "Focused crawling",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=8&title=Web_crawler"
+    },
+    {
+     "anchor": "Focused crawler",
+     "context_terms": "article crawler focused main",
+     "position": "body",
+     "section": "Focused crawling",
+     "url": "https://en.wikipedia.org/wiki/Focused_crawler"
+    },
+    {
+     "anchor": "Filippo Menczer",
+     "context_terms": "23 24 al chakrabarti concept crawling et filippo first focused introduced menczer soumen topical",
+     "position": "body",
+     "section": "Focused crawling",
+     "url": "https://en.wikipedia.org/wiki/Filippo_Menczer"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "academic crawler edit focused",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=9&title=Web_crawler"
+    },
+    {
+     "anchor": "focused crawlers",
+     "context_terms": "academic citeseer citeseerxbot crawl crawler document engine example focused free-access related search",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/Focused_crawlers"
+    },
+    {
+     "anchor": "CiteSeer",
+     "context_terms": "academic citeseer citeseerxbot crawl crawler document engine example focused free-access related search",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/CiteSeer"
+    },
+    {
+     "anchor": "Google Scholar",
+     "context_terms": "academic engine etc google microsoft scholar search",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/Google_Scholar"
+    },
+    {
+     "anchor": "Microsoft Academic Search",
+     "context_terms": "academic engine etc google microsoft scholar search",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/Microsoft_Academic_Search"
+    },
+    {
+     "anchor": "PDF",
+     "context_terms": "academic crawler crawling file format including interested kind microsoft paper particularly pdf postscript published word zipped",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/PDF"
+    },
+    {
+     "anchor": "PostScript",
+     "context_terms": "academic crawler crawling file format including interested kind microsoft paper particularly pdf postscript published word zipped",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/PostScript"
+    },
+    {
+     "anchor": "Microsoft Word",
+     "context_terms": "academic crawler crawling file format including interested kind microsoft paper particularly pdf postscript published word zipped",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/Microsoft_Word"
+    },
+    {
+     "anchor": "zipped",
+     "context_terms": "academic crawler crawling file format including interested kind microsoft paper particularly pdf postscript published word zipped",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/Zipped_file"
+    },
+    {
+     "anchor": "Heritrix",
+     "context_terms": "crawl crawler customized database document extract filter focused general heritrix import middleware mime must open-source repository type used",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/Heritrix"
+    },
+    {
+     "anchor": "MIME types",
+     "context_terms": "crawl crawler customized database document extract filter focused general heritrix import middleware mime must open-source repository type used",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/MIME_types"
+    },
+    {
+     "anchor": "middleware",
+     "context_terms": "crawl crawler customized database document extract filter focused general heritrix import middleware mime must open-source repository type used",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/Middleware"
+    },
+    {
+     "anchor": "machine learning",
+     "context_terms": "28 academic add algorithm challenging crawling document expression identifying learning machine overhead performed post process regular significant using whether",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/Machine_learning"
+    },
+    {
+     "anchor": "regular expression",
+     "context_terms": "28 academic add algorithm challenging crawling document expression identifying learning machine overhead performed post process regular significant using whether",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/Regular_expression"
+    },
+    {
+     "anchor": "metadata",
+     "context_terms": "29 abstract academic contain crawler download file html may metadata paper plain text title",
+     "position": "body",
+     "section": "Academic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/Metadata"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "crawler edit focused semantic",
+     "position": "body",
+     "section": "Semantic focused crawler",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=10&title=Web_crawler"
+    },
+    {
+     "anchor": "domain ontologies",
+     "context_terms": "another categorization concept crawler domain focused link make map ontological ontologie page purpose relevant represent selection semantic topical type use web",
+     "position": "body",
+     "section": "Semantic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/Domain_ontology"
+    },
+    {
+     "anchor": "support-vector machine",
+     "context_terms": "31 concept content crawler crawling introduced machine ontological ontology-learning-based page support-vector update using web",
+     "position": "body",
+     "section": "Semantic focused crawler",
+     "url": "https://en.wikipedia.org/wiki/Support-vector_machine"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "edit policy re-visit",
+     "position": "body",
+     "section": "Re-visit policy",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=11&title=Web_crawler"
+    },
+    {
+     "anchor": "Coffman",
+     "context_terms": "al coffman et",
+     "position": "body",
+     "section": "Re-visit policy",
+     "url": "https://en.wikipedia.org/wiki/Edward_G._Coffman,_Jr."
+    },
+    {
+     "anchor": "",
+     "context_terms": "crawl crawler crawling creation deletion dynamic edit engine event finished fraction happened including many month nature point policy re-visit search take time update view web week",
+     "position": "body",
+     "section": "Re-visit policy",
+     "url": "https://en.wikipedia.org/wiki/File:Web_Crawling_Freshness_Age.png"
+    },
+    {
+     "anchor": "Ipeirotis",
+     "context_terms": "35 al change cho describing distribution et exponential fit garcia-molina good ipeiroti page show",
+     "position": "body",
+     "section": "Re-visit policy",
+     "url": "https://en.wikipedia.org/wiki/Panos_Ipeirotis"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "edit policy politeness",
+     "position": "body",
+     "section": "Politeness policy",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=12&title=Web_crawler"
+    },
+    {
+     "anchor": "robots exclusion protocol",
+     "context_terms": "accessed administrator crawler exclusion indicate known part partial problem protocol robot robots.txt server solution standard web",
+     "position": "body",
+     "section": "Politeness policy",
+     "url": "https://en.wikipedia.org/wiki/Robots_Exclusion_Standard"
+    },
+    {
+     "anchor": "Google",
+     "context_terms": "ask commercial engine google jeeve like msn recently search yahoo",
+     "position": "body",
+     "section": "Politeness policy",
+     "url": "https://en.wikipedia.org/wiki/Google.com"
+    },
+    {
+     "anchor": "Ask Jeeves",
+     "context_terms": "ask commercial engine google jeeve like msn recently search yahoo",
+     "position": "body",
+     "section": "Politeness policy",
+     "url": "https://en.wikipedia.org/wiki/Ask.com"
+    },
+    {
+     "anchor": "MSN",
+     "context_terms": "ask commercial engine google jeeve like msn recently search yahoo",
+     "position": "body",
+     "section": "Politeness policy",
+     "url": "https://en.wikipedia.org/wiki/Bing_(search_engine)"
+    },
+    {
+     "anchor": "Yahoo! Search",
+     "context_terms": "able ask commercial crawl-delay delay engine extra file google indicate jeeve like msn number parameter recently request robots.txt search second use yahoo",
+     "position": "body",
+     "section": "Politeness policy",
+     "url": "https://en.wikipedia.org/wiki/Yahoo!_Search"
+    },
+    {
+     "anchor": "robots.txt",
+     "context_terms": "accessed administrator crawler exclusion indicate known part partial problem protocol robot robots.txt server solution standard web",
+     "position": "body",
+     "section": "Politeness policy",
+     "url": "https://en.wikipedia.org/wiki/Robots.txt"
+    },
+    {
+     "anchor": "delay between requests",
+     "context_terms": "able crawl-delay delay extra file indicate number parameter request robots.txt search second use",
+     "position": "body",
+     "section": "Politeness policy",
+     "url": "https://en.wikipedia.org/wiki/Rate_limit"
+    },
+    {
+     "anchor": "Sergey Brin",
+     "context_terms": "1998 brin larry noted page sergey",
+     "position": "body",
+     "section": "Politeness policy",
+     "url": "https://en.wikipedia.org/wiki/Sergey_Brin"
+    },
+    {
+     "anchor": "Larry Page",
+     "context_terms": "1998 brin larry noted page sergey",
+     "position": "body",
+     "section": "Politeness policy",
+     "url": "https://en.wikipedia.org/wiki/Larry_Page"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "edit parallelization policy",
+     "position": "body",
+     "section": "Parallelization policy",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=13&title=Web_crawler"
+    },
+    {
+     "anchor": "Distributed web crawling",
+     "context_terms": "article crawling distributed main web",
+     "position": "body",
+     "section": "Parallelization policy",
+     "url": "https://en.wikipedia.org/wiki/Distributed_web_crawling"
+    },
+    {
+     "anchor": "parallel",
+     "context_terms": "crawler multiple parallel processe run",
+     "position": "body",
+     "section": "Parallelization policy",
+     "url": "https://en.wikipedia.org/wiki/Parallel_computing"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "architecture edit",
+     "position": "body",
+     "section": "Architectures",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=14&title=Web_crawler"
+    },
+    {
+     "anchor": "search engine spamming",
+     "context_terms": "algorithm concern emerging engine major prevent publishing ranking search spamming",
+     "position": "body",
+     "section": "Architectures",
+     "url": "https://en.wikipedia.org/wiki/Spamdexing"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "edit security",
+     "position": "body",
+     "section": "Security",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=15&title=Web_crawler"
+    },
+    {
+     "anchor": "search engines",
+     "context_terms": "availabl breach broadly compromise consequence crawling data engine indexe indexed keen lead owner page possible presence publicly resource search strong unintended web website",
+     "position": "body",
+     "section": "Security",
+     "url": "https://en.wikipedia.org/wiki/Web_search_engine"
+    },
+    {
+     "anchor": "unintended consequences",
+     "context_terms": "available breach broadly compromise consequence crawling data engine indexe indexed keen lead owner page possible presence publicly resource search strong unintended web website",
+     "position": "body",
+     "section": "Security",
+     "url": "https://en.wikipedia.org/wiki/Unintended_consequences"
+    },
+    {
+     "anchor": "compromise",
+     "context_terms": "available breach broadly compromise consequence crawling data engine heir indexe indexed lead page possible potentially presence publicly resource revealing search strong unintended versio vulnerable web",
+     "position": "body",
+     "section": "Security",
+     "url": "https://en.wikipedia.org/wiki/Web_application_security"
+    },
+    {
+     "anchor": "data breach",
+     "context_terms": "available breach broadly compromise consequence crawling data engine exed indexe lead page possible potentially presence publicly resource revealing search software strong unintended version vulnerable web",
+     "position": "body",
+     "section": "Security",
+     "url": "https://en.wikipedia.org/wiki/Data_breach"
+    },
+    {
+     "anchor": "Google hacking",
+     "context_terms": "article google hacking main",
+     "position": "body",
+     "section": "Security",
+     "url": "https://en.wikipedia.org/wiki/Google_hacking"
+    },
+    {
+     "anchor": "robots.txt",
+     "context_terms": "allowing blocking engine etc explicitly exposure hacking index indexing login opportunistic owner page part private public reduce robots.txt search transactional website",
+     "position": "body",
+     "section": "Security",
+     "url": "https://en.wikipedia.org/wiki/Robots_exclusion_standard"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "crawler edit identification",
+     "position": "body",
+     "section": "Crawler identification",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=16&title=Web_crawler"
+    },
+    {
+     "anchor": "User-agent",
+     "context_terms": "crawler field http identify request server themselve typically user-agent using web",
+     "position": "body",
+     "section": "Crawler identification",
+     "url": "https://en.wikipedia.org/wiki/User_agent"
+    },
+    {
+     "anchor": "URL",
+     "context_terms": "administrator agent crawler field find include information may site url user web",
+     "position": "body",
+     "section": "Crawler identification",
+     "url": "https://en.wikipedia.org/wiki/Uniform_Resource_Locator"
+    },
+    {
+     "anchor": "Spambots",
+     "context_terms": "agent browser crawler field identifying identity information maliciou mask may place spambot unlikely user web well-known",
+     "position": "body",
+     "section": "Crawler identification",
+     "url": "https://en.wikipedia.org/wiki/Spambots"
+    },
+    {
+     "anchor": "OpenAI",
+     "context_terms": "2023 agent allowing august block crawler detail gptbot identified openai owner published robots.txt rule site user web",
+     "position": "body",
+     "section": "Crawler identification",
+     "url": "https://en.wikipedia.org/wiki/OpenAI"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "crawling deep edit web",
+     "position": "body",
+     "section": "Crawling the deep web",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=17&title=Web_crawler"
+    },
+    {
+     "anchor": "deep or invisible web",
+     "context_terms": "amount deep invisible lie page vast web",
+     "position": "body",
+     "section": "Crawling the deep web",
+     "url": "https://en.wikipedia.org/wiki/Deep_Web_(search_indexing)"
+    },
+    {
+     "anchor": "Sitemaps",
+     "context_terms": "48 allow deep-web discovery google intended mod oai protocol resource sitemap",
+     "position": "body",
+     "section": "Crawling the deep web",
+     "url": "https://en.wikipedia.org/wiki/Sitemaps"
+    },
+    {
+     "anchor": "mod oai",
+     "context_terms": "48 allow deep-web discovery google intended mod oai protocol resource sitemap",
+     "position": "body",
+     "section": "Crawling the deep web",
+     "url": "https://en.wikipedia.org/wiki/Mod_oai"
+    },
+    {
+     "anchor": "deep-Web",
+     "context_terms": "48 allow deep-web discovery google intended mod oai protocol resource sitemap",
+     "position": "body",
+     "section": "Crawling the deep web",
+     "url": "https://en.wikipedia.org/wiki/Deep_web"
+    },
+    {
+     "anchor": "Googlebot",
+     "context_terms": "case contained content crawling done googlebot hypertext inside tag text web",
+     "position": "body",
+     "section": "Crawling the deep web",
+     "url": "https://en.wikipedia.org/wiki/Googlebot"
+    },
+    {
+     "anchor": "screen scraping",
+     "context_terms": "aggregating automatically called customized data form given intention may query repeatedly resulting scraping screen software specialized technique web",
+     "position": "body",
+     "section": "Crawling the deep web",
+     "url": "https://en.wikipedia.org/wiki/Screen_scraping"
+    },
+    {
+     "anchor": "AJAX",
+     "context_terms": "ajax among built causing crawler page problem web",
+     "position": "body",
+     "section": "Crawling the deep web",
+     "url": "https://en.wikipedia.org/wiki/AJAX"
+    },
+    {
+     "anchor": "Google",
+     "context_terms": "ajax bot call format google index proposed recognize",
+     "position": "body",
+     "section": "Crawling the deep web",
+     "url": "https://en.wikipedia.org/wiki/Google_search_engine"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "crawler edit programmatic",
+     "position": "body",
+     "section": "Visual vs. programmatic crawlers",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=18&title=Web_crawler"
+    },
+    {
+     "anchor": "citation needed",
+     "context_terms": "citation needed",
+     "position": "body",
+     "section": "Visual vs. programmatic crawlers",
+     "url": "https://en.wikipedia.org/wiki/Wikipedia:Citation_needed"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "crawler edit list web",
+     "position": "body",
+     "section": "List of web crawlers",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=19&title=Web_crawler"
+    },
+    {
+     "anchor": "List of search engine software",
+     "context_terms": "engine information list search software",
+     "position": "body",
+     "section": "List of web crawlers",
+     "url": "https://en.wikipedia.org/wiki/List_of_search_engine_software"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "crawler edit historical web",
+     "position": "body",
+     "section": "Historical web crawlers",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=20&title=Web_crawler"
+    },
+    {
+     "anchor": "WolfBot",
+     "context_terms": "2001 built california civil crawler davi engineering graduate mani massively multi singh threaded university wolfbot",
+     "position": "list",
+     "section": "Historical web crawlers",
+     "url": "https://web.archive.org/web/20020106130042/http://www.wolfbot.com/"
+    },
+    {
+     "anchor": "World Wide Web Worm",
+     "context_terms": "build crawler document index simple title url used web wide world worm",
+     "position": "list",
+     "section": "Historical web crawlers",
+     "url": "https://en.wikipedia.org/wiki/World_Wide_Web_Worm"
+    },
+    {
+     "anchor": "grep",
+     "context_terms": "command grep index searched unix using",
+     "position": "list",
+     "section": "Historical web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Grep"
+    },
+    {
+     "anchor": "Unix",
+     "context_terms": "command grep index searched unix using",
+     "position": "list",
+     "section": "Historical web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Unix"
+    },
+    {
+     "anchor": "Yahoo!",
+     "context_terms": "name slurp yahoo",
+     "position": "list",
+     "section": "Historical web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Yahoo!"
+    },
+    {
+     "anchor": "Microsoft",
+     "context_terms": "bingbot contracted instead microsoft use",
+     "position": "list",
+     "section": "Historical web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Microsoft"
+    },
+    {
+     "anchor": "Bingbot",
+     "context_terms": "bingbot contracted instead microsoft use",
+     "position": "list",
+     "section": "Historical web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Bingbot"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "crawler edit in-house web",
+     "position": "body",
+     "section": "In-house web crawlers",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=21&title=Web_crawler"
+    },
+    {
+     "anchor": "Apple",
+     "context_terms": "apple applebot crawler web",
+     "position": "list",
+     "section": "In-house web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Apple_(company)"
+    },
+    {
+     "anchor": "Siri",
+     "context_terms": "product siri support",
+     "position": "list",
+     "section": "In-house web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Siri"
+    },
+    {
+     "anchor": "Msnbot",
+     "context_terms": "msnbot replaced",
+     "position": "list",
+     "section": "In-house web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Msnbot"
+    },
+    {
+     "anchor": "Baidu",
+     "context_terms": "baidu baiduspider crawler web",
+     "position": "list",
+     "section": "In-house web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Baidu"
+    },
+    {
+     "anchor": "DuckDuckGo",
+     "context_terms": "crawler duckduckbot duckduckgo web",
+     "position": "list",
+     "section": "In-house web crawlers",
+     "url": "https://en.wikipedia.org/wiki/DuckDuckGo"
+    },
+    {
+     "anchor": "Python",
+     "context_terms": "architecture c++ described detail early googlebot python reference version written",
+     "position": "list",
+     "section": "In-house web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Python_(programming_language)"
+    },
+    {
+     "anchor": "lib-WWW",
+     "context_terms": "another based breadth-first download exploration graph lib-www order page parse program url web",
+     "position": "list",
+     "section": "In-house web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Libwww"
+    },
+    {
+     "anchor": "WebFountain",
+     "context_terms": "c++ crawler distributed mercator modular similar webfountain written",
+     "position": "list",
+     "section": "In-house web crawlers",
+     "url": "https://en.wikipedia.org/wiki/WebFountain"
+    },
+    {
+     "anchor": "Xenon",
+     "context_terms": "authoritie crawler detect fraud government tax used web xenon",
+     "position": "list",
+     "section": "In-house web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Xenon_(program)"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "commercial crawler edit web",
+     "position": "body",
+     "section": "Commercial web crawlers",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=22&title=Web_crawler"
+    },
+    {
+     "anchor": "Diffbot",
+     "context_terms": "api available crawler diffbot general programmatic web",
+     "position": "list",
+     "section": "Commercial web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Diffbot"
+    },
+    {
+     "anchor": "API",
+     "context_terms": "api available crawler diffbot general programmatic web",
+     "position": "list",
+     "section": "Commercial web crawlers",
+     "url": "https://en.wikipedia.org/wiki/API"
+    },
+    {
+     "anchor": "SortSite",
+     "context_terms": "analyzing available crawler mac os sortsite website window",
+     "position": "list",
+     "section": "Commercial web crawlers",
+     "url": "https://en.wikipedia.org/wiki/SortSite"
+    },
+    {
+     "anchor": "Windows",
+     "context_terms": "analyzing available crawler mac os sortsite website window",
+     "position": "list",
+     "section": "Commercial web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Microsoft_Windows"
+    },
+    {
+     "anchor": "Mac OS",
+     "context_terms": "analyzing available crawler mac os sortsite website window",
+     "position": "list",
+     "section": "Commercial web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Macintosh_operating_systems"
+    },
+    {
+     "anchor": "Swiftype",
+     "context_terms": "available crawler service software swiftbot swiftype web",
+     "position": "list",
+     "section": "Commercial web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Swiftype"
+    },
+    {
+     "anchor": "software as a service",
+     "context_terms": "available crawler service software swiftbot swiftype web",
+     "position": "list",
+     "section": "Commercial web crawlers",
+     "url": "https://en.wikipedia.org/wiki/Software_as_a_service"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "crawler edit open-source",
+     "position": "body",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=23&title=Web_crawler"
+    },
+    {
+     "anchor": "Apache Nutch",
+     "context_terms": "apache crawler extensible highly java license nutch released scalable web written",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Apache_Nutch"
+    },
+    {
+     "anchor": "Apache License",
+     "context_terms": "apache crawler extensible highly java license nutch released scalable web written",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Apache_License"
+    },
+    {
+     "anchor": "Apache Hadoop",
+     "context_terms": "apache based elasticsearch hadoop solr used",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Apache_Hadoop"
+    },
+    {
+     "anchor": "Apache Solr",
+     "context_terms": "apache based elasticsearch hadoop solr used",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Apache_Solr"
+    },
+    {
+     "anchor": "Elasticsearch",
+     "context_terms": "apache based elasticsearch hadoop solr used",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Elasticsearch"
+    },
+    {
+     "anchor": "Grub",
+     "context_terms": "crawler distributed grub open search source used web wikia",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Grub_(search_engine)"
+    },
+    {
+     "anchor": "Wikia Search",
+     "context_terms": "crawler distributed grub open search source used web wikia",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Wikia_Search"
+    },
+    {
+     "anchor": "Internet Archive",
+     "context_terms": "archival-quality archive archiving crawler designed heritrix internet large periodic portion snapshot web",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Internet_Archive"
+    },
+    {
+     "anchor": "Java",
+     "context_terms": "java written",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Java_(programming_language)"
+    },
+    {
+     "anchor": "ht://Dig",
+     "context_terms": "crawler dig engine ht include indexing web",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Ht-//dig"
+    },
+    {
+     "anchor": "HTTrack",
+     "context_terms": "crawler create httrack mirror off-line site use viewing web",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/HTTrack"
+    },
+    {
+     "anchor": "C",
+     "context_terms": "gpl released written",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/C_(programming_language)"
+    },
+    {
+     "anchor": "Microsoft Azure Cognitive Search",
+     "context_terms": "amazon apache azure cloudsearch cognitive elasticsearch many microsoft repositorie search solr used",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Azure_Cognitive_Search"
+    },
+    {
+     "anchor": "Amazon CloudSearch",
+     "context_terms": "amazon apache azure cloudsearch cognitive elasticsearch many microsoft repositorie search solr used",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Amazon_CloudSearch"
+    },
+    {
+     "anchor": "mnoGoSearch",
+     "context_terms": "2000 2022 crawler engine gpl indexer licensed mnogosearch operation search written",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/MnoGoSearch"
+    },
+    {
+     "anchor": "Open Search Server",
+     "context_terms": "crawler engine gpl open release search server software web",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Open_Search_Server"
+    },
+    {
+     "anchor": "Scrapy",
+     "context_terms": "bsd crawler framework licensed open python scrapy source web written",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Scrapy"
+    },
+    {
+     "anchor": "BSD",
+     "context_terms": "bsd crawler framework licensed open python scrapy source web written",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/BSD_License"
+    },
+    {
+     "anchor": "Seeks",
+     "context_terms": "agpl distributed engine free licensed search seek",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Seeks"
+    },
+    {
+     "anchor": "AGPL",
+     "context_terms": "agpl distributed engine free licensed search seek",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/GNU_Affero_General_Public_License"
+    },
+    {
+     "anchor": "StormCrawler",
+     "context_terms": "apache building collection crawler license low-latency resource scalable storm stormcrawler web",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/StormCrawler"
+    },
+    {
+     "anchor": "Apache Storm",
+     "context_terms": "apache building collection crawler license low-latency resource scalable storm stormcrawler web",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Storm_(event_processor)"
+    },
+    {
+     "anchor": "tkWWW Robot",
+     "context_terms": "based browser crawler gpl licensed robot tkwww web",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/TkWWW_Robot"
+    },
+    {
+     "anchor": "tkWWW",
+     "context_terms": "based browser crawler gpl licensed robot tkwww web",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/TkWWW"
+    },
+    {
+     "anchor": "GNU Wget",
+     "context_terms": "command-line crawler gnu gpl operated released wget written",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Wget"
+    },
+    {
+     "anchor": "command-line",
+     "context_terms": "command-line crawler gnu gpl operated released wget written",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/Command_line_interface"
+    },
+    {
+     "anchor": "GPL",
+     "context_terms": "command-line crawler gnu gpl operated released wget written",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/GNU_General_Public_License"
+    },
+    {
+     "anchor": "YaCy",
+     "context_terms": "built distributed engine free gpl licensed network peer-to-peer principle search yacy",
+     "position": "list",
+     "section": "Open-source crawlers",
+     "url": "https://en.wikipedia.org/wiki/YaCy"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "edit see",
+     "position": "body",
+     "section": "See also",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=24&title=Web_crawler"
+    },
+    {
+     "anchor": "Automatic indexing",
+     "context_terms": "automatic indexing",
+     "position": "list",
+     "section": "See also",
+     "url": "https://en.wikipedia.org/wiki/Automatic_indexing"
+    },
+    {
+     "anchor": "Common Crawl",
+     "context_terms": "common crawl",
+     "position": "list",
+     "section": "See also",
+     "url": "https://en.wikipedia.org/wiki/Common_Crawl"
+    },
+    {
+     "anchor": "Gnutella crawler",
+     "context_terms": "crawler gnutella google googlebot spider",
+     "position": "list",
+     "section": "See also",
+     "url": "https://en.wikipedia.org/wiki/Gnutella_crawler"
+    },
+    {
+     "anchor": "Webgraph",
+     "context_terms": "webgraph",
+     "position": "list",
+     "section": "See also",
+     "url": "https://en.wikipedia.org/wiki/Webgraph"
+    },
+    {
+     "anchor": "Website mirroring software",
+     "context_terms": "mirroring software website",
+     "position": "list",
+     "section": "See also",
+     "url": "https://en.wikipedia.org/wiki/Website_mirroring_software"
+    },
+    {
+     "anchor": "Search Engine Scraping",
+     "context_terms": "engine scraping search",
+     "position": "list",
+     "section": "See also",
+     "url": "https://en.wikipedia.org/wiki/Search_Engine_Scraping"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "edit reference",
+     "position": "body",
+     "section": "References",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=25&title=Web_crawler"
+    },
+    {
+     "anchor": "\"Web Crawlers: Browsing the Web\"",
+     "context_terms": "browsing crawler web",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20211206205907/https://webbrowsersintroduction.com/"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "2021 archived december original",
+     "position": "list",
+     "section": "References",
+     "url": "https://webbrowsersintroduction.com/"
+    },
+    {
+     "anchor": "doi",
+     "context_terms": "10.1126 doi science.280.5360.98",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Doi_(identifier)"
+    },
+    {
+     "anchor": "10.1126/science.280.5360.98",
+     "context_terms": "10.1126 doi science.280.5360.98",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1126%2Fscience.280.5360.98"
+    },
+    {
+     "anchor": "10.1038/21987",
+     "context_terms": "10.1038 21987 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1038%2F21987"
+    },
+    {
+     "anchor": "\"In-depth guide to how Google Search works\"",
+     "context_terms": "google guide in-depth search work",
+     "position": "list",
+     "section": "References",
+     "url": "https://developers.google.com/search/docs/fundamentals/how-search-works"
+    },
+    {
+     "anchor": "\"The TkWWW Robot: Beyond Browsing\"",
+     "context_terms": "beyond browsing robot tkwww",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20040903174942/http://archive.ncsa.uiuc.edu/SDG/IT94/Proceedings/Agents/spetka/spetka.html"
+    },
+    {
+     "anchor": "NCSA",
+     "context_terms": "ncsa",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/National_Center_for_Supercomputing_Applications"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "2004 archived original september",
+     "position": "list",
+     "section": "References",
+     "url": "http://archive.ncsa.uiuc.edu/SDG/IT94/Proceedings/Agents/spetka/spetka.html"
+    },
+    {
+     "anchor": "10.1145/358923.358934",
+     "context_terms": "10.1145 358923.358934 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1145%2F358923.358934"
+    },
+    {
+     "anchor": "S2CID",
+     "context_terms": "3710903 s2cid",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/S2CID_(identifier)"
+    },
+    {
+     "anchor": "3710903",
+     "context_terms": "3710903 s2cid",
+     "position": "list",
+     "section": "References",
+     "url": "https://api.semanticscholar.org/CorpusID:3710903"
+    },
+    {
+     "anchor": "definition of scutter on FOAF Project's wiki",
+     "context_terms": "13 2009 archived december definition foaf machine project scutter see wayback wiki",
+     "position": "list",
+     "section": "References",
+     "url": "http://wiki.foaf-project.org/w/Scutter"
+    },
+    {
+     "anchor": "Archived",
+     "context_terms": "13 2009 archived december definition foaf machine project scutter see wayback wiki",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20091213213920/http://wiki.foaf-project.org/w/Scutter"
+    },
+    {
+     "anchor": "Wayback Machine",
+     "context_terms": "13 2009 archived december definition foaf machine project scutter see wayback wiki",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Wayback_Machine"
+    },
+    {
+     "anchor": "Web Archiving",
+     "context_terms": "archiving web",
+     "position": "list",
+     "section": "References",
+     "url": "https://www.springer.com/gp/book/9783540233381"
+    },
+    {
+     "anchor": "ISBN",
+     "context_terms": "978-3-54046332-0 isbn",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/ISBN_(identifier)"
+    },
+    {
+     "anchor": "978-3-54046332-0",
+     "context_terms": "978-3-54046332-0 isbn",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Special:BookSources/978-3-54046332-0"
+    },
+    {
+     "anchor": "Proceedings of the 10th international conference on World Wide Web",
+     "context_terms": "10th conference international proceeding web wide world",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20140625233510/http://www10.org/cdrom/papers/210/index.html"
+    },
+    {
+     "anchor": "10.1145/371920.371960",
+     "context_terms": "10.1145 371920.371960 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1145%2F371920.371960"
+    },
+    {
+     "anchor": "978-1581133486",
+     "context_terms": "978-1581133486 isbn",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Special:BookSources/978-1581133486"
+    },
+    {
+     "anchor": "10316730",
+     "context_terms": "10316730 s2cid",
+     "position": "list",
+     "section": "References",
+     "url": "https://api.semanticscholar.org/CorpusID:10316730"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "2014 25 archived june original",
+     "position": "list",
+     "section": "References",
+     "url": "http://www10.org/cdrom/papers/210/index.html"
+    },
+    {
+     "anchor": "cite book",
+     "context_terms": "author book cite cs1 link list maint multiple name",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Template:Cite_book"
+    },
+    {
+     "anchor": "link",
+     "context_terms": "author book cite cs1 link list maint multiple name",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Category:CS1_maint:_multiple_names:_authors_list"
+    },
+    {
+     "anchor": "Effective Web Crawling",
+     "context_terms": "crawling effective phd thesi web",
+     "position": "list",
+     "section": "References",
+     "url": "https://chato.cl/science/crawling_thesis/"
+    },
+    {
+     "anchor": "10.1145/1062745.1062789",
+     "context_terms": "10.1145 1062745.1062789 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1145%2F1062745.1062789"
+    },
+    {
+     "anchor": "Bibcode",
+     "context_terms": "1999natur.400..107l bibcode",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Bibcode_(identifier)"
+    },
+    {
+     "anchor": "1999Natur.400..107L",
+     "context_terms": "1999natur.400..107l bibcode",
+     "position": "list",
+     "section": "References",
+     "url": "https://scixplorer.org/abs/1999Natur.400..107L"
+    },
+    {
+     "anchor": "PMID",
+     "context_terms": "10428673 pmid",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/PMID_(identifier)"
+    },
+    {
+     "anchor": "10428673",
+     "context_terms": "10428673 pmid",
+     "position": "list",
+     "section": "References",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/10428673"
+    },
+    {
+     "anchor": "4347646",
+     "context_terms": "4347646 s2cid",
+     "position": "list",
+     "section": "References",
+     "url": "https://api.semanticscholar.org/CorpusID:4347646"
+    },
+    {
+     "anchor": "\"Calorimetry in High Energy Physics\"",
+     "context_terms": "calorimetry energy high physic",
+     "position": "list",
+     "section": "References",
+     "url": "http://ilpubs.stanford.edu:8090/347/"
+    },
+    {
+     "anchor": "10.1142/3725",
+     "context_terms": "10.1142 3725 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1142%2F3725"
+    },
+    {
+     "anchor": "978-981-02-3400-3",
+     "context_terms": "978-981-02-3400-3 isbn",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Special:BookSources/978-981-02-3400-3"
+    },
+    {
+     "anchor": "cite journal",
+     "context_terms": "cite cs1 isbn journal link maint periodical",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Template:Cite_journal"
+    },
+    {
+     "anchor": "link",
+     "context_terms": "cite cs1 isbn journal link maint periodical",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Category:CS1_maint:_periodical_has_ISBN"
+    },
+    {
+     "anchor": "\"Crawling the Web: Discovery and Maintenance of a Large-Scale Web Data\"",
+     "context_terms": "2001 2012 21 archived cho computer crawling data december department discovery dissertation junghoo large-scale machine maintenance november phd science stanford university wayback web",
+     "position": "list",
+     "section": "References",
+     "url": "http://oak.cs.ucla.edu/~cho/papers/cho-thesis.pdf"
+    },
+    {
+     "anchor": "Archived",
+     "context_terms": "2001 2012 21 archived cho computer crawling data december department discovery dissertation junghoo large-scale machine maintenance november phd science stanford university wayback web",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20121221113621/http://oak.cs.ucla.edu/~cho/papers/cho-thesis.pdf"
+    },
+    {
+     "anchor": "\"Breadth-first crawling yields high-quality pages\".",
+     "context_terms": "114 118 2001 2017 24 archived breadth-first conference crawling december high-quality hong kong machine may page proceeding tenth wayback web wide world yield",
+     "position": "list",
+     "section": "References",
+     "url": "http://www10.org/cdrom/papers/pdf/p208.pdf"
+    },
+    {
+     "anchor": "Archived",
+     "context_terms": "114 118 2001 2017 24 archived conference december hong kong machine may page proceeding tenth wayback web wide world",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20171224210412/http://www10.org/cdrom/papers/pdf/p208.pdf"
+    },
+    {
+     "anchor": "\"Adaptive on-line page importance computation\"",
+     "context_terms": "adaptive computation importance on-line page",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20080320035819/https://www2003.org/cdrom/papers/refereed/p007/p7-abiteboul.html"
+    },
+    {
+     "anchor": "10.1145/775152.775192",
+     "context_terms": "10.1145 775152.775192 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1145%2F775152.775192"
+    },
+    {
+     "anchor": "1-58113-680-3",
+     "context_terms": "1-58113-680-3 isbn",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Special:BookSources/1-58113-680-3"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "20 2008 archived march original",
+     "position": "list",
+     "section": "References",
+     "url": "http://www2003.org/cdrom/papers/refereed/p007/p7-abiteboul.html"
+    },
+    {
+     "anchor": "\"UbiCrawler: a scalable fully distributed Web crawler\"",
+     "context_terms": "crawler distributed fully pdf scalable ubicrawler web",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20090320030833/http://vigna.dsi.unimi.it/ftp/papers/UbiCrawler.pdf"
+    },
+    {
+     "anchor": "10.1002/spe.587",
+     "context_terms": "10.1002 doi spe.587",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1002%2Fspe.587"
+    },
+    {
+     "anchor": "325714",
+     "context_terms": "325714 s2cid",
+     "position": "list",
+     "section": "References",
+     "url": "https://api.semanticscholar.org/CorpusID:325714"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "20 2009 archived march original pdf",
+     "position": "list",
+     "section": "References",
+     "url": "http://vigna.dsi.unimi.it/ftp/papers/UbiCrawler.pdf"
+    },
+    {
+     "anchor": "\"Do Your Worst to Make the Best: Paradoxical Effects in PageRank Incremental Computations\"",
+     "context_terms": "best computation effect incremental make pagerank paradoxical pdf worst",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20051001063017/http://vigna.dsi.unimi.it/ftp/papers/ParadoxicalPageRank.pdf"
+    },
+    {
+     "anchor": "10.1007/978-3-540-30216-2_14",
+     "context_terms": "10.1007 978-3-540-30216-2_14 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1007%2F978-3-540-30216-2_14"
+    },
+    {
+     "anchor": "978-3-540-23427-2",
+     "context_terms": "978-3-540-23427-2 isbn",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Special:BookSources/978-3-540-23427-2"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "2005 archived october original",
+     "position": "list",
+     "section": "References",
+     "url": "http://vigna.dsi.unimi.it/ftp/papers/ParadoxicalPageRank.pdf"
+    },
+    {
+     "anchor": "\"Crawling a Country: Better Strategies than Breadth-First for Web Page Ordering.\"",
+     "context_terms": "14th 864 872 better breadth-first chiba conference country crawling experience industrial japan ordering page practical proceeding strategie track web wide world",
+     "position": "list",
+     "section": "References",
+     "url": "http://chato.cl/papers/baeza05_crawling_country_better_breadth_first_web_page_ordering.pdf"
+    },
+    {
+     "anchor": "A Fast Community Based Algorithm for Generating Crawler Seeds Set",
+     "context_terms": "algorithm based community crawler daneshpajouh fast generating ghodsi mohammad mohammadi mojtaba nasiri seed set shervin",
+     "position": "list",
+     "section": "References",
+     "url": "https://www.researchgate.net/publication/220724572_A_Fast_Community_Based_Algorithm_for_Generating_Web_Crawler_Seeds_Set"
+    },
+    {
+     "anchor": "Webist",
+     "context_terms": "2008 4th conference funchal information international may portugal proceeding system technologie web webist",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Webist"
+    },
+    {
+     "anchor": "\"Crawling the Web\"",
+     "context_terms": "crawling pdf web",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20090320030832/http://dollar.biz.uiowa.edu/~pant/Papers/crawling.pdf"
+    },
+    {
+     "anchor": "Poulovassilis, Alexandra",
+     "context_terms": "alexandra eds levene mark poulovassili",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Alexandra_Poulovassilis"
+    },
+    {
+     "anchor": "978-3-540-40676-1",
+     "context_terms": "978-3-540-40676-1 isbn",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Special:BookSources/978-3-540-40676-1"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "20 2009 archived march original",
+     "position": "list",
+     "section": "References",
+     "url": "http://dollar.biz.uiowa.edu/~pant/Papers/crawling.pdf"
+    },
+    {
+     "anchor": "\"Web-crawling reliability\"",
+     "context_terms": "pdf reliability web-crawling",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20170922004119/http://www.scit.wlv.ac.uk/~in7803/publications/cothey_2004.pdf"
+    },
+    {
+     "anchor": "10.1002/asi.20078",
+     "context_terms": "10.1002 asi.20078 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1002%2Fasi.20078"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "2017 22 archived original pdf september",
+     "position": "list",
+     "section": "References",
+     "url": "http://www.scit.wlv.ac.uk/~in7803/publications/cothey_2004.pdf"
+    },
+    {
+     "anchor": "ARACHNID: Adaptive Retrieval Agents Choosing Heuristic Neighborhoods for Information Discovery",
+     "context_terms": "2012 21 adaptive agent arachnid archived choosing december discovery heuristic information machine neighborhood retrieval wayback",
+     "position": "list",
+     "section": "References",
+     "url": "http://informatics.indiana.edu/fil/Papers/ICML.ps"
+    },
+    {
+     "anchor": "Archived",
+     "context_terms": "2012 21 adaptive agent arachnid archived choosing december discovery heuristic information machine neighborhood retrieval wayback",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20121221113620/http://informatics.indiana.edu/fil/Papers/ICML.ps"
+    },
+    {
+     "anchor": "Adaptive Information Agents in Distributed Textual Environments",
+     "context_terms": "2012 21 adaptive agent archived december distributed environment information machine textual wayback",
+     "position": "list",
+     "section": "References",
+     "url": "http://informatics.indiana.edu/fil/Papers/AA98.ps"
+    },
+    {
+     "anchor": "Archived",
+     "context_terms": "2012 21 adaptive agent archived december distributed environment information machine textual wayback",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20121221113630/http://informatics.indiana.edu/fil/Papers/AA98.ps"
+    },
+    {
+     "anchor": "\"Focused crawling: A new approach to topic-specific Web resource discovery\"",
+     "context_terms": "approach crawling discovery focused new pdf resource topic-specific web",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20040317210216/http://www.fxpal.com/people/vdberg/pubs/www8/www1999f.pdf"
+    },
+    {
+     "anchor": "10.1016/s1389-1286(99)00052-3",
+     "context_terms": "00052-3 10.1016 99 doi s1389-1286",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1016%2Fs1389-1286%2899%2900052-3"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "17 2004 archived march original pdf",
+     "position": "list",
+     "section": "References",
+     "url": "http://www.fxpal.com/people/vdberg/pubs/www8/www1999f.pdf"
+    },
+    {
+     "anchor": "Finding what people want: Experiences with the WebCrawler",
+     "context_terms": "experience finding people want webcrawler",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20010904075500/http://archive.ncsa.uiuc.edu/SDG/IT94/Proceedings/Searching/pinkerton/WebCrawler.html"
+    },
+    {
+     "anchor": "Focused crawling using context graphs",
+     "context_terms": "context crawling focused graph using",
+     "position": "list",
+     "section": "References",
+     "url": "http://clgiles.ist.psu.edu/papers/VLDB-2000-focused-crawling.pdf"
+    },
+    {
+     "anchor": "10.1145/2389936.2389949",
+     "context_terms": "10.1145 2389936.2389949 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1145%2F2389936.2389949"
+    },
+    {
+     "anchor": "9781450317207",
+     "context_terms": "9781450317207 isbn",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Special:BookSources/9781450317207"
+    },
+    {
+     "anchor": "18513666",
+     "context_terms": "18513666 s2cid",
+     "position": "list",
+     "section": "References",
+     "url": "https://api.semanticscholar.org/CorpusID:18513666"
+    },
+    {
+     "anchor": "10.1145/2380718.2380762",
+     "context_terms": "10.1145 2380718.2380762 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1145%2F2380718.2380762"
+    },
+    {
+     "anchor": "9781450312288",
+     "context_terms": "9781450312288 isbn",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Special:BookSources/9781450312288"
+    },
+    {
+     "anchor": "16718130",
+     "context_terms": "16718130 s2cid",
+     "position": "list",
+     "section": "References",
+     "url": "https://api.semanticscholar.org/CorpusID:16718130"
+    },
+    {
+     "anchor": "\"State of the Art in Semantic Focused Crawlers\"",
+     "context_terms": "art crawler focused semantic state",
+     "position": "list",
+     "section": "References",
+     "url": "https://www.researchgate.net/publication/44241179"
+    },
+    {
+     "anchor": "10.1007/978-3-642-02457-3_74",
+     "context_terms": "10.1007 978-3-642-02457-3_74 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1007%2F978-3-642-02457-3_74"
+    },
+    {
+     "anchor": "hdl",
+     "context_terms": "20.500.11937 48288 hdl",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Hdl_(identifier)"
+    },
+    {
+     "anchor": "20.500.11937/48288",
+     "context_terms": "20.500.11937 48288 hdl",
+     "position": "list",
+     "section": "References",
+     "url": "https://hdl.handle.net/20.500.11937%2F48288"
+    },
+    {
+     "anchor": "978-3-642-02456-6",
+     "context_terms": "978-3-642-02456-6 isbn",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Special:BookSources/978-3-642-02456-6"
+    },
+    {
+     "anchor": "\"SOF: A semi-supervised ontology-learning-based focused crawler\"",
+     "context_terms": "crawler focused ontology-learning-based semi-supervised sof",
+     "position": "list",
+     "section": "References",
+     "url": "https://www.researchgate.net/publication/264620349"
+    },
+    {
+     "anchor": "10.1002/cpe.2980",
+     "context_terms": "10.1002 cpe.2980 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1002%2Fcpe.2980"
+    },
+    {
+     "anchor": "205690364",
+     "context_terms": "205690364 s2cid",
+     "position": "list",
+     "section": "References",
+     "url": "https://api.semanticscholar.org/CorpusID:205690364"
+    },
+    {
+     "anchor": "\"Synchronizing a database to improve freshness\"",
+     "context_terms": "database freshness improve pdf synchronizing",
+     "position": "list",
+     "section": "References",
+     "url": "https://www.cs.brown.edu/courses/cs227/2002/cache/Cho.pdf"
+    },
+    {
+     "anchor": "10.1145/342009.335391",
+     "context_terms": "10.1145 342009.335391 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1145%2F342009.335391"
+    },
+    {
+     "anchor": "1-58113-217-4",
+     "context_terms": "1-58113-217-4 isbn",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Special:BookSources/1-58113-217-4"
+    },
+    {
+     "anchor": "10.1002/(SICI)1099-1425(199806)1:1 < 15::AID-JOS3 > 3.0.CO; 2-K",
+     "context_terms": "10.1002 1099-1425 15 199806 2-k 3.0.co aid-jos3 doi sici",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1002%2F%28SICI%291099-1425%28199806%291%3A1%3C15%3A%3AAID-JOS3%3E3.0.CO%3B2-K"
+    },
+    {
+     "anchor": "10.1145/958942.958945",
+     "context_terms": "10.1145 958942.958945 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1145%2F958942.958945"
+    },
+    {
+     "anchor": "147958",
+     "context_terms": "147958 s2cid",
+     "position": "list",
+     "section": "References",
+     "url": "https://api.semanticscholar.org/CorpusID:147958"
+    },
+    {
+     "anchor": "10.1145/857166.857170",
+     "context_terms": "10.1145 857166.857170 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1145%2F857166.857170"
+    },
+    {
+     "anchor": "9362566",
+     "context_terms": "9362566 s2cid",
+     "position": "list",
+     "section": "References",
+     "url": "https://api.semanticscholar.org/CorpusID:9362566"
+    },
+    {
+     "anchor": "Gravano, L.",
+     "context_terms": "2005 archived change cho content database gravano ipeiroti machine managing modeling ntoula september text wayback",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Luis_Gravano"
+    },
+    {
+     "anchor": "Modeling and managing content changes in text databases",
+     "context_terms": "2005 archived change content database machine managing modeling september text wayback",
+     "position": "list",
+     "section": "References",
+     "url": "http://pages.stern.nyu.edu/~panos/publications/icde2005.pdf"
+    },
+    {
+     "anchor": "Archived",
+     "context_terms": "2005 archived change content database machine managing modeling september text wayback",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20050905013119/http://pages.stern.nyu.edu/~panos/publications/icde2005.pdf"
+    },
+    {
+     "anchor": "A standard for robot exclusion",
+     "context_terms": "2007 archived exclusion machine november robot standard wayback",
+     "position": "list",
+     "section": "References",
+     "url": "http://www.robotstxt.org/wc/exclusion.html"
+    },
+    {
+     "anchor": "Archived",
+     "context_terms": "2007 archived exclusion machine november robot standard wayback",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20071107021800/http://www.robotstxt.org/wc/exclusion.html"
+    },
+    {
+     "anchor": "Guidelines for robots writers",
+     "context_terms": "2005 22 april archived guideline machine robot wayback writer",
+     "position": "list",
+     "section": "References",
+     "url": "http://www.robotstxt.org/wc/guidelines.html"
+    },
+    {
+     "anchor": "Archived",
+     "context_terms": "2005 22 april archived guideline machine robot wayback writer",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20050422045839/http://www.robotstxt.org/wc/guidelines.html"
+    },
+    {
+     "anchor": "Balancing volume, quality and freshness in Web crawling",
+     "context_terms": "balancing crawling freshness quality volume web",
+     "position": "list",
+     "section": "References",
+     "url": "http://www.chato.cl/papers/baeza02balancing.pdf"
+    },
+    {
+     "anchor": "\"Mercator: A Scalable, Extensible Web Crawler\"",
+     "context_terms": "crawler extensible mercator pdf scalable web",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20060219085958/http://www.cindoc.csic.es/cybermetrics/pdf/68.pdf"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "19 2006 archived february original pdf",
+     "position": "list",
+     "section": "References",
+     "url": "http://www.cindoc.csic.es/cybermetrics/pdf/68.pdf"
+    },
+    {
+     "anchor": "help",
+     "context_terms": "cite help journal require",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Help:CS1_errors"
+    },
+    {
+     "anchor": "\"Self-similarity in the web\"",
+     "context_terms": "pdf self-similarity web",
+     "position": "list",
+     "section": "References",
+     "url": "http://www.mccurley.org/papers/fractal.pdf"
+    },
+    {
+     "anchor": "10.1145/572326.572328",
+     "context_terms": "10.1145 572326.572328 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1145%2F572326.572328"
+    },
+    {
+     "anchor": "6416041",
+     "context_terms": "6416041 s2cid",
+     "position": "list",
+     "section": "References",
+     "url": "https://api.semanticscholar.org/CorpusID:6416041"
+    },
+    {
+     "anchor": "\"Web crawling ethics revisited: Cost, privacy and denial of service\"",
+     "context_terms": "cost crawling denial ethic privacy revisited service web",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20080307071132/http://www.scit.wlv.ac.uk/~cm1993/papers/Web_Crawling_Ethics_preprint.doc"
+    },
+    {
+     "anchor": "10.1002/asi.20388",
+     "context_terms": "10.1002 asi.20388 doi",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1002%2Fasi.20388"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "2008 archived march original",
+     "position": "list",
+     "section": "References",
+     "url": "http://www.scit.wlv.ac.uk/~cm1993/papers/Web_Crawling_Ethics_preprint.doc"
+    },
+    {
+     "anchor": "\"The anatomy of a large-scale hypertextual Web search engine\"",
+     "context_terms": "anatomy engine hypertextual large-scale search web",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20090425160729/http://infolab.stanford.edu/~backrub/google.html"
+    },
+    {
+     "anchor": "10.1016/s0169-7552(98)00110-x",
+     "context_terms": "00110-x 10.1016 98 doi s0169-7552",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1016%2Fs0169-7552%2898%2900110-x"
+    },
+    {
+     "anchor": "7587743",
+     "context_terms": "7587743 s2cid",
+     "position": "list",
+     "section": "References",
+     "url": "https://api.semanticscholar.org/CorpusID:7587743"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "2009 25 april archived original",
+     "position": "list",
+     "section": "References",
+     "url": "http://infolab.stanford.edu/~backrub/google.html"
+    },
+    {
+     "anchor": "Suel, T.",
+     "context_terms": "2002 suel",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Torsten_Suel"
+    },
+    {
+     "anchor": "Design and implementation of a high performance distributed web crawler",
+     "context_terms": "2005 archived crawler design distributed high implementation machine october performance wayback web",
+     "position": "list",
+     "section": "References",
+     "url": "http://cis.poly.edu/tr/tr-cis-2001-03.pdf"
+    },
+    {
+     "anchor": "Archived",
+     "context_terms": "2005 archived crawler design distributed high implementation machine october performance wayback web",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20051001063011/http://cis.poly.edu/tr/tr-cis-2001-03.pdf"
+    },
+    {
+     "anchor": "\"How to spot OpenAI's crawler bot and stop it slurping sites for training data\"",
+     "context_terms": "bot crawler data openai site slurping spot stop training",
+     "position": "list",
+     "section": "References",
+     "url": "https://www.theregister.com/2023/08/08/openai_scraping_software/"
+    },
+    {
+     "anchor": "The Register",
+     "context_terms": "register",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/The_Register"
+    },
+    {
+     "anchor": "Search Interfaces on the Web: Querying and Characterizing",
+     "context_terms": "2014 archived characterizing interface july machine querying search wayback web",
+     "position": "list",
+     "section": "References",
+     "url": "https://oa.doria.fi/handle/10024/38506"
+    },
+    {
+     "anchor": "Archived",
+     "context_terms": "2014 archived characterizing interface july machine querying search wayback web",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20140706120641/https://oa.doria.fi/handle/10024/38506"
+    },
+    {
+     "anchor": "arXiv",
+     "context_terms": "0503069 arxiv cs",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/ArXiv_(identifier)"
+    },
+    {
+     "anchor": "cs/0503069",
+     "context_terms": "0503069 apache cs harvesting metadata mod_oai module",
+     "position": "list",
+     "section": "References",
+     "url": "https://arxiv.org/abs/cs/0503069"
+    },
+    {
+     "anchor": "2005cs........3069N",
+     "context_terms": "2005cs........3069n bibcode",
+     "position": "list",
+     "section": "References",
+     "url": "https://scixplorer.org/abs/2005cs........3069N"
+    },
+    {
+     "anchor": "\"DEQUE: Querying the Deep Web\"",
+     "context_terms": "deep deque pdf querying web",
+     "position": "list",
+     "section": "References",
+     "url": "http://www.mendeley.com/download/public/1423991/3893295922/dc0f7d824fd2a8fbbc84f6fdf9e4f337d343987d/dl.pdf"
+    },
+    {
+     "anchor": "10.1016/s0169-023x(04)00107-7",
+     "context_terms": "00107-7 04 10.1016 doi s0169-023x",
+     "position": "list",
+     "section": "References",
+     "url": "https://doi.org/10.1016%2Fs0169-023x%2804%2900107-7"
+    },
+    {
+     "anchor": "permanent dead link",
+     "context_terms": "dead link permanent",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Wikipedia:Link_rot"
+    },
+    {
+     "anchor": "\"AJAX crawling: Guide for webmasters and developers\"",
+     "context_terms": "ajax crawling developer guide webmaster",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20130306070359/http://support.google.com/webmasters/bin/answer.py?answer=174992&hl=en"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "2013 archived march original",
+     "position": "list",
+     "section": "References",
+     "url": "https://support.google.com/webmasters/bin/answer.py?answer=174992&hl=en"
+    },
+    {
+     "anchor": "\"ITA Labs Acquisition\"",
+     "context_terms": "18 20 2011 2014 28 acquisition april archived ita lab machine march wayback",
+     "position": "list",
+     "section": "References",
+     "url": "http://semanticweb.com/more-semantics-for-google-ita-software-acquisition-comes-with-needlebase-too_b19329"
+    },
+    {
+     "anchor": "Archived",
+     "context_terms": "18 20 2011 2014 28 acquisition april archived ita lab machine march wayback",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20140318134631/http://semanticweb.com/more-semantics-for-google-ita-software-acquisition-comes-with-needlebase-too_b19329"
+    },
+    {
+     "anchor": "\"About Applebot\"",
+     "context_terms": "applebot",
+     "position": "list",
+     "section": "References",
+     "url": "https://support.apple.com/en-us/HT204683"
+    },
+    {
+     "anchor": "\"Tax takers send in the spiders\"",
+     "context_terms": "send spider taker tax",
+     "position": "list",
+     "section": "References",
+     "url": "https://www.wired.com/2007/01/tax-takers-send-in-the-spiders/"
+    },
+    {
+     "anchor": "Wired",
+     "context_terms": "wired",
+     "position": "list",
+     "section": "References",
+     "url": "https://en.wikipedia.org/wiki/Wired_(magazine)"
+    },
+    {
+     "anchor": "Archived",
+     "context_terms": "2016 22 archived december original",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20161222185208/https://www.wired.com/2007/01/tax-takers-send-in-the-spiders/"
+    },
+    {
+     "anchor": "\"Xenon web crawling initiative: privacy impact assessment (PIA) summary\"",
+     "context_terms": "assessment crawling impact initiative pia privacy summary web xenon",
+     "position": "list",
+     "section": "References",
+     "url": "https://web.archive.org/web/20170925203155/https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/protecting-your-privacy/privacy-impact-assessment/xenon-web-crawling-initiative-privacy-impact-assessment-summary.html"
+    },
+    {
+     "anchor": "the original",
+     "context_terms": "2017 25 archived original september",
+     "position": "list",
+     "section": "References",
+     "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/protecting-your-privacy/privacy-impact-assessment/xenon-web-crawling-initiative-privacy-impact-assessment-summary.html"
+    },
+    {
+     "anchor": "edit",
+     "context_terms": "edit reading",
+     "position": "body",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/w/index.php?action=edit&section=26&title=Web_crawler"
+    },
+    {
+     "anchor": "\"Web Crawling Project\"",
+     "context_terms": "2013 archived cho computer crawling department july junghoo machine project science ucla wayback web",
+     "position": "list",
+     "section": "Further reading",
+     "url": "http://oak.cs.ucla.edu/~cho/research/crawl.html"
+    },
+    {
+     "anchor": "Archived",
+     "context_terms": "2013 archived cho computer crawling department july junghoo machine project science ucla wayback web",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://web.archive.org/web/20130707020128/http://oak.cs.ucla.edu/~cho/research/crawl.html"
+    },
+    {
+     "anchor": "A History of Search Engines",
+     "context_terms": "engine history search wiley",
+     "position": "list",
+     "section": "Further reading",
+     "url": "http://www.wiley.com/legacy/compbooks/sonnenreich/history.html"
+    },
+    {
+     "anchor": "Wiley",
+     "context_terms": "engine history search wiley",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/John_Wiley_&_Sons"
+    },
+    {
+     "anchor": "WIVET",
+     "context_terms": "aim benchmarking crawler hyperlink identify measure owasp project target web website wivet",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://github.com/bedirhan/wivet"
+    },
+    {
+     "anchor": "OWASP",
+     "context_terms": "aim benchmarking crawler hyperlink identify measure owasp project target web website wivet",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/OWASP"
+    },
+    {
+     "anchor": "\"Current Challenges in Web Crawling\"",
+     "context_terms": "13 challenge crawling current deni given icwe intelligent shestakov slide tutorial web wi-iat",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://www.slideshare.net/denshe/icwe13-tutorial-webcrawling"
+    },
+    {
+     "anchor": "\"Intelligent Web Crawling\"",
+     "context_terms": "13 challenge crawling current deni given icwe intelligent shestakov slide tutorial web wi-iat",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://www.slideshare.net/denshe/intelligent-crawling-shestakovwiiat13"
+    },
+    {
+     "anchor": "v",
+     "context_terms": "",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Template:Internet_search"
+    },
+    {
+     "anchor": "t",
+     "context_terms": "",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Template_talk:Internet_search"
+    },
+    {
+     "anchor": "e",
+     "context_terms": "",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Special:EditPage/Template:Internet_search"
+    },
+    {
+     "anchor": "Internet search",
+     "context_terms": "internet search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Internet_search"
+    },
+    {
+     "anchor": "List",
+     "context_terms": "engine list search web",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/List_of_search_engines"
+    },
+    {
+     "anchor": "Metasearch engine",
+     "context_terms": "engine metasearch",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Metasearch_engine"
+    },
+    {
+     "anchor": "Multimedia search",
+     "context_terms": "multimedia search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Multimedia_search"
+    },
+    {
+     "anchor": "Collaborative search engine",
+     "context_terms": "collaborative engine search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Collaborative_search_engine"
+    },
+    {
+     "anchor": "Cross-language search",
+     "context_terms": "cross-language search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Cross-language_search"
+    },
+    {
+     "anchor": "Local search",
+     "context_terms": "local search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Local_search_(Internet)"
+    },
+    {
+     "anchor": "Social search",
+     "context_terms": "search social",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Social_search"
+    },
+    {
+     "anchor": "Image search",
+     "context_terms": "image meta search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Image_retrieval"
+    },
+    {
+     "anchor": "Image meta search",
+     "context_terms": "image meta search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Image_meta_search"
+    },
+    {
+     "anchor": "Audio search",
+     "context_terms": "audio search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Audio_search_engine"
+    },
+    {
+     "anchor": "Video search engine",
+     "context_terms": "engine search video",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Video_search_engine"
+    },
+    {
+     "anchor": "Enterprise search",
+     "context_terms": "enterprise search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Enterprise_search"
+    },
+    {
+     "anchor": "Semantic algorithm",
+     "context_terms": "algorithm semantic",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Semantic_algorithm"
+    },
+    {
+     "anchor": "Semantic search",
+     "context_terms": "search semantic",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Semantic_search"
+    },
+    {
+     "anchor": "Natural language search engine",
+     "context_terms": "engine language natural search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Natural_language_search_engine"
+    },
+    {
+     "anchor": "Voice search",
+     "context_terms": "search voice",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Voice_search"
+    },
+    {
+     "anchor": "Human flesh search engine",
+     "context_terms": "engine flesh human search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Human_flesh_search_engine"
+    },
+    {
+     "anchor": "Contextual searching",
+     "context_terms": "contextual searching",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Contextual_searching"
+    },
+    {
+     "anchor": "Cross-language information retrieval",
+     "context_terms": "cross-language information retrieval",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Cross-language_information_retrieval"
+    },
+    {
+     "anchor": "Search by sound",
+     "context_terms": "search sound",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Search_by_sound"
+    },
+    {
+     "anchor": "Search engine marketing",
+     "context_terms": "engine marketing search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Search_engine_marketing"
+    },
+    {
+     "anchor": "Search engine optimization",
+     "context_terms": "engine optimization search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Search_engine_optimization"
+    },
+    {
+     "anchor": "Evaluation measures",
+     "context_terms": "evaluation measure",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Evaluation_measures_(information_retrieval)"
+    },
+    {
+     "anchor": "Search oriented architecture",
+     "context_terms": "architecture oriented search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Search_oriented_architecture?action=edit&redlink=1"
+    },
+    {
+     "anchor": "Selection-based search",
+     "context_terms": "search selection-based",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Selection-based_search"
+    },
+    {
+     "anchor": "Document retrieval",
+     "context_terms": "document retrieval",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Document_retrieval"
+    },
+    {
+     "anchor": "Text mining",
+     "context_terms": "mining text",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Text_mining"
+    },
+    {
+     "anchor": "Multisearch",
+     "context_terms": "multisearch",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Multisearch"
+    },
+    {
+     "anchor": "Federated search",
+     "context_terms": "federated search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Federated_search"
+    },
+    {
+     "anchor": "Search aggregator",
+     "context_terms": "aggregator search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Search_aggregator"
+    },
+    {
+     "anchor": "Web query",
+     "context_terms": "query web",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Web_query"
+    },
+    {
+     "anchor": "Web query classification",
+     "context_terms": "classification query web",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Web_query_classification"
+    },
+    {
+     "anchor": "Z39.50",
+     "context_terms": "z39.50",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Z39.50"
+    },
+    {
+     "anchor": "Search/Retrieve Web Service",
+     "context_terms": "retrieve search service web",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Search/Retrieve_Web_Service"
+    },
+    {
+     "anchor": "Search/Retrieve via URL",
+     "context_terms": "retrieve search url via",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Search/Retrieve_via_URL"
+    },
+    {
+     "anchor": "OpenSearch",
+     "context_terms": "opensearch",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/OpenSearch_(specification)"
+    },
+    {
+     "anchor": "Representational State Transfer",
+     "context_terms": "representational state transfer",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Representational_State_Transfer"
+    },
+    {
+     "anchor": "Wide Area Information Server",
+     "context_terms": "area information server wide",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Wide_Area_Information_Server"
+    },
+    {
+     "anchor": "Search engine",
+     "context_terms": "engine search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Search_engine_(computing)"
+    },
+    {
+     "anchor": "Desktop search",
+     "context_terms": "desktop search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Desktop_search"
+    },
+    {
+     "anchor": "Online search",
+     "context_terms": "online search",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Online_search"
+    },
+    {
+     "anchor": "v",
+     "context_terms": "",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Template:Web_crawlers"
+    },
+    {
+     "anchor": "t",
+     "context_terms": "",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Template_talk:Web_crawlers"
+    },
+    {
+     "anchor": "e",
+     "context_terms": "",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Special:EditPage/Template:Web_crawlers"
+    },
+    {
+     "anchor": "Web crawling",
+     "context_terms": "bot crawling designed indexing internet web",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Web_crawling"
+    },
+    {
+     "anchor": "80legs",
+     "context_terms": "80leg",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/80legs"
+    },
+    {
+     "anchor": "Crawljax",
+     "context_terms": "crawljax",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Crawljax"
+    },
+    {
+     "anchor": "Fetcher",
+     "context_terms": "fetcher",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Fetcher"
+    },
+    {
+     "anchor": "PowerMapper",
+     "context_terms": "powermapper",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/PowerMapper"
+    },
+    {
+     "anchor": "FAST Crawler",
+     "context_terms": "crawler fast",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/FAST_Crawler"
+    },
+    {
+     "anchor": "RBSE",
+     "context_terms": "rbse",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/RBSE"
+    },
+    {
+     "anchor": "TkWWW robot",
+     "context_terms": "robot tkwww",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/TkWWW_robot"
+    },
+    {
+     "anchor": "Twiceler",
+     "context_terms": "twiceler",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Twiceler"
+    },
+    {
+     "anchor": "Distributed web crawler",
+     "context_terms": "crawler distributed web",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Distributed_web_crawler"
+    },
+    {
+     "anchor": "Authority control databases",
+     "context_terms": "authority control database",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Help:Authority_control"
+    },
+    {
+     "anchor": "Edit this at Wikidata",
+     "context_terms": "authority control database",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://www.wikidata.org/wiki/Q45842"
+    },
+    {
+     "anchor": "GND",
+     "context_terms": "gnd",
+     "position": "nav",
+     "section": "Further reading",
+     "url": "https://d-nb.info/gnd/4796298-7"
+    },
+    {
+     "anchor": "Categories",
+     "context_terms": "algorithm categorie crawler engine internet search software web",
+     "position": "body",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Help:Category"
+    },
+    {
+     "anchor": "Search engine software",
+     "context_terms": "engine search software",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Category:Search_engine_software"
+    },
+    {
+     "anchor": "Web crawlers",
+     "context_terms": "crawler web",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Category:Web_crawlers"
+    },
+    {
+     "anchor": "Internet search algorithms",
+     "context_terms": "algorithm internet search",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Category:Internet_search_algorithms"
+    },
+    {
+     "anchor": "Articles with short description",
+     "context_terms": "article description short",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Category:Articles_with_short_description"
+    },
+    {
+     "anchor": "Short description is different from Wikidata",
+     "context_terms": "description different short wikidata",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Category:Short_description_is_different_from_Wikidata"
+    },
+    {
+     "anchor": "Use dmy dates from September 2020",
+     "context_terms": "2020 date dmy september use",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Category:Use_dmy_dates_from_September_2020"
+    },
+    {
+     "anchor": "Webarchive template wayback links",
+     "context_terms": "link template wayback webarchive",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Category:Webarchive_template_wayback_links"
+    },
+    {
+     "anchor": "CS1 errors: missing periodical",
+     "context_terms": "cs1 error missing periodical",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Category:CS1_errors:_missing_periodical"
+    },
+    {
+     "anchor": "All articles with dead external links",
+     "context_terms": "article dead external link",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Category:All_articles_with_dead_external_links"
+    },
+    {
+     "anchor": "Articles with dead external links from August 2025",
+     "context_terms": "2025 article august dead external link",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Category:Articles_with_dead_external_links_from_August_2025"
+    },
+    {
+     "anchor": "Articles with permanently dead external links",
+     "context_terms": "article dead external link permanently",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Category:Articles_with_permanently_dead_external_links"
+    },
+    {
+     "anchor": "All articles with unsourced statements",
+     "context_terms": "article statement unsourced",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Category:All_articles_with_unsourced_statements"
+    },
+    {
+     "anchor": "Articles with unsourced statements from June 2021",
+     "context_terms": "2021 article june statement unsourced",
+     "position": "list",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Category:Articles_with_unsourced_statements_from_June_2021"
+    },
+    {
+     "anchor": "Parsoid",
+     "context_terms": "page parsoid rendered",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://www.mediawiki.org/wiki/Special:MyLanguage/Parsoid"
+    },
+    {
+     "anchor": "Creative Commons Attribution-ShareAlike 4.0 License",
+     "context_terms": "4.0 additional apply attribution-sharealike available common creative license may term text",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License"
+    },
+    {
+     "anchor": "Terms of Use",
+     "context_terms": "agree policy privacy site term use using",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Terms_of_Use"
+    },
+    {
+     "anchor": "Privacy Policy",
+     "context_terms": "agree policy privacy site term use using",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy"
+    },
+    {
+     "anchor": "Wikimedia Foundation, Inc.",
+     "context_terms": "foundation inc non-profit organization registered trademark wikimedia wikipedia",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://wikimediafoundation.org/"
+    },
+    {
+     "anchor": "Disclaimers",
+     "context_terms": "disclaimer",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/wiki/Wikipedia:General_disclaimer"
+    },
+    {
+     "anchor": "Legal & safety contacts",
+     "context_terms": "contact legal safety",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://foundation.wikimedia.org/wiki/Special:MyLanguage/Legal:Wikimedia_Foundation_Legal_and_Safety_Contact_Information"
+    },
+    {
+     "anchor": "Code of Conduct",
+     "context_terms": "code conduct",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Universal_Code_of_Conduct"
+    },
+    {
+     "anchor": "Developers",
+     "context_terms": "developer",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://developer.wikimedia.org/"
+    },
+    {
+     "anchor": "Statistics",
+     "context_terms": "statistic",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://stats.wikimedia.org/#/en.wikipedia.org"
+    },
+    {
+     "anchor": "Cookie statement",
+     "context_terms": "cookie statement",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Cookie_statement"
+    },
+    {
+     "anchor": "Mobile view",
+     "context_terms": "mobile view",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://en.wikipedia.org/w/index.php?mobileaction=toggle_view_mobile&title=Web_crawler"
+    },
+    {
+     "anchor": "Wikimedia Foundation",
+     "context_terms": "",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://www.wikimedia.org/"
+    },
+    {
+     "anchor": "Powered by MediaWiki",
+     "context_terms": "",
+     "position": "footer",
+     "section": "Further reading",
+     "url": "https://www.mediawiki.org/"
+    }
+   ],
+   "terms": {
+    "000": [
+     1,
+     0
+    ],
+    "000-page": [
+     2,
+     0
+    ],
+    "0503069": [
+     1,
+     0
+    ],
+    "10": [
+     2,
+     0
+    ],
+    "100": [
+     4,
+     0
+    ],
+    "104": [
+     1,
+     0
+    ],
+    "106": [
+     1,
+     0
+    ],
+    "107": [
+     3,
+     0
+    ],
+    "109": [
+     1,
+     0
+    ],
+    "11": [
+     3,
+     0
+    ],
+    "11.5": [
+     1,
+     0
+    ],
+    "113": [
+     1,
+     0
+    ],
+    "114": [
+     1,
+     0
+    ],
+    "117": [
+     2,
+     0
+    ],
+    "118": [
+     1,
+     0
+    ],
+    "12": [
+     3,
+     0
+    ],
+    "1228": [
+     1,
+     0
+    ],
+    "1238": [
+     1,
+     0
+    ],
+    "128": [
+     1,
+     0
+    ],
+    "12th": [
+     1,
+     0
+    ],
+    "13": [
+     6,
+     0
+    ],
+    "14": [
+     1,
+     0
+    ],
+    "144": [
+     1,
+     0
+    ],
+    "14th": [
+     3,
+     0
+    ],
+    "15": [
+     3,
+     0
+    ],
+    "153": [
+     1,
+     0
+    ],
+    "16": [
+     2,
+     0
+    ],
+    "1623": [
+     1,
+     0
+    ],
+    "1640": [
+     1,
+     0
+    ],
+    "168": [
+     1,
+     0
+    ],
+    "17": [
+     2,
+     0
+    ],
+    "173": [
+     1,
+     0
+    ],
+    "1755": [
+     1,
+     0
+    ],
+    "1770": [
+     1,
+     0
+    ],
+    "1771": [
+     1,
+     0
+    ],
+    "1779": [
+     1,
+     0
+    ],
+    "178": [
+     1,
+     0
+    ],
+    "18": [
+     2,
+     0
+    ],
+    "180": [
+     2,
+     0
+    ],
+    "18th": [
+     1,
+     0
+    ],
+    "19": [
+     1,
+     0
+    ],
+    "1993": [
+     1,
+     0
+    ],
+    "1994": [
+     1,
+     0
+    ],
+    "1995": [
+     1,
+     0
+    ],
+    "1996": [
+     1,
+     0
+    ],
+    "1997": [
+     1,
+     0
+    ],
+    "1998": [
+     6,
+     0
+    ],
+    "1999": [
+     5,
+     0
+    ],
+    "20": [
+     6,
+     0
+    ],
+    "2000": [
+     5,
+     0
+    ],
+    "2001": [
+     4,
+     0
+    ],
+    "2002": [
+     3,
+     0
+    ],
+    "2003": [
+     3,
+     0
+    ],
+    "2004": [
+     7,
+     0
+    ],
+    "2005": [
+     10,
+     0
+    ],
+    "2006": [
+     3,
+     0
+    ],
+    "2007": [
+     5,
+     0
+    ],
+    "2008": [
+     6,
+     0
+    ],
+    "2009": [
+     13,
+     0
+    ],
+    "2010": [
+     2,
+     0
+    ],
+    "2011": [
+     1,
+     0
+    ],
+    "2012": [
+     5,
+     0
+    ],
+    "2013": [
+     4,
+     0
+    ],
+    "2014": [
+     4,
+     0
+    ],
+    "2016": [
+     1,
+     0
+    ],
+    "2017": [
+     7,
+     0
+    ],
+    "2021": [
+     2,
+     0
+    ],
+    "2022": [
+     1,
+     0
+    ],
+    "2023": [
+     2,
+     0
+    ],
+    "2026": [
+     2,
+     0
+    ],
+    "205": [
+     1,
+     0
+    ],
+    "21": [
+     4,
+     0
+    ],
+    "21st": [
+     1,
+     0
+    ],
+    "22": [
+     5,
+     0
+    ],
+    "223": [
+     1,
+     0
+    ],
+    "23": [
+     4,
+     0
+    ],
+    "24": [
+     3,
+     0
+    ],
+    "25": [
+     6,
+     0
+    ],
+    "256": [
+     1,
+     0
+    ],
+    "26": [
+     2,
+     0
+    ],
+    "26th": [
+     1,
+     0
+    ],
+    "27": [
+     1,
+     0
+    ],
+    "273": [
+     1,
+     0
+    ],
+    "28": [
+     3,
+     0
+    ],
+    "280": [
+     2,
+     0
+    ],
+    "29": [
+     1,
+     0
+    ],
+    "290": [
+     2,
+     0
+    ],
+    "2nd": [
+     1,
+     0
+    ],
+    "30": [
+     1,
+     0
+    ],
+    "31": [
+     1,
+     0
+    ],
+    "311": [
+     1,
+     0
+    ],
+    "32": [
+     1,
+     0
+    ],
+    "3243": [
+     1,
+     0
+    ],
+    "328": [
+     1,
+     0
+    ],
+    "34": [
+     1,
+     0
+    ],
+    "340": [
+     1,
+     0
+    ],
+    "343": [
+     1,
+     0
+    ],
+    "357-368": [
+     1,
+     0
+    ],
+    "390": [
+     1,
+     0
+    ],
+    "3rd": [
+     1,
+     0
+    ],
+    "40": [
+     2,
+     0
+    ],
+    "400": [
+     2,
+     0
+    ],
+    "426": [
+     1,
+     0
+    ],
+    "48": [
+     1,
+     0
+    ],
+    "49": [
+     1,
+     0
+    ],
+    "4th": [
+     1,
+     0
+    ],
+    "52": [
+     1,
+     0
+    ],
+    "527-534": [
+     1,
+     0
+    ],
+    "5360": [
+     1,
+     0
+    ],
+    "55": [
+     1,
+     0
+    ],
+    "5593": [
+     1,
+     0
+    ],
+    "565": [
+     1,
+     0
+    ],
+    "57": [
+     2,
+     0
+    ],
+    "572": [
+     1,
+     0
+    ],
+    "60": [
+     1,
+     0
+    ],
+    "606-617": [
+     1,
+     0
+    ],
+    "6740": [
+     2,
+     0
+    ],
+    "70": [
+     1,
+     0
+    ],
+    "711": [
+     1,
+     0
+    ],
+    "726": [
+     1,
+     0
+    ],
+    "864": [
+     1,
+     0
+    ],
+    "872": [
+     1,
+     0
+    ],
+    "902": [
+     1,
+     0
+    ],
+    "903": [
+     1,
+     0
+    ],
+    "910": [
+     1,
+     0
+    ],
+    "924": [
+     1,
+     0
+    ],
+    "98": [
+     2,
+     0
+    ],
+    "ability": [
+     1,
+     0
+    ],
+    "abiteboul": [
+     2,
+     0
+    ],
+    "able": [
+     3,
+     0
+    ],
+    "abstract": [
+     1,
+     0
+    ],
+    "academic": [
+     11,
+     1
+    ],
+    "access": [
+     3,
+     0
+    ],
+    "accesse": [
+     4,
+     0
+    ],
+    "accessed": [
+     2,
+     0
+    ],
+    "accessibility": [
+     1,
+     0
+    ],
+    "accessible": [
+     1,
+     0
+    ],
+    "accidentally": [
+     1,
+     0
+    ],
+    "according": [
+     1,
+     0
+    ],
+    "account": [
+     1,
+     0
+    ],
+    "accumulate": [
+     1,
+     0
+    ],
+    "accurate": [
+     1,
+     0
+    ],
+    "achieve": [
+     1,
+     0
+    ],
+    "acm": [
+     11,
+     0
+    ],
+    "acquisition": [
+     1,
+     0
+    ],
+    "across": [
+     2,
+     0
+    ],
+    "action": [
+     1,
+     0
+    ],
+    "active": [
+     1,
+     0
+    ],
+    "actual": [
+     1,
+     0
+    ],
+    "actually": [
+     2,
+     0
+    ],
+    "adapting": [
+     1,
+     0
+    ],
+    "adaptive": [
+     2,
+     0
+    ],
+    "add": [
+     2,
+     0
+    ],
+    "added": [
+     2,
+     0
+    ],
+    "adding": [
+     1,
+     0
+    ],
+    "addition": [
+     1,
+     0
+    ],
+    "administrator": [
+     7,
+     0
+    ],
+    "affect": [
+     1,
+     0
+    ],
+    "age": [
+     7,
+     0
+    ],
+    "agent": [
+     6,
+     0
+    ],
+    "aggregating": [
+     1,
+     0
+    ],
+    "aim": [
+     1,
+     0
+    ],
+    "ajax": [
+     1,
+     0
+    ],
+    "al": [
+     12,
+     0
+    ],
+    "aleph": [
+     1,
+     0
+    ],
+    "algorithm": [
+     5,
+     0
+    ],
+    "allan": [
+     1,
+     0
+    ],
+    "allocate": [
+     2,
+     0
+    ],
+    "allow": [
+     1,
+     0
+    ],
+    "allowed": [
+     1,
+     0
+    ],
+    "allowing": [
+     3,
+     0
+    ],
+    "already": [
+     2,
+     0
+    ],
+    "although": [
+     1,
+     0
+    ],
+    "alway": [
+     2,
+     0
+    ],
+    "american": [
+     2,
+     0
+    ],
+    "among": [
+     2,
+     0
+    ],
+    "amount": [
+     3,
+     0
+    ],
+    "amsterdam": [
+     1,
+     0
+    ],
+    "analysi": [
+     1,
+     0
+    ],
+    "analyzing": [
+     1,
+     0
+    ],
+    "anchor": [
+     2,
+     0
+    ],
+    "anecdotal": [
+     1,
+     0
+    ],
+    "annual": [
+     1,
+     0
+    ],
+    "another": [
+     3,
+     0
+    ],
+    "ant": [
+     1,
+     0
+    ],
+    "apache": [
+     2,
+     0
+    ],
+    "apart": [
+     1,
+     0
+    ],
+    "appearance": [
+     1,
+     0
+    ],
+    "apple": [
+     1,
+     0
+    ],
+    "applebot": [
+     1,
+     0
+    ],
+    "application": [
+     2,
+     0
+    ],
+    "applied": [
+     1,
+     0
+    ],
+    "approach": [
+     1,
+     0
+    ],
+    "approache": [
+     1,
+     0
+    ],
+    "approximate": [
+     1,
+     0
+    ],
+    "approximation": [
+     1,
+     0
+    ],
+    "april": [
+     7,
+     0
+    ],
+    "architecture": [
+     7,
+     1
+    ],
+    "archival-quality": [
+     1,
+     0
+    ],
+    "archive": [
+     1,
+     0
+    ],
+    "archived": [
+     14,
+     0
+    ],
+    "archiving": [
+     2,
+     0
+    ],
+    "area": [
+     1,
+     0
+    ],
+    "arrival": [
+     1,
+     0
+    ],
+    "article": [
+     5,
+     0
+    ],
+    "ascend": [
+     1,
+     0
+    ],
+    "asp": [
+     1,
+     0
+    ],
+    "aspx": [
+     1,
+     0
+    ],
+    "assigning": [
+     1,
+     0
+    ],
+    "associated": [
+     1,
+     0
+    ],
+    "attainable": [
+     1,
+     0
+    ],
+    "attempt": [
+     2,
+     0
+    ],
+    "august": [
+     3,
+     0
+    ],
+    "australia": [
+     1,
+     0
+    ],
+    "author": [
+     2,
+     0
+    ],
+    "authoritie": [
+     1,
+     0
+    ],
+    "automatic": [
+     1,
+     0
+    ],
+    "automatically": [
+     2,
+     0
+    ],
+    "autonomou": [
+     1,
+     0
+    ],
+    "available": [
+     9,
+     0
+    ],
+    "average": [
+     6,
+     0
+    ],
+    "avoid": [
+     11,
+     0
+    ],
+    "avoiding": [
+     1,
+     0
+    ],
+    "backlink-count": [
+     1,
+     0
+    ],
+    "baeza-yate": [
+     3,
+     0
+    ],
+    "baiduspider": [
+     1,
+     0
+    ],
+    "bandwidth": [
+     2,
+     0
+    ],
+    "based": [
+     8,
+     0
+    ],
+    "basi": [
+     1,
+     0
+    ],
+    "becoming": [
+     1,
+     0
+    ],
+    "behavior": [
+     1,
+     0
+    ],
+    "belew": [
+     1,
+     0
+    ],
+    "benchmarking": [
+     1,
+     0
+    ],
+    "berg": [
+     1,
+     0
+    ],
+    "better": [
+     3,
+     0
+    ],
+    "bhowmick": [
+     1,
+     0
+    ],
+    "billion": [
+     1,
+     0
+    ],
+    "binary": [
+     1,
+     0
+    ],
+    "block": [
+     1,
+     0
+    ],
+    "blocking": [
+     1,
+     0
+    ],
+    "boldi": [
+     3,
+     0
+    ],
+    "boosting": [
+     1,
+     0
+    ],
+    "bot": [
+     2,
+     0
+    ],
+    "bought": [
+     1,
+     0
+    ],
+    "breadth-first": [
+     6,
+     0
+    ],
+    "brief": [
+     1,
+     0
+    ],
+    "brin": [
+     1,
+     0
+    ],
+    "brisbane": [
+     1,
+     0
+    ],
+    "broadly": [
+     1,
+     0
+    ],
+    "browse": [
+     2,
+     0
+    ],
+    "browser": [
+     3,
+     0
+    ],
+    "bruno": [
+     1,
+     0
+    ],
+    "budapest": [
+     1,
+     0
+    ],
+    "build": [
+     3,
+     0
+    ],
+    "building": [
+     2,
+     0
+    ],
+    "built": [
+     3,
+     0
+    ],
+    "business": [
+     2,
+     0
+    ],
+    "byron": [
+     1,
+     0
+    ],
+    "c++": [
+     2,
+     0
+    ],
+    "cairo": [
+     1,
+     0
+    ],
+    "calculation": [
+     1,
+     0
+    ],
+    "california": [
+     2,
+     0
+    ],
+    "call": [
+     2,
+     0
+    ],
+    "called": [
+     7,
+     0
+    ],
+    "canada": [
+     1,
+     0
+    ],
+    "cannot": [
+     1,
+     0
+    ],
+    "canonicalization": [
+     1,
+     0
+    ],
+    "capture": [
+     1,
+     0
+    ],
+    "carefully": [
+     1,
+     0
+    ],
+    "carlo": [
+     1,
+     0
+    ],
+    "carman": [
+     1,
+     0
+    ],
+    "carried": [
+     1,
+     0
+    ],
+    "case": [
+     7,
+     0
+    ],
+    "cash": [
+     2,
+     0
+    ],
+    "castillo": [
+     3,
+     0
+    ],
+    "categorie": [
+     1,
+     0
+    ],
+    "categorization": [
+     1,
+     0
+    ],
+    "cause": [
+     2,
+     0
+    ],
+    "causing": [
+     1,
+     0
+    ],
+    "central": [
+     2,
+     0
+    ],
+    "certain": [
+     1,
+     0
+    ],
+    "chakrabarti": [
+     2,
+     0
+    ],
+    "challenge": [
+     1,
+     0
+    ],
+    "challenging": [
+     1,
+     0
+    ],
+    "chang": [
+     1,
+     0
+    ],
+    "change": [
+     13,
+     0
+    ],
+    "changing": [
+     3,
+     0
+    ],
+    "character": [
+     1,
+     0
+    ],
+    "check": [
+     1,
+     0
+    ],
+    "checked": [
+     1,
+     0
+    ],
+    "chiba": [
+     1,
+     0
+    ],
+    "chile": [
+     2,
+     0
+    ],
+    "cho": [
+     13,
+     0
+    ],
+    "choice": [
+     1,
+     0
+    ],
+    "choose": [
+     2,
+     0
+    ],
+    "cite": [
+     2,
+     0
+    ],
+    "citeseerxbot": [
+     1,
+     0
+    ],
+    "civil": [
+     1,
+     0
+    ],
+    "cl": [
+     1,
+     0
+    ],
+    "claburn": [
+     1,
+     0
+    ],
+    "classic": [
+     1,
+     0
+    ],
+    "closer": [
+     1,
+     0
+    ],
+    "cobena": [
+     1,
+     0
+    ],
+    "code": [
+     1,
+     0
+    ],
+    "codenotti": [
+     1,
+     0
+    ],
+    "coetzee": [
+     1,
+     0
+    ],
+    "coffman": [
+     1,
+     0
+    ],
+    "collection": [
+     4,
+     0
+    ],
+    "column": [
+     2,
+     0
+    ],
+    "combination": [
+     3,
+     0
+    ],
+    "come": [
+     1,
+     0
+    ],
+    "coming": [
+     1,
+     0
+    ],
+    "command": [
+     1,
+     0
+    ],
+    "commercial": [
+     2,
+     1
+    ],
+    "communicating": [
+     1,
+     0
+    ],
+    "communitie": [
+     1,
+     0
+    ],
+    "community": [
+     2,
+     0
+    ],
+    "compare": [
+     1,
+     0
+    ],
+    "comparison": [
+     3,
+     0
+    ],
+    "complaint": [
+     1,
+     0
+    ],
+    "complete": [
+     2,
+     0
+    ],
+    "component": [
+     2,
+     0
+    ],
+    "computation": [
+     3,
+     0
+    ],
+    "computational": [
+     1,
+     0
+    ],
+    "computed": [
+     1,
+     0
+    ],
+    "computer": [
+     6,
+     0
+    ],
+    "computing": [
+     2,
+     0
+    ],
+    "concept": [
+     3,
+     0
+    ],
+    "concern": [
+     1,
+     0
+    ],
+    "concerned": [
+     2,
+     0
+    ],
+    "conclusion": [
+     1,
+     0
+    ],
+    "concurrency": [
+     1,
+     0
+    ],
+    "conducting": [
+     1,
+     0
+    ],
+    "conf": [
+     1,
+     0
+    ],
+    "conference": [
+     13,
+     0
+    ],
+    "confused": [
+     2,
+     0
+    ],
+    "connect": [
+     1,
+     0
+    ],
+    "connection": [
+     1,
+     0
+    ],
+    "connexion": [
+     1,
+     0
+    ],
+    "considerable": [
+     1,
+     0
+    ],
+    "consideration": [
+     1,
+     0
+    ],
+    "considered": [
+     1,
+     0
+    ],
+    "consistent": [
+     1,
+     0
+    ],
+    "contact": [
+     1,
+     0
+    ],
+    "contain": [
+     2,
+     0
+    ],
+    "contained": [
+     1,
+     0
+    ],
+    "content": [
+     12,
+     0
+    ],
+    "context": [
+     2,
+     0
+    ],
+    "continued": [
+     1,
+     0
+    ],
+    "continuity": [
+     1,
+     0
+    ],
+    "contracted": [
+     1,
+     0
+    ],
+    "conversion": [
+     1,
+     0
+    ],
+    "coordinate": [
+     1,
+     0
+    ],
+    "copie": [
+     2,
+     0
+    ],
+    "copy": [
+     4,
+     0
+    ],
+    "cost": [
+     3,
+     0
+    ],
+    "cost-benefit": [
+     1,
+     0
+    ],
+    "cothey": [
+     2,
+     0
+    ],
+    "count": [
+     1,
+     0
+    ],
+    "cover": [
+     1,
+     0
+    ],
+    "crash": [
+     1,
+     0
+    ],
+    "crawl": [
+     25,
+     0
+    ],
+    "crawl-delay": [
+     1,
+     0
+    ],
+    "crawled": [
+     4,
+     0
+    ],
+    "crawled-web": [
+     1,
+     0
+    ],
+    "crawler": [
+     143,
+     1
+    ],
+    "crawling": [
+     41,
+     1
+    ],
+    "create": [
+     2,
+     0
+    ],
+    "creation": [
+     1,
+     0
+    ],
+    "crippling": [
+     1,
+     0
+    ],
+    "cs": [
+     2,
+     0
+    ],
+    "cs1": [
+     2,
+     0
+    ],
+    "current": [
+     2,
+     0
+    ],
+    "customer": [
+     2,
+     0
+    ],
+    "customized": [
+     2,
+     0
+    ],
+    "dalla": [
+     1,
+     0
+    ],
+    "daneshpajouh": [
+     2,
+     0
+    ],
+    "data": [
+     14,
+     0
+    ],
+    "database": [
+     4,
+     0
+    ],
+    "davi": [
+     1,
+     0
+    ],
+    "day": [
+     1,
+     0
+    ],
+    "de": [
+     1,
+     0
+    ],
+    "december": [
+     8,
+     0
+    ],
+    "deciding": [
+     1,
+     0
+    ],
+    "deep": [
+     4,
+     1
+    ],
+    "default": [
+     1,
+     0
+    ],
+    "defined": [
+     2,
+     0
+    ],
+    "definition": [
+     1,
+     0
+    ],
+    "degree": [
+     1,
+     0
+    ],
+    "deleted": [
+     1,
+     0
+    ],
+    "deletion": [
+     1,
+     0
+    ],
+    "den": [
+     1,
+     0
+    ],
+    "deni": [
+     3,
+     0
+    ],
+    "department": [
+     2,
+     0
+    ],
+    "depend": [
+     2,
+     0
+    ],
+    "deployed": [
+     1,
+     0
+    ],
+    "depth": [
+     1,
+     0
+    ],
+    "depth-first": [
+     1,
+     0
+    ],
+    "described": [
+     1,
+     0
+    ],
+    "describing": [
+     1,
+     0
+    ],
+    "description": [
+     1,
+     0
+    ],
+    "design": [
+     3,
+     0
+    ],
+    "designed": [
+     4,
+     0
+    ],
+    "designing": [
+     1,
+     0
+    ],
+    "desirable": [
+     1,
+     0
+    ],
+    "detail": [
+     4,
+     0
+    ],
+    "detailed": [
+     1,
+     0
+    ],
+    "detect": [
+     1,
+     0
+    ],
+    "detecting": [
+     1,
+     0
+    ],
+    "determine": [
+     2,
+     0
+    ],
+    "difference": [
+     1,
+     0
+    ],
+    "different": [
+     6,
+     0
+    ],
+    "difficult": [
+     1,
+     0
+    ],
+    "difficulty": [
+     1,
+     0
+    ],
+    "digital": [
+     1,
+     0
+    ],
+    "diligenti": [
+     2,
+     0
+    ],
+    "dill": [
+     2,
+     0
+    ],
+    "directly": [
+     1,
+     0
+    ],
+    "disable": [
+     1,
+     0
+    ],
+    "discontinued": [
+     1,
+     0
+    ],
+    "discover": [
+     1,
+     0
+    ],
+    "discovered": [
+     1,
+     0
+    ],
+    "discovering": [
+     1,
+     0
+    ],
+    "discovery": [
+     1,
+     0
+    ],
+    "disrupt": [
+     1,
+     0
+    ],
+    "dissertation": [
+     3,
+     0
+    ],
+    "distributed": [
+     6,
+     0
+    ],
+    "distribution": [
+     4,
+     0
+    ],
+    "doctoral": [
+     1,
+     0
+    ],
+    "document": [
+     8,
+     0
+    ],
+    "dom": [
+     1,
+     0
+    ],
+    "domain": [
+     4,
+     0
+    ],
+    "dominant": [
+     1,
+     0
+    ],
+    "done": [
+     5,
+     0
+    ],
+    "dong": [
+     3,
+     0
+    ],
+    "dougla": [
+     1,
+     0
+    ],
+    "download": [
+     19,
+     0
+    ],
+    "downloaded": [
+     3,
+     0
+    ],
+    "downloading": [
+     4,
+     0
+    ],
+    "driving": [
+     1,
+     0
+    ],
+    "duckduckbot": [
+     1,
+     0
+    ],
+    "dynamic": [
+     2,
+     0
+    ],
+    "dynamically": [
+     1,
+     0
+    ],
+    "e-mail": [
+     1,
+     0
+    ],
+    "early": [
+     5,
+     0
+    ],
+    "easy": [
+     1,
+     0
+    ],
+    "ed": [
+     1,
+     0
+    ],
+    "eds": [
+     2,
+     0
+    ],
+    "edward": [
+     2,
+     0
+    ],
+    "ee-peng": [
+     1,
+     0
+    ],
+    "effective": [
+     5,
+     0
+    ],
+    "efficiencie": [
+     1,
+     0
+    ],
+    "efficiency": [
+     1,
+     0
+    ],
+    "efficient": [
+     1,
+     0
+    ],
+    "efficiently": [
+     1,
+     0
+    ],
+    "egypt": [
+     1,
+     0
+    ],
+    "either": [
+     1,
+     0
+    ],
+    "element": [
+     1,
+     0
+    ],
+    "elizabeth": [
+     1,
+     0
+    ],
+    "elsevier": [
+     1,
+     0
+    ],
+    "emerging": [
+     1,
+     0
+    ],
+    "encyclopedia": [
+     1,
+     0
+    ],
+    "end": [
+     1,
+     0
+    ],
+    "end-user": [
+     1,
+     0
+    ],
+    "endless": [
+     2,
+     0
+    ],
+    "engine": [
+     26,
+     0
+    ],
+    "engineering": [
+     4,
+     0
+    ],
+    "english": [
+     1,
+     0
+    ],
+    "entire": [
+     2,
+     0
+    ],
+    "equally": [
+     1,
+     0
+    ],
+    "equivalent": [
+     3,
+     0
+    ],
+    "especially": [
+     1,
+     0
+    ],
+    "essential": [
+     1,
+     0
+    ],
+    "establishing": [
+     1,
+     0
+    ],
+    "estimated": [
+     1,
+     0
+    ],
+    "estimating": [
+     1,
+     0
+    ],
+    "et": [
+     12,
+     0
+    ],
+    "etc": [
+     2,
+     0
+    ],
+    "ethical": [
+     1,
+     0
+    ],
+    "even": [
+     6,
+     0
+    ],
+    "evenly": [
+     1,
+     0
+    ],
+    "event": [
+     2,
+     0
+    ],
+    "every": [
+     1,
+     0
+    ],
+    "evidence": [
+     1,
+     0
+    ],
+    "evolution": [
+     2,
+     0
+    ],
+    "examine": [
+     2,
+     0
+    ],
+    "examining": [
+     1,
+     0
+    ],
+    "example": [
+     4,
+     0
+    ],
+    "excluding": [
+     1,
+     0
+    ],
+    "exist": [
+     2,
+     0
+    ],
+    "expect": [
+     1,
+     0
+    ],
+    "expected": [
+     1,
+     0
+    ],
+    "expense": [
+     1,
+     0
+    ],
+    "experience": [
+     4,
+     0
+    ],
+    "experiment": [
+     2,
+     0
+    ],
+    "explanation": [
+     1,
+     0
+    ],
+    "explicit": [
+     1,
+     0
+    ],
+    "explicitly": [
+     1,
+     0
+    ],
+    "exploration": [
+     1,
+     0
+    ],
+    "exponential": [
+     1,
+     0
+    ],
+    "export": [
+     1,
+     0
+    ],
+    "exposure": [
+     1,
+     0
+    ],
+    "expressed": [
+     1,
+     0
+    ],
+    "extensible": [
+     2,
+     0
+    ],
+    "extra": [
+     1,
+     0
+    ],
+    "extract": [
+     2,
+     0
+    ],
+    "extracted": [
+     1,
+     0
+    ],
+    "extraction": [
+     1,
+     0
+    ],
+    "extremely": [
+     1,
+     0
+    ],
+    "facultie": [
+     1,
+     0
+    ],
+    "fair": [
+     1,
+     0
+    ],
+    "fairly": [
+     1,
+     0
+    ],
+    "farookh": [
+     2,
+     0
+    ],
+    "fast": [
+     1,
+     0
+    ],
+    "faster": [
+     1,
+     0
+    ],
+    "feature": [
+     1,
+     0
+    ],
+    "february": [
+     2,
+     0
+    ],
+    "fern\u00e1ndez": [
+     1,
+     0
+    ],
+    "fetched": [
+     1,
+     0
+    ],
+    "field": [
+     4,
+     0
+    ],
+    "file": [
+     6,
+     0
+    ],
+    "filippo": [
+     1,
+     0
+    ],
+    "filter": [
+     2,
+     0
+    ],
+    "find": [
+     2,
+     0
+    ],
+    "finding": [
+     1,
+     0
+    ],
+    "finished": [
+     1,
+     0
+    ],
+    "first": [
+     10,
+     0
+    ],
+    "fisher": [
+     1,
+     0
+    ],
+    "fit": [
+     1,
+     0
+    ],
+    "fixed": [
+     2,
+     0
+    ],
+    "focused": [
+     12,
+     1
+    ],
+    "follow": [
+     3,
+     0
+    ],
+    "followed": [
+     3,
+     1
+    ],
+    "following": [
+     2,
+     0
+    ],
+    "forbidden": [
+     1,
+     0
+    ],
+    "form": [
+     5,
+     0
+    ],
+    "format": [
+     4,
+     0
+    ],
+    "formula": [
+     1,
+     0
+    ],
+    "found": [
+     7,
+     0
+    ],
+    "four": [
+     1,
+     0
+    ],
+    "fraction": [
+     8,
+     0
+    ],
+    "frame": [
+     1,
+     0
+    ],
+    "framework": [
+     1,
+     0
+    ],
+    "fraud": [
+     1,
+     0
+    ],
+    "free": [
+     5,
+     0
+    ],
+    "free-access": [
+     1,
+     0
+    ],
+    "frequencie": [
+     1,
+     0
+    ],
+    "frequency": [
+     5,
+     0
+    ],
+    "frequently": [
+     4,
+     0
+    ],
+    "freshness": [
+     12,
+     0
+    ],
+    "frontier": [
+     2,
+     0
+    ],
+    "ftp": [
+     1,
+     0
+    ],
+    "full-text": [
+     2,
+     0
+    ],
+    "funchal": [
+     1,
+     0
+    ],
+    "function": [
+     3,
+     0
+    ],
+    "future": [
+     1,
+     0
+    ],
+    "gallery": [
+     1,
+     0
+    ],
+    "garcia-molina": [
+     7,
+     0
+    ],
+    "gather": [
+     1,
+     0
+    ],
+    "gautam": [
+     1,
+     0
+    ],
+    "general": [
+     6,
+     0
+    ],
+    "general-purpose": [
+     1,
+     0
+    ],
+    "generate": [
+     1,
+     0
+    ],
+    "generated": [
+     1,
+     0
+    ],
+    "generation": [
+     1,
+     0
+    ],
+    "geneva": [
+     1,
+     0
+    ],
+    "get": [
+     3,
+     0
+    ],
+    "ghodsi": [
+     1,
+     0
+    ],
+    "gile": [
+     6,
+     0
+    ],
+    "given": [
+     14,
+     0
+    ],
+    "goal": [
+     1,
+     0
+    ],
+    "goe": [
+     1,
+     0
+    ],
+    "good": [
+     6,
+     0
+    ],
+    "google": [
+     5,
+     0
+    ],
+    "gori": [
+     1,
+     0
+    ],
+    "government": [
+     2,
+     0
+    ],
+    "gpl": [
+     5,
+     0
+    ],
+    "gptbot": [
+     1,
+     0
+    ],
+    "gr": [
+     1,
+     0
+    ],
+    "graduate": [
+     1,
+     0
+    ],
+    "graph": [
+     3,
+     0
+    ],
+    "greater": [
+     1,
+     0
+    ],
+    "gregory": [
+     1,
+     0
+    ],
+    "growth": [
+     1,
+     0
+    ],
+    "guide": [
+     1,
+     0
+    ],
+    "gull": [
+     1,
+     0
+    ],
+    "hacking": [
+     1,
+     0
+    ],
+    "hai": [
+     2,
+     0
+    ],
+    "half": [
+     1,
+     0
+    ],
+    "hamster": [
+     3,
+     0
+    ],
+    "handle": [
+     1,
+     0
+    ],
+    "happened": [
+     1,
+     0
+    ],
+    "hard": [
+     1,
+     0
+    ],
+    "harrison": [
+     1,
+     0
+    ],
+    "harvesting": [
+     1,
+     0
+    ],
+    "head": [
+     2,
+     0
+    ],
+    "hector": [
+     3,
+     0
+    ],
+    "herbert": [
+     1,
+     0
+    ],
+    "heydon": [
+     1,
+     0
+    ],
+    "hidden": [
+     1,
+     0
+    ],
+    "hide": [
+     2,
+     0
+    ],
+    "high": [
+     9,
+     0
+    ],
+    "high-level": [
+     1,
+     0
+    ],
+    "high-performance": [
+     1,
+     0
+    ],
+    "higher": [
+     1,
+     0
+    ],
+    "highlighting": [
+     1,
+     0
+    ],
+    "highly": [
+     4,
+     0
+    ],
+    "historical": [
+     1,
+     1
+    ],
+    "home": [
+     1,
+     0
+    ],
+    "homogeneou": [
+     1,
+     0
+    ],
+    "hong": [
+     1,
+     0
+    ],
+    "host": [
+     2,
+     0
+    ],
+    "however": [
+     3,
+     0
+    ],
+    "href": [
+     1,
+     0
+    ],
+    "htm": [
+     1,
+     0
+    ],
+    "html": [
+     4,
+     0
+    ],
+    "http": [
+     3,
+     0
+    ],
+    "human": [
+     1,
+     0
+    ],
+    "hundred": [
+     1,
+     0
+    ],
+    "hungary": [
+     1,
+     0
+    ],
+    "hussain": [
+     2,
+     0
+    ],
+    "hyperlink": [
+     1,
+     0
+    ],
+    "hypertext": [
+     1,
+     0
+    ],
+    "iccsa": [
+     1,
+     0
+    ],
+    "icde": [
+     1,
+     0
+    ],
+    "icml97": [
+     1,
+     0
+    ],
+    "icwe": [
+     1,
+     0
+    ],
+    "identification": [
+     2,
+     1
+    ],
+    "identifie": [
+     1,
+     0
+    ],
+    "identified": [
+     1,
+     0
+    ],
+    "identify": [
+     4,
+     0
+    ],
+    "identifying": [
+     2,
+     0
+    ],
+    "identity": [
+     1,
+     0
+    ],
+    "ieee": [
+     2,
+     0
+    ],
+    "ignoring": [
+     1,
+     0
+    ],
+    "image": [
+     1,
+     0
+    ],
+    "impact": [
+     1,
+     0
+    ],
+    "implie": [
+     1,
+     0
+    ],
+    "imply": [
+     1,
+     0
+    ],
+    "import": [
+     1,
+     0
+    ],
+    "importance": [
+     4,
+     0
+    ],
+    "important": [
+     3,
+     0
+    ],
+    "improve": [
+     2,
+     0
+    ],
+    "in-house": [
+     1,
+     1
+    ],
+    "in-link": [
+     1,
+     0
+    ],
+    "inbound": [
+     1,
+     0
+    ],
+    "inc": [
+     1,
+     0
+    ],
+    "include": [
+     6,
+     0
+    ],
+    "included": [
+     2,
+     0
+    ],
+    "including": [
+     3,
+     0
+    ],
+    "increase": [
+     2,
+     0
+    ],
+    "incremental": [
+     1,
+     0
+    ],
+    "index": [
+     7,
+     0
+    ],
+    "indexable": [
+     2,
+     0
+    ],
+    "indexe": [
+     1,
+     0
+    ],
+    "indexed": [
+     4,
+     0
+    ],
+    "indexer": [
+     2,
+     0
+    ],
+    "indexing": [
+     5,
+     0
+    ],
+    "indicate": [
+     4,
+     0
+    ],
+    "indice": [
+     1,
+     0
+    ],
+    "individual": [
+     1,
+     0
+    ],
+    "industrial": [
+     1,
+     0
+    ],
+    "infer": [
+     1,
+     0
+    ],
+    "infinite": [
+     3,
+     0
+    ],
+    "information": [
+     13,
+     0
+    ],
+    "initial": [
+     1,
+     0
+    ],
+    "input": [
+     1,
+     0
+    ],
+    "inside": [
+     1,
+     0
+    ],
+    "instead": [
+     1,
+     0
+    ],
+    "institute": [
+     1,
+     0
+    ],
+    "instruct": [
+     1,
+     0
+    ],
+    "integrated": [
+     1,
+     0
+    ],
+    "intend": [
+     2,
+     0
+    ],
+    "intended": [
+     1,
+     0
+    ],
+    "intention": [
+     1,
+     0
+    ],
+    "interest": [
+     1,
+     0
+    ],
+    "interested": [
+     2,
+     0
+    ],
+    "international": [
+     10,
+     0
+    ],
+    "internet": [
+     3,
+     0
+    ],
+    "interval": [
+     6,
+     0
+    ],
+    "intl": [
+     1,
+     0
+    ],
+    "introduced": [
+     3,
+     0
+    ],
+    "intuitively": [
+     1,
+     0
+    ],
+    "investment": [
+     1,
+     0
+    ],
+    "investor": [
+     1,
+     0
+    ],
+    "involve": [
+     2,
+     0
+    ],
+    "ios": [
+     1,
+     0
+    ],
+    "ipeiroti": [
+     1,
+     0
+    ],
+    "isbn": [
+     1,
+     0
+    ],
+    "isdn": [
+     1,
+     0
+    ],
+    "isolated": [
+     1,
+     0
+    ],
+    "ita": [
+     2,
+     0
+    ],
+    "iteration": [
+     1,
+     0
+    ],
+    "janet": [
+     2,
+     0
+    ],
+    "january": [
+     3,
+     0
+    ],
+    "japan": [
+     1,
+     0
+    ],
+    "java": [
+     1,
+     0
+    ],
+    "jian": [
+     2,
+     0
+    ],
+    "jordan": [
+     1,
+     0
+    ],
+    "jose": [
+     2,
+     0
+    ],
+    "journal": [
+     7,
+     0
+    ],
+    "jr": [
+     1,
+     0
+    ],
+    "jsp": [
+     1,
+     0
+    ],
+    "jspx": [
+     1,
+     0
+    ],
+    "juan": [
+     1,
+     0
+    ],
+    "julien": [
+     1,
+     0
+    ],
+    "july": [
+     4,
+     0
+    ],
+    "june": [
+     3,
+     0
+    ],
+    "junghoo": [
+     6,
+     0
+    ],
+    "kaufmann": [
+     1,
+     0
+    ],
+    "keen": [
+     1,
+     0
+    ],
+    "keep": [
+     2,
+     0
+    ],
+    "keeping": [
+     3,
+     0
+    ],
+    "kept": [
+     2,
+     0
+    ],
+    "khabsa": [
+     1,
+     0
+    ],
+    "khadeer": [
+     2,
+     0
+    ],
+    "kind": [
+     1,
+     0
+    ],
+    "know": [
+     1,
+     0
+    ],
+    "knowing": [
+     1,
+     0
+    ],
+    "knowledge": [
+     1,
+     0
+    ],
+    "known": [
+     5,
+     0
+    ],
+    "kobayashi": [
+     1,
+     0
+    ],
+    "kong": [
+     1,
+     0
+    ],
+    "koster": [
+     4,
+     0
+    ],
+    "kumar": [
+     1,
+     0
+    ],
+    "lab": [
+     2,
+     0
+    ],
+    "lack": [
+     1,
+     0
+    ],
+    "language": [
+     1,
+     0
+    ],
+    "large": [
+     6,
+     0
+    ],
+    "large-scale": [
+     1,
+     0
+    ],
+    "larger": [
+     1,
+     0
+    ],
+    "last": [
+     1,
+     0
+    ],
+    "late-1990": [
+     1,
+     0
+    ],
+    "latency": [
+     1,
+     0
+    ],
+    "latest": [
+     1,
+     0
+    ],
+    "latter": [
+     1,
+     0
+    ],
+    "lawrence": [
+     5,
+     0
+    ],
+    "lead": [
+     1,
+     0
+    ],
+    "learning": [
+     1,
+     0
+    ],
+    "lecture": [
+     2,
+     0
+    ],
+    "lee": [
+     5,
+     0
+    ],
+    "length": [
+     1,
+     0
+    ],
+    "less": [
+     4,
+     0
+    ],
+    "level": [
+     1,
+     0
+    ],
+    "levene": [
+     1,
+     0
+    ],
+    "librarie": [
+     1,
+     0
+    ],
+    "license": [
+     1,
+     0
+    ],
+    "licensed": [
+     5,
+     0
+    ],
+    "lie": [
+     1,
+     0
+    ],
+    "like": [
+     2,
+     0
+    ],
+    "lim": [
+     1,
+     0
+    ],
+    "limit": [
+     1,
+     0
+    ],
+    "limited": [
+     1,
+     0
+    ],
+    "line": [
+     1,
+     0
+    ],
+    "link": [
+     12,
+     1
+    ],
+    "linked": [
+     1,
+     0
+    ],
+    "list": [
+     6,
+     1
+    ],
+    "liu": [
+     2,
+     0
+    ],
+    "live": [
+     1,
+     0
+    ],
+    "llama.org": [
+     1,
+     0
+    ],
+    "load": [
+     1,
+     0
+    ],
+    "local": [
+     3,
+     0
+    ],
+    "log": [
+     3,
+     0
+    ],
+    "login": [
+     1,
+     0
+    ],
+    "long": [
+     1,
+     0
+    ],
+    "low": [
+     2,
+     0
+    ],
+    "low-latency": [
+     1,
+     0
+    ],
+    "lowercase": [
+     1,
+     0
+    ],
+    "lu": [
+     1,
+     0
+    ],
+    "machine": [
+     1,
+     0
+    ],
+    "made": [
+     2,
+     0
+    ],
+    "madian": [
+     1,
+     0
+    ],
+    "main": [
+     6,
+     0
+    ],
+    "maint": [
+     2,
+     0
+    ],
+    "maintained": [
+     1,
+     0
+    ],
+    "major": [
+     1,
+     0
+    ],
+    "majority": [
+     1,
+     0
+    ],
+    "make": [
+     3,
+     0
+    ],
+    "making": [
+     1,
+     0
+    ],
+    "maliciou": [
+     1,
+     0
+    ],
+    "manageability": [
+     1,
+     0
+    ],
+    "management": [
+     3,
+     0
+    ],
+    "mani": [
+     1,
+     0
+    ],
+    "manner": [
+     1,
+     0
+    ],
+    "many": [
+     8,
+     0
+    ],
+    "map": [
+     1,
+     0
+    ],
+    "marc": [
+     1,
+     0
+    ],
+    "march": [
+     15,
+     0
+    ],
+    "marin": [
+     1,
+     0
+    ],
+    "mark": [
+     1,
+     0
+    ],
+    "martin": [
+     1,
+     0
+    ],
+    "masan\u00e8": [
+     1,
+     0
+    ],
+    "mask": [
+     1,
+     0
+    ],
+    "massimo": [
+     2,
+     0
+    ],
+    "massive": [
+     1,
+     0
+    ],
+    "massively": [
+     1,
+     0
+    ],
+    "maximize": [
+     1,
+     0
+    ],
+    "may": [
+     24,
+     0
+    ],
+    "mccurley": [
+     2,
+     0
+    ],
+    "mcfarland": [
+     1,
+     0
+    ],
+    "mean": [
+     1,
+     0
+    ],
+    "measure": [
+     4,
+     0
+    ],
+    "menczer": [
+     3,
+     0
+    ],
+    "mercator": [
+     1,
+     0
+    ],
+    "mercatorweb": [
+     1,
+     0
+    ],
+    "metadata": [
+     1,
+     0
+    ],
+    "method": [
+     5,
+     0
+    ],
+    "metric": [
+     2,
+     0
+    ],
+    "michael": [
+     1,
+     0
+    ],
+    "microsoft": [
+     1,
+     0
+    ],
+    "middleware": [
+     1,
+     0
+    ],
+    "might": [
+     1,
+     0
+    ],
+    "mihai": [
+     1,
+     0
+    ],
+    "million": [
+     6,
+     0
+    ],
+    "mime": [
+     1,
+     0
+    ],
+    "minimize": [
+     2,
+     0
+    ],
+    "minimizing": [
+     1,
+     0
+    ],
+    "minor": [
+     1,
+     0
+    ],
+    "minute": [
+     1,
+     0
+    ],
+    "mirror": [
+     2,
+     0
+    ],
+    "mitra": [
+     2,
+     0
+    ],
+    "mod_oai": [
+     1,
+     0
+    ],
+    "model": [
+     4,
+     0
+    ],
+    "modeled": [
+     1,
+     0
+    ],
+    "modern": [
+     1,
+     0
+    ],
+    "modification": [
+     1,
+     0
+    ],
+    "modifying": [
+     1,
+     0
+    ],
+    "modular": [
+     1,
+     0
+    ],
+    "module": [
+     1,
+     0
+    ],
+    "mohammad": [
+     1,
+     0
+    ],
+    "mohammadi": [
+     1,
+     0
+    ],
+    "mojtaba": [
+     1,
+     0
+    ],
+    "monkey": [
+     2,
+     0
+    ],
+    "monotonically": [
+     1,
+     0
+    ],
+    "month": [
+     2,
+     0
+    ],
+    "morgan": [
+     1,
+     0
+    ],
+    "most-used": [
+     1,
+     0
+    ],
+    "mostly": [
+     1,
+     0
+    ],
+    "move": [
+     2,
+     0
+    ],
+    "much": [
+     1,
+     0
+    ],
+    "multi": [
+     1,
+     0
+    ],
+    "multiple": [
+     6,
+     0
+    ],
+    "multiple-queue": [
+     1,
+     0
+    ],
+    "multiplie": [
+     1,
+     0
+    ],
+    "must": [
+     6,
+     0
+    ],
+    "najork": [
+     1,
+     0
+    ],
+    "name": [
+     4,
+     0
+    ],
+    "nasiri": [
+     1,
+     0
+    ],
+    "nathan": [
+     1,
+     0
+    ],
+    "nature": [
+     3,
+     0
+    ],
+    "navigated": [
+     1,
+     0
+    ],
+    "need": [
+     2,
+     0
+    ],
+    "needed": [
+     3,
+     0
+    ],
+    "needlebase": [
+     1,
+     0
+    ],
+    "neither": [
+     2,
+     0
+    ],
+    "nelson": [
+     1,
+     0
+    ],
+    "network": [
+     6,
+     0
+    ],
+    "new": [
+     5,
+     0
+    ],
+    "next": [
+     2,
+     0
+    ],
+    "nomenclature": [
+     1,
+     1
+    ],
+    "non-empty": [
+     1,
+     0
+    ],
+    "norconex": [
+     1,
+     0
+    ],
+    "normalization": [
+     3,
+     1
+    ],
+    "norton": [
+     1,
+     0
+    ],
+    "notably": [
+     1,
+     0
+    ],
+    "note": [
+     3,
+     0
+    ],
+    "noted": [
+     6,
+     0
+    ],
+    "noticing": [
+     1,
+     0
+    ],
+    "november": [
+     3,
+     0
+    ],
+    "ntoula": [
+     1,
+     0
+    ],
+    "number": [
+     11,
+     0
+    ],
+    "numerically": [
+     1,
+     0
+    ],
+    "numerou": [
+     3,
+     0
+    ],
+    "objective": [
+     3,
+     0
+    ],
+    "obsolescence": [
+     1,
+     0
+    ],
+    "obtained": [
+     2,
+     0
+    ],
+    "october": [
+     6,
+     0
+    ],
+    "off-line": [
+     1,
+     0
+    ],
+    "offer": [
+     1,
+     0
+    ],
+    "often": [
+     6,
+     0
+    ],
+    "old": [
+     1,
+     0
+    ],
+    "omniscient": [
+     2,
+     0
+    ],
+    "on-line": [
+     1,
+     0
+    ],
+    "one": [
+     7,
+     0
+    ],
+    "online": [
+     1,
+     0
+    ],
+    "ontological": [
+     2,
+     0
+    ],
+    "ontologie": [
+     1,
+     0
+    ],
+    "ontology-learning-based": [
+     1,
+     0
+    ],
+    "open": [
+     2,
+     0
+    ],
+    "open-source": [
+     2,
+     1
+    ],
+    "openai": [
+     1,
+     0
+    ],
+    "operate": [
+     1,
+     0
+    ],
+    "operated": [
+     2,
+     0
+    ],
+    "operation": [
+     1,
+     0
+    ],
+    "opic": [
+     3,
+     0
+    ],
+    "opic-driven": [
+     1,
+     0
+    ],
+    "opportunistic": [
+     1,
+     0
+    ],
+    "optimal": [
+     5,
+     0
+    ],
+    "optimized": [
+     1,
+     0
+    ],
+    "optimizing": [
+     1,
+     0
+    ],
+    "option": [
+     2,
+     0
+    ],
+    "order": [
+     8,
+     0
+    ],
+    "ordering": [
+     3,
+     0
+    ],
+    "original": [
+     1,
+     0
+    ],
+    "originate": [
+     1,
+     0
+    ],
+    "other": [
+     1,
+     0
+    ],
+    "ottawa": [
+     1,
+     0
+    ],
+    "outcome": [
+     1,
+     0
+    ],
+    "outdated": [
+     4,
+     0
+    ],
+    "outperform": [
+     1,
+     0
+    ],
+    "outstanding": [
+     1,
+     0
+    ],
+    "overall": [
+     2,
+     0
+    ],
+    "overhead": [
+     2,
+     0
+    ],
+    "overload": [
+     2,
+     0
+    ],
+    "overloading": [
+     3,
+     0
+    ],
+    "overview": [
+     1,
+     1
+    ],
+    "owner": [
+     6,
+     0
+    ],
+    "pablo": [
+     1,
+     0
+    ],
+    "padmini": [
+     1,
+     0
+    ],
+    "page": [
+     97,
+     0
+    ],
+    "page.html": [
+     1,
+     0
+    ],
+    "pagerank": [
+     8,
+     0
+    ],
+    "pant": [
+     1,
+     0
+    ],
+    "paolo": [
+     2,
+     0
+    ],
+    "paper": [
+     4,
+     0
+    ],
+    "parallel": [
+     1,
+     0
+    ],
+    "parallelism": [
+     1,
+     0
+    ],
+    "parallelization": [
+     3,
+     1
+    ],
+    "parameter": [
+     4,
+     0
+    ],
+    "parse": [
+     1,
+     0
+    ],
+    "parsing": [
+     2,
+     0
+    ],
+    "part": [
+     6,
+     0
+    ],
+    "partial": [
+     5,
+     0
+    ],
+    "particular": [
+     3,
+     0
+    ],
+    "particularly": [
+     1,
+     0
+    ],
+    "passed": [
+     1,
+     0
+    ],
+    "path": [
+     2,
+     0
+    ],
+    "path-ascending": [
+     3,
+     1
+    ],
+    "pattern": [
+     1,
+     0
+    ],
+    "paywalled": [
+     1,
+     0
+    ],
+    "pdf": [
+     15,
+     0
+    ],
+    "pedro": [
+     1,
+     0
+    ],
+    "peer-to-peer": [
+     1,
+     0
+    ],
+    "penalize": [
+     1,
+     0
+    ],
+    "people": [
+     1,
+     0
+    ],
+    "per": [
+     2,
+     0
+    ],
+    "per-site": [
+     1,
+     0
+    ],
+    "perfect": [
+     1,
+     0
+    ],
+    "perform": [
+     1,
+     0
+    ],
+    "performance": [
+     3,
+     0
+    ],
+    "performed": [
+     3,
+     0
+    ],
+    "performing": [
+     2,
+     0
+    ],
+    "period": [
+     3,
+     0
+    ],
+    "periodic": [
+     1,
+     0
+    ],
+    "periodical": [
+     1,
+     0
+    ],
+    "personal": [
+     2,
+     0
+    ],
+    "phd": [
+     3,
+     0
+    ],
+    "phone": [
+     1,
+     0
+    ],
+    "photo": [
+     1,
+     0
+    ],
+    "php": [
+     1,
+     0
+    ],
+    "piece": [
+     1,
+     0
+    ],
+    "pinkerton": [
+     2,
+     0
+    ],
+    "place": [
+     1,
+     0
+    ],
+    "plain": [
+     1,
+     0
+    ],
+    "point": [
+     4,
+     0
+    ],
+    "policie": [
+     6,
+     0
+    ],
+    "policy": [
+     24,
+     1
+    ],
+    "polite": [
+     1,
+     0
+    ],
+    "politeness": [
+     3,
+     1
+    ],
+    "polling": [
+     2,
+     0
+    ],
+    "poor": [
+     1,
+     0
+    ],
+    "poorly": [
+     1,
+     0
+    ],
+    "popularity": [
+     1,
+     0
+    ],
+    "portion": [
+     2,
+     0
+    ],
+    "portugal": [
+     1,
+     0
+    ],
+    "possible": [
+     8,
+     0
+    ],
+    "post": [
+     1,
+     0
+    ],
+    "poster": [
+     1,
+     0
+    ],
+    "potentially": [
+     1,
+     0
+    ],
+    "power-law": [
+     1,
+     0
+    ],
+    "pp": [
+     8,
+     0
+    ],
+    "practical": [
+     1,
+     0
+    ],
+    "practice": [
+     2,
+     0
+    ],
+    "pradeep": [
+     2,
+     0
+    ],
+    "prasenjit": [
+     2,
+     0
+    ],
+    "preda": [
+     1,
+     0
+    ],
+    "predict": [
+     1,
+     0
+    ],
+    "predictor": [
+     1,
+     0
+    ],
+    "prefer": [
+     1,
+     0
+    ],
+    "presence": [
+     1,
+     0
+    ],
+    "present": [
+     1,
+     0
+    ],
+    "preserved": [
+     1,
+     0
+    ],
+    "press": [
+     5,
+     0
+    ],
+    "prevent": [
+     2,
+     0
+    ],
+    "previou": [
+     3,
+     0
+    ],
+    "previously": [
+     2,
+     0
+    ],
+    "price": [
+     2,
+     0
+    ],
+    "principle": [
+     1,
+     0
+    ],
+    "print": [
+     1,
+     0
+    ],
+    "prioritize": [
+     1,
+     0
+    ],
+    "prioritizing": [
+     1,
+     0
+    ],
+    "private": [
+     1,
+     0
+    ],
+    "problem": [
+     5,
+     0
+    ],
+    "proc": [
+     1,
+     0
+    ],
+    "proceeding": [
+     12,
+     0
+    ],
+    "process": [
+     7,
+     0
+    ],
+    "processe": [
+     3,
+     0
+    ],
+    "processing": [
+     1,
+     0
+    ],
+    "produced": [
+     1,
+     0
+    ],
+    "product": [
+     2,
+     0
+    ],
+    "program": [
+     2,
+     0
+    ],
+    "programmatic": [
+     2,
+     1
+    ],
+    "programming": [
+     2,
+     0
+    ],
+    "progressive": [
+     1,
+     0
+    ],
+    "project": [
+     2,
+     0
+    ],
+    "proportional": [
+     6,
+     0
+    ],
+    "propose": [
+     2,
+     0
+    ],
+    "proposed": [
+     2,
+     0
+    ],
+    "protocol": [
+     3,
+     0
+    ],
+    "proved": [
+     1,
+     0
+    ],
+    "provide": [
+     2,
+     0
+    ],
+    "provided": [
+     1,
+     0
+    ],
+    "providing": [
+     1,
+     0
+    ],
+    "public": [
+     1,
+     0
+    ],
+    "publication": [
+     1,
+     0
+    ],
+    "publicly": [
+     3,
+     0
+    ],
+    "published": [
+     4,
+     0
+    ],
+    "publishing": [
+     1,
+     0
+    ],
+    "purpose": [
+     3,
+     0
+    ],
+    "python": [
+     1,
+     0
+    ],
+    "quality": [
+     4,
+     0
+    ],
+    "querie": [
+     1,
+     0
+    ],
+    "query": [
+     5,
+     0
+    ],
+    "queue": [
+     3,
+     0
+    ],
+    "quicker": [
+     1,
+     0
+    ],
+    "quickly": [
+     2,
+     0
+    ],
+    "quinn": [
+     1,
+     0
+    ],
+    "r.k": [
+     1,
+     0
+    ],
+    "rajagopalan": [
+     1,
+     0
+    ],
+    "ram\u00edrez": [
+     1,
+     0
+    ],
+    "random": [
+     4,
+     0
+    ],
+    "ranking": [
+     2,
+     0
+    ],
+    "rapidly": [
+     2,
+     0
+    ],
+    "rate": [
+     5,
+     0
+    ],
+    "re-visit": [
+     3,
+     1
+    ],
+    "re-visiting": [
+     5,
+     0
+    ],
+    "read": [
+     1,
+     0
+    ],
+    "reading": [
+     1,
+     1
+    ],
+    "real": [
+     2,
+     0
+    ],
+    "real-time": [
+     1,
+     0
+    ],
+    "realistic": [
+     1,
+     0
+    ],
+    "reasonable": [
+     1,
+     0
+    ],
+    "reasoning": [
+     1,
+     0
+    ],
+    "received": [
+     1,
+     0
+    ],
+    "recently": [
+     1,
+     0
+    ],
+    "recognize": [
+     1,
+     0
+    ],
+    "recommendation": [
+     1,
+     0
+    ],
+    "redirect": [
+     2,
+     0
+    ],
+    "reduce": [
+     1,
+     0
+    ],
+    "refer": [
+     1,
+     0
+    ],
+    "reference": [
+     2,
+     1
+    ],
+    "refresh": [
+     1,
+     0
+    ],
+    "regard": [
+     1,
+     0
+    ],
+    "regardless": [
+     2,
+     0
+    ],
+    "regular": [
+     2,
+     0
+    ],
+    "related": [
+     1,
+     0
+    ],
+    "relatively": [
+     1,
+     0
+    ],
+    "release": [
+     1,
+     0
+    ],
+    "released": [
+     4,
+     0
+    ],
+    "relevant": [
+     3,
+     0
+    ],
+    "relie": [
+     2,
+     0
+    ],
+    "remain": [
+     1,
+     0
+    ],
+    "removal": [
+     1,
+     0
+    ],
+    "remove": [
+     1,
+     0
+    ],
+    "repeated": [
+     2,
+     0
+    ],
+    "repeatedly": [
+     1,
+     0
+    ],
+    "replaced": [
+     1,
+     0
+    ],
+    "repositorie": [
+     1,
+     0
+    ],
+    "repository": [
+     3,
+     0
+    ],
+    "represent": [
+     1,
+     0
+    ],
+    "reproducing": [
+     1,
+     0
+    ],
+    "request": [
+     10,
+     0
+    ],
+    "requesting": [
+     2,
+     0
+    ],
+    "require": [
+     5,
+     0
+    ],
+    "required": [
+     1,
+     0
+    ],
+    "requirement": [
+     1,
+     0
+    ],
+    "research": [
+     2,
+     0
+    ],
+    "resource": [
+     18,
+     0
+    ],
+    "respond": [
+     1,
+     0
+    ],
+    "restricted": [
+     2,
+     0
+    ],
+    "restricting": [
+     1,
+     1
+    ],
+    "result": [
+     5,
+     0
+    ],
+    "resulting": [
+     1,
+     0
+    ],
+    "retrieval": [
+     1,
+     0
+    ],
+    "retrieve": [
+     2,
+     0
+    ],
+    "retrieved": [
+     22,
+     0
+    ],
+    "retrieving": [
+     1,
+     0
+    ],
+    "return": [
+     2,
+     0
+    ],
+    "revealing": [
+     1,
+     0
+    ],
+    "richard": [
+     1,
+     0
+    ],
+    "richness": [
+     1,
+     0
+    ],
+    "robot": [
+     2,
+     0
+    ],
+    "robots.txt": [
+     2,
+     0
+    ],
+    "robustness": [
+     1,
+     0
+    ],
+    "rodriguez": [
+     1,
+     0
+    ],
+    "router": [
+     1,
+     0
+    ],
+    "row": [
+     2,
+     0
+    ],
+    "rule": [
+     1,
+     0
+    ],
+    "run": [
+     1,
+     0
+    ],
+    "running": [
+     1,
+     0
+    ],
+    "safeguard": [
+     1,
+     0
+    ],
+    "sample": [
+     1,
+     0
+    ],
+    "san": [
+     2,
+     0
+    ],
+    "santiago": [
+     1,
+     0
+    ],
+    "santini": [
+     2,
+     0
+    ],
+    "save": [
+     1,
+     0
+    ],
+    "scalability": [
+     1,
+     0
+    ],
+    "scalable": [
+     3,
+     0
+    ],
+    "scenario": [
+     1,
+     0
+    ],
+    "scheduling": [
+     3,
+     0
+    ],
+    "sci": [
+     1,
+     0
+    ],
+    "science": [
+     10,
+     0
+    ],
+    "scott": [
+     1,
+     0
+    ],
+    "scrape": [
+     1,
+     0
+    ],
+    "scraper": [
+     2,
+     0
+    ],
+    "scraping": [
+     1,
+     0
+    ],
+    "scripted": [
+     1,
+     0
+    ],
+    "scutter": [
+     1,
+     0
+    ],
+    "search": [
+     27,
+     0
+    ],
+    "searched": [
+     2,
+     0
+    ],
+    "searcher": [
+     1,
+     0
+    ],
+    "searching": [
+     1,
+     0
+    ],
+    "sebastiano": [
+     2,
+     0
+    ],
+    "second": [
+     11,
+     0
+    ],
+    "secret": [
+     1,
+     0
+    ],
+    "section": [
+     1,
+     0
+    ],
+    "security": [
+     1,
+     1
+    ],
+    "see": [
+     4,
+     1
+    ],
+    "seed": [
+     7,
+     0
+    ],
+    "seek": [
+     1,
+     0
+    ],
+    "seen": [
+     2,
+     0
+    ],
+    "segment": [
+     1,
+     0
+    ],
+    "selection": [
+     6,
+     1
+    ],
+    "semantic": [
+     2,
+     1
+    ],
+    "semi-structured": [
+     1,
+     0
+    ],
+    "send": [
+     1,
+     0
+    ],
+    "september": [
+     4,
+     0
+    ],
+    "serge": [
+     1,
+     0
+    ],
+    "sergey": [
+     1,
+     0
+    ],
+    "served": [
+     1,
+     0
+    ],
+    "server": [
+     21,
+     0
+    ],
+    "server-side": [
+     1,
+     0
+    ],
+    "set": [
+     5,
+     0
+    ],
+    "seventh": [
+     1,
+     0
+    ],
+    "several": [
+     4,
+     0
+    ],
+    "shervin": [
+     1,
+     0
+    ],
+    "shestakov": [
+     3,
+     0
+    ],
+    "shkapenyuk": [
+     2,
+     0
+    ],
+    "short": [
+     1,
+     0
+    ],
+    "shortened": [
+     1,
+     0
+    ],
+    "shorter": [
+     1,
+     0
+    ],
+    "show": [
+     3,
+     0
+    ],
+    "showed": [
+     3,
+     0
+    ],
+    "shuyi": [
+     1,
+     0
+    ],
+    "sidebar": [
+     2,
+     0
+    ],
+    "sigmod": [
+     1,
+     0
+    ],
+    "significant": [
+     2,
+     0
+    ],
+    "signori": [
+     1,
+     0
+    ],
+    "similar": [
+     3,
+     0
+    ],
+    "similarity": [
+     4,
+     0
+    ],
+    "simple": [
+     3,
+     0
+    ],
+    "simplify": [
+     1,
+     0
+    ],
+    "simulated": [
+     1,
+     0
+    ],
+    "simulation": [
+     3,
+     0
+    ],
+    "singh": [
+     1,
+     0
+    ],
+    "single": [
+     4,
+     0
+    ],
+    "single-server": [
+     1,
+     0
+    ],
+    "site": [
+     17,
+     0
+    ],
+    "sivakumar": [
+     1,
+     0
+    ],
+    "size": [
+     3,
+     0
+    ],
+    "skill": [
+     1,
+     0
+    ],
+    "skipped": [
+     1,
+     0
+    ],
+    "slash": [
+     1,
+     0
+    ],
+    "slashe": [
+     1,
+     0
+    ],
+    "slide": [
+     1,
+     0
+    ],
+    "slow": [
+     1,
+     0
+    ],
+    "slurp": [
+     1,
+     0
+    ],
+    "small": [
+     2,
+     0
+    ],
+    "snapshot": [
+     2,
+     0
+    ],
+    "society": [
+     2,
+     0
+    ],
+    "soft": [
+     1,
+     0
+    ],
+    "software": [
+     8,
+     0
+    ],
+    "solution": [
+     1,
+     0
+    ],
+    "something": [
+     1,
+     0
+    ],
+    "sometime": [
+     1,
+     0
+    ],
+    "sompel": [
+     1,
+     0
+    ],
+    "sort": [
+     2,
+     0
+    ],
+    "soumen": [
+     2,
+     0
+    ],
+    "sourav": [
+     1,
+     0
+    ],
+    "source": [
+     4,
+     0
+    ],
+    "spaced": [
+     1,
+     0
+    ],
+    "span": [
+     1,
+     0
+    ],
+    "special": [
+     1,
+     0
+    ],
+    "specialized": [
+     1,
+     0
+    ],
+    "specific": [
+     1,
+     0
+    ],
+    "specified": [
+     1,
+     0
+    ],
+    "spetka": [
+     1,
+     0
+    ],
+    "spider": [
+     4,
+     0
+    ],
+    "spiderbot": [
+     2,
+     0
+    ],
+    "spidering": [
+     2,
+     0
+    ],
+    "springer": [
+     2,
+     0
+    ],
+    "srinivasan": [
+     1,
+     0
+    ],
+    "standard": [
+     5,
+     0
+    ],
+    "standardizing": [
+     1,
+     0
+    ],
+    "stanford": [
+     2,
+     0
+    ],
+    "stanford.edu": [
+     1,
+     0
+    ],
+    "start": [
+     2,
+     0
+    ],
+    "starting": [
+     2,
+     0
+    ],
+    "state": [
+     5,
+     0
+    ],
+    "stated": [
+     1,
+     0
+    ],
+    "statistical": [
+     1,
+     0
+    ],
+    "step": [
+     2,
+     0
+    ],
+    "stephen": [
+     1,
+     0
+    ],
+    "steve": [
+     3,
+     0
+    ],
+    "stop": [
+     1,
+     0
+    ],
+    "stored": [
+     1,
+     0
+    ],
+    "strategic": [
+     1,
+     0
+    ],
+    "strategie": [
+     4,
+     0
+    ],
+    "strategy": [
+     10,
+     0
+    ],
+    "strong": [
+     1,
+     0
+    ],
+    "structure": [
+     1,
+     0
+    ],
+    "stuart": [
+     1,
+     0
+    ],
+    "student": [
+     1,
+     0
+    ],
+    "studie": [
+     1,
+     0
+    ],
+    "studied": [
+     1,
+     0
+    ],
+    "study": [
+     3,
+     0
+    ],
+    "sub-linearly": [
+     1,
+     0
+    ],
+    "submission": [
+     1,
+     0
+    ],
+    "submitting": [
+     1,
+     0
+    ],
+    "subset": [
+     3,
+     0
+    ],
+    "successive": [
+     1,
+     0
+    ],
+    "suel": [
+     1,
+     0
+    ],
+    "suggestion": [
+     1,
+     0
+    ],
+    "sum": [
+     1,
+     0
+    ],
+    "support": [
+     1,
+     0
+    ],
+    "surprising": [
+     1,
+     0
+    ],
+    "survey": [
+     1,
+     0
+    ],
+    "swiftbot": [
+     1,
+     0
+    ],
+    "switch-over": [
+     1,
+     0
+    ],
+    "switzerland": [
+     1,
+     0
+    ],
+    "sycara": [
+     1,
+     0
+    ],
+    "synthetic": [
+     1,
+     0
+    ],
+    "system": [
+     10,
+     0
+    ],
+    "systematically": [
+     2,
+     0
+    ],
+    "table": [
+     1,
+     0
+    ],
+    "tag": [
+     1,
+     0
+    ],
+    "take": [
+     3,
+     0
+    ],
+    "takeda": [
+     1,
+     0
+    ],
+    "taken": [
+     4,
+     0
+    ],
+    "taking": [
+     1,
+     0
+    ],
+    "target": [
+     2,
+     0
+    ],
+    "task": [
+     2,
+     0
+    ],
+    "tax": [
+     1,
+     0
+    ],
+    "teaching": [
+     2,
+     0
+    ],
+    "technique": [
+     1,
+     0
+    ],
+    "technologie": [
+     1,
+     0
+    ],
+    "technology": [
+     6,
+     0
+    ],
+    "tediou": [
+     1,
+     0
+    ],
+    "tenth": [
+     1,
+     0
+    ],
+    "teregowda": [
+     2,
+     0
+    ],
+    "term": [
+     4,
+     0
+    ],
+    "terry": [
+     1,
+     0
+    ],
+    "tested": [
+     1,
+     0
+    ],
+    "testing": [
+     2,
+     0
+    ],
+    "texa": [
+     1,
+     0
+    ],
+    "text": [
+     7,
+     0
+    ],
+    "thelwall": [
+     1,
+     0
+    ],
+    "themselve": [
+     2,
+     0
+    ],
+    "then-indexable": [
+     1,
+     0
+    ],
+    "therefore": [
+     1,
+     0
+    ],
+    "thesi": [
+     1,
+     0
+    ],
+    "thoma": [
+     1,
+     0
+    ],
+    "though": [
+     1,
+     0
+    ],
+    "threaded": [
+     1,
+     0
+    ],
+    "threat": [
+     1,
+     0
+    ],
+    "three": [
+     2,
+     0
+    ],
+    "thu": [
+     2,
+     0
+    ],
+    "time": [
+     13,
+     0
+    ],
+    "title": [
+     2,
+     0
+    ],
+    "toggle": [
+     1,
+     0
+    ],
+    "tokyo": [
+     1,
+     0
+    ],
+    "tomkin": [
+     1,
+     0
+    ],
+    "tomlin": [
+     1,
+     0
+    ],
+    "took": [
+     1,
+     0
+    ],
+    "tool": [
+     5,
+     0
+    ],
+    "topic": [
+     1,
+     0
+    ],
+    "topical": [
+     3,
+     0
+    ],
+    "topology": [
+     1,
+     0
+    ],
+    "track": [
+     3,
+     0
+    ],
+    "traditional": [
+     1,
+     0
+    ],
+    "trailing": [
+     1,
+     0
+    ],
+    "training": [
+     1,
+     0
+    ],
+    "transaction": [
+     3,
+     0
+    ],
+    "transactional": [
+     1,
+     0
+    ],
+    "trapped": [
+     1,
+     0
+    ],
+    "treat": [
+     1,
+     0
+    ],
+    "true": [
+     1,
+     0
+    ],
+    "tuc": [
+     1,
+     0
+    ],
+    "turku": [
+     1,
+     0
+    ],
+    "tutorial": [
+     1,
+     0
+    ],
+    "twelfth": [
+     1,
+     0
+    ],
+    "two": [
+     4,
+     0
+    ],
+    "type": [
+     6,
+     0
+    ],
+    "typically": [
+     5,
+     0
+    ],
+    "ucla": [
+     1,
+     0
+    ],
+    "unable": [
+     1,
+     0
+    ],
+    "uniform": [
+     4,
+     0
+    ],
+    "unintentionally": [
+     1,
+     0
+    ],
+    "unique": [
+     2,
+     0
+    ],
+    "united": [
+     1,
+     0
+    ],
+    "university": [
+     4,
+     0
+    ],
+    "unlikely": [
+     1,
+     0
+    ],
+    "unreliable": [
+     1,
+     0
+    ],
+    "update": [
+     3,
+     0
+    ],
+    "updated": [
+     2,
+     0
+    ],
+    "updating": [
+     2,
+     0
+    ],
+    "upload": [
+     1,
+     0
+    ],
+    "url": [
+     34,
+     1
+    ],
+    "url-based": [
+     1,
+     0
+    ],
+    "use": [
+     20,
+     0
+    ],
+    "used": [
+     14,
+     0
+    ],
+    "useful": [
+     2,
+     0
+    ],
+    "user": [
+     9,
+     0
+    ],
+    "user-provided": [
+     1,
+     0
+    ],
+    "using": [
+     10,
+     0
+    ],
+    "usually": [
+     4,
+     0
+    ],
+    "validate": [
+     1,
+     0
+    ],
+    "value": [
+     1,
+     0
+    ],
+    "van": [
+     2,
+     0
+    ],
+    "vary": [
+     1,
+     0
+    ],
+    "vast": [
+     2,
+     0
+    ],
+    "verify": [
+     1,
+     0
+    ],
+    "version": [
+     2,
+     0
+    ],
+    "view": [
+     1,
+     0
+    ],
+    "viewed": [
+     1,
+     0
+    ],
+    "viewing": [
+     1,
+     0
+    ],
+    "vigna": [
+     2,
+     0
+    ],
+    "visit": [
+     8,
+     0
+    ],
+    "visited": [
+     4,
+     0
+    ],
+    "visiting": [
+     1,
+     0
+    ],
+    "visual": [
+     6,
+     1
+    ],
+    "viv": [
+     1,
+     0
+    ],
+    "vldb": [
+     1,
+     0
+    ],
+    "vol": [
+     2,
+     0
+    ],
+    "volume": [
+     1,
+     0
+    ],
+    "vs": [
+     1,
+     1
+    ],
+    "vulnerable": [
+     1,
+     0
+    ],
+    "wait": [
+     1,
+     0
+    ],
+    "waiting": [
+     1,
+     0
+    ],
+    "wandelmer": [
+     1,
+     0
+    ],
+    "want": [
+     2,
+     0
+    ],
+    "way": [
+     5,
+     0
+    ],
+    "web": [
+     155,
+     1
+    ],
+    "web-graph": [
+     1,
+     0
+    ],
+    "webbase": [
+     1,
+     0
+    ],
+    "weber": [
+     1,
+     0
+    ],
+    "website": [
+     8,
+     0
+    ],
+    "week": [
+     2,
+     0
+    ],
+    "well": [
+     1,
+     0
+    ],
+    "well-known": [
+     1,
+     0
+    ],
+    "whether": [
+     2,
+     0
+    ],
+    "wi-iat": [
+     1,
+     0
+    ],
+    "wide": [
+     7,
+     0
+    ],
+    "widm": [
+     1,
+     0
+    ],
+    "wiener": [
+     2,
+     0
+    ],
+    "wikipedia": [
+     1,
+     1
+    ],
+    "wire": [
+     1,
+     0
+    ],
+    "within": [
+     1,
+     0
+    ],
+    "wooldridge": [
+     1,
+     0
+    ],
+    "word": [
+     1,
+     0
+    ],
+    "wording": [
+     1,
+     0
+    ],
+    "work": [
+     2,
+     0
+    ],
+    "worked": [
+     1,
+     0
+    ],
+    "workshop": [
+     1,
+     0
+    ],
+    "world": [
+     7,
+     0
+    ],
+    "world-wide": [
+     1,
+     0
+    ],
+    "worth": [
+     2,
+     0
+    ],
+    "written": [
+     10,
+     0
+    ],
+    "wrote": [
+     1,
+     0
+    ],
+    "wu": [
+     2,
+     0
+    ],
+    "xiaoming": [
+     1,
+     0
+    ],
+    "xin": [
+     1,
+     0
+    ],
+    "yahoo": [
+     2,
+     0
+    ],
+    "yet": [
+     1,
+     0
+    ],
+    "zero": [
+     1,
+     0
+    ],
+    "zhen": [
+     1,
+     0
+    ],
+    "zheng": [
+     1,
+     0
+    ]
+   },
+   "url": "https://en.wikipedia.org/wiki/Web_crawler"
+  }
+ ],
+ "useful": [
+  "http://www.robotstxt.org/wc/exclusion.html",
+  "http://www.robotstxt.org/wc/guidelines.html",
+  "http://www.scit.wlv.ac.uk/~cm1993/papers/Web_Crawling_Ethics_preprint.doc",
+  "https://en.wikipedia.org/wiki/Rate_limit",
+  "https://en.wikipedia.org/wiki/Robots.txt",
+  "https://en.wikipedia.org/wiki/Robots_Exclusion_Standard",
+  "https://en.wikipedia.org/wiki/Robots_exclusion_protocol",
+  "https://en.wikipedia.org/wiki/Robots_exclusion_standard",
+  "https://en.wikipedia.org/wiki/Sitemaps",
+  "https://en.wikipedia.org/wiki/Spider_trap",
+  "https://en.wikipedia.org/wiki/User_agent",
+  "https://web.archive.org/web/20050422045839/http://www.robotstxt.org/wc/guidelines.html",
+  "https://web.archive.org/web/20071107021800/http://www.robotstxt.org/wc/exclusion.html",
+  "https://web.archive.org/web/20080307071132/http://www.scit.wlv.ac.uk/~cm1993/papers/Web_Crawling_Ethics_preprint.doc"
+ ]
+}
