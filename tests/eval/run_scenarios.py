@@ -43,7 +43,7 @@ SCENARIOS = {
 def run_turn(folder, prompt, session, args, env):
     lg = folder / ".claude" / "skills" / "crawl-and-graph" / "scripts" / "lg.py"
     allowed = [f'Bash(python3 "{lg}" *)', f"Bash(python3 {lg} *)", "Skill",
-               f"Read(/{folder}/**)", f"Write(/{folder}/**)"]
+               f"Read(/{folder}/**)", f"Edit(/{folder}/**)"]
     command = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose",
                "--setting-sources", "project", "--strict-mcp-config", "--permission-mode",
                "default", "--model", args.model, "--max-budget-usd", "1",

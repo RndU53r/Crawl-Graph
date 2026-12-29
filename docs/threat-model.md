@@ -52,7 +52,7 @@ In Claude Code a `PreToolUse` hook on `Bash` inspects each command and, for gate
 | Other surfaces | Chat, Cowork and Projects are not covered; chat ignores hooks |
 | Evasion | A command can be written so the text match misses it |
 | Fail-open cases | A hook that times out, or cannot start, does not block. If `python3` cannot start, the command line cannot run that way either |
-| Permission modes | Documentation says `ask` still prompts in auto mode. It **does not say** what happens in `bypassPermissions` or `dontAsk`; T19 will test both |
+| Permission modes | Documentation says `ask` still prompts in auto mode. T19 saw the command refused in `default`, `acceptEdits`, `auto` and `dontAsk` with nobody to answer. `plan` ran no command, and `bypassPermissions` is **not tested** (see `tests/eval/skill_scenarios.md`) |
 | Fatigue | A user can allow a prompt without reading it |
 
 `onFailure: "block"` is not used: with a broken hook it would block every shell command.
