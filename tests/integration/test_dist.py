@@ -13,7 +13,6 @@ sys.path.insert(0, str(ROOT / "packaging"))
 import build_dist
 
 PLUGIN = ROOT / build_dist.PLUGIN
-FOLDER = ROOT / "tests" / "fixtures" / "folder"
 
 
 def files(folder):
@@ -49,12 +48,16 @@ def test_built_skill_crawls_with_nothing_installed_and_stays_unchanged(built, tm
     skill = tmp_path / "skill"
     shutil.copytree(built / build_dist.PLUGIN / "skills" / "crawl-and-graph", skill)
     before = files(skill)
+    notes = tmp_path / "notes"      # made here: git does not keep an empty fixture folder
+    notes.mkdir()
+    (notes / "note.md").write_text("# A note\n\nSomething to read.\n")
     run = subprocess.run(
-        [sys.executable, "-I", "-S", str(skill / "scripts" / "lg.py"), "crawl", str(FOLDER),
+        [sys.executable, "-I", "-S", str(skill / "scripts" / "lg.py"), "crawl", str(notes),
          "--workspace", str(tmp_path / "ws")],
         capture_output=True, text=True, timeout=120, check=False)
     out = json.loads(run.stdout)
     assert run.returncode == 0 and out["ok"], run.stdout + run.stderr
+    assert out["data"]["read"], out
     assert (tmp_path / "ws" / "graph.html").is_file()
     assert files(skill) == before and not list(skill.rglob("__pycache__"))
 
