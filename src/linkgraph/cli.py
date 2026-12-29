@@ -150,6 +150,11 @@ class _App:
         self.out["failed"] = self.capped("failed", report.failed)
         self.out["needs_help"] = self.capped("needs_help", report.needs_help)
         self.out["warnings"] += self.capped("warnings", report.warnings)
+        # Without this, a caller cannot tell "no links" from "links not listed here".
+        unread = store.counts().get("discovered", 0)
+        self.out["data"]["unread_links"] = unread
+        if unread:
+            self.out["next"] = ["suggest"]
 
     def brief(self, store, node_id: str) -> dict:
         node = store.node(node_id)

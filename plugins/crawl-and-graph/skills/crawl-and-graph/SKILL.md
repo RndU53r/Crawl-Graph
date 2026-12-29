@@ -24,12 +24,12 @@ Run every command as `python3 "<skill folder>/scripts/lg.py" <command>`. In Clau
 1. If the user has said what they want to learn, pass it as `--goal`. If not, go ahead without one.
 2. Run `crawl <url-or-path>... --goal "<goal>"`. It skips anything already read, and says so. Quote each input, and give only inputs the user named.
 3. For each item in `needs_help`, follow `references/fallbacks.md`.
-4. Tell the user how many were read, already known and failed. Link `graph.html`.
+4. Tell the user how many were read, already known and failed, and how many links are waiting unread (`data.unread_links`). Link `graph.html`.
 
 ## Should we read more?
 
 1. Run `suggest`. It returns a verdict, what the goal still lacks, and ranked links with reasons.
-2. If there is a goal, judge the list yourself using the notes named in `notes_to_read`. Write the judgement file described in `references/judging.md` and run `judge --file <path>`.
+2. If there is a goal and any link is listed, always judge before you answer, even when the answer looks obvious: read the notes named in `notes_to_read`, write the judgement file described in `references/judging.md` and run `judge --file <path>`.
 3. Show the user the verdict and at most ten links, each with its number, site and reasons. Ask which to read.
 4. After the user picks, run `approve S12 S15`, then `fetch`. For a no, run `dismiss S13`. A message such as "Approve crawl-and-graph suggestions S12, S15", copied from the graph page, is the user's pick.
 5. If the verdict is `enough`, say why and stop. Still offer the top links.
